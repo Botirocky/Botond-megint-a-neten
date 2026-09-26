@@ -39,7 +39,7 @@
                 <ul id="mainNav">
                     <li><a href="#home">Főoldal</a></li>
                     <li><a href="#about">Rólam</a></li>
-                    <li><a href="#content">Tartalom</a></li>
+                    <li><a href="#content">Projektek</a></li>
                     <li><a href="#gallery">Galéria</a></li>
                     <li><a href="#videos">Videók</a></li>
                     <li><a href="#" class="snake-menu-link">Snake</a></li>
@@ -65,7 +65,7 @@
             <a class="ts-link" href="https://github.com/Botirocky" target="_blank" rel="noopener"><span class="ts-ico">🐙</span>GitHub</a>
             <a class="ts-link" href="https://linktr.ee/Botirocky" target="_blank" rel="noopener"><span class="ts-ico">🔗</span>Linktree</a>
             <a class="ts-link" href="https://www.youtube.com/@Botirocky" target="_blank" rel="noopener"><span class="ts-ico">▶️</span>YouTube</a>
-            <a class="ts-link" href="https://discord.gg/" target="_blank" rel="noopener"><span class="ts-ico">💬</span>Discord</a>
+            <a class="ts-link" data-discord href="https://discord.gg/" target="_blank" rel="noopener"><span class="ts-ico">💬</span>Discord</a>
             <a class="ts-link" href="mailto:buczibotond@gmail.com"><span class="ts-ico">✉️</span>E‑mail</a>
           </div>
         </div>
@@ -100,7 +100,7 @@
                 <div class="stat-label" data-i18n="statProjects">Projekt</div>
               </div>
               <div class="stat">
-                <div class="stat-num" data-target="15" data-suffix="+">0</div>
+                <div class="stat-num" id="statRepoNum" data-target="13">0</div>
                 <div class="stat-label" data-i18n="statRepos">GitHub repó</div>
               </div>
               <div class="stat">
@@ -114,7 +114,7 @@
             </div>
         </section>
         <section id="content">
-            <h2>Tartalom</h2>
+            <h2>Projektek</h2>
         <div id="contentList" class="card-grid" aria-live="polite"></div>
         <template id="cardTpl">
           <a class="card" target="_blank" rel="noopener">
@@ -129,7 +129,7 @@
         <section id="gallery">
             <h2>Példaképeim</h2>
             <div class="gallery" id="galleryGrid">
-                <!-- Place your images under html-ek/ or add external URLs below -->
+
                 <img loading="lazy" src="https://cerebrodigital.net/wp-content/uploads/2025/09/portada-12.jpg" alt="Linus Torvalds" class="glight">
                 <img loading="lazy" src="https://i.scdn.co/image/ab67616d0000b2737c8786f3c0b85ec3a60d011b" alt="Tecak" class="glight">
                 <img loading="lazy" src="https://yt3.googleusercontent.com/ytc/AIdro_k2s1oV-ElOIvdSw3y-93nHW7TioYxFoWwF5i2um4PN-cs=s900-c-k-c0x00ffffff-no-rj" alt="Terry Davis" class="glight">
@@ -159,7 +159,7 @@
                 <h2 data-i18n="communityTitle">Csatlakozz a közösséghez</h2>
                 <p class="muted" data-i18n="communityDesc">Beszélgess kódolásról, techről és etikus hekkről a Discord szerveremen.</p>
               </div>
-              <a class="button discord-btn" href="https://discord.gg/" target="_blank" rel="noopener" data-i18n="communityButton">💬 Discord meghívó</a>
+              <a class="button discord-btn" data-discord href="https://discord.gg/" target="_blank" rel="noopener" data-i18n="communityButton">💬 Discord meghívó</a>
             </div>
         </section>
         <section id="contact">
@@ -174,40 +174,30 @@
         </section>
         <section id="snake-game" class="revealed" role="region" aria-labelledby="snake-title" style="--d: 400ms;">
             <h2 id="snake-title">Játssz Snake-et</h2>
-            <div style="display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 600px; margin: 0 auto;">
-              <!-- Canvas -->
-              <div style="display:flex; justify-content:center;">
+            <div class="snake-wrap">
+              <div class="snake-canvas-wrap">
                 <canvas id="inlineSnakeCanvas" class="snake-canvas" width="400" height="400" aria-label="Snake játék"></canvas>
               </div>
-
-              <!-- Controls & Info -->
-              <div style="display:flex; flex-direction:column; gap:16px;">
-                <!-- Buttons -->
-                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-                  <button id="inlineSnakeStart" class="button" type="button" style="flex:1; min-width:80px;">▶ Start</button>
-                  <button id="inlineSnakePause" class="button" type="button" style="flex:1; min-width:80px;">⏸ Szünet</button>
-                  <button id="inlineSnakeReset" class="button" type="button" style="flex:1; min-width:80px;">🔄 Újra</button>
+              <div class="snake-panel">
+                <div class="snake-buttons">
+                  <button id="inlineSnakeStart" class="button" type="button">▶ Start</button>
+                  <button id="inlineSnakePause" class="button" type="button">⏸ Szünet</button>
+                  <button id="inlineSnakeReset" class="button" type="button">🔄 Újra</button>
                 </div>
-
-                <!-- Score Info -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:center;">
-                  <div style="padding:12px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
-                    <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">PONT</div>
-                    <div style="font-size:24px; font-weight:bold; color:var(--primary);"><span id="inlineSnakeScore">0</span></div>
+                <div class="snake-scores">
+                  <div class="snake-score">
+                    <div class="snake-score-label">PONT</div>
+                    <div class="snake-score-value"><span id="inlineSnakeScore">0</span></div>
                   </div>
-                  <div style="padding:12px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
-                    <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">LEGJOBB</div>
-                    <div style="font-size:20px; font-weight:bold; color:var(--primary);"><span id="inlineSnakeBest">0</span></div>
-                    <div style="font-size:11px; color:var(--muted); margin-top:2px;"><span id="inlineSnakeBestName"></span></div>
+                  <div class="snake-score">
+                    <div class="snake-score-label">LEGJOBB</div>
+                    <div class="snake-score-value best"><span id="inlineSnakeBest">0</span></div>
+                    <div class="snake-score-name"><span id="inlineSnakeBestName"></span></div>
                   </div>
                 </div>
-
-                <!-- Name Input -->
                 <label for="inlineSnakeName" class="visually-hidden">Név a ranglistához</label>
-                <input id="inlineSnakeName" type="text" placeholder="💾 Add meg a neved" maxlength="15" aria-label="Neved a ranglistához" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:14px;">
-
-                <!-- Download Button -->
-                <button id="inlineSnakeDownload" class="button" type="button" style="width:100%; padding:12px;">📥 Letöltés (Logfile)</button>
+                <input id="inlineSnakeName" class="snake-name" type="text" placeholder="💾 Add meg a neved" maxlength="15" aria-label="Neved a ranglistához">
+                <button id="inlineSnakeDownload" class="button snake-download" type="button">📥 Letöltés (Logfile)</button>
               </div>
             </div>
         </section>
@@ -232,7 +222,6 @@
     </main>
     <button id="toTop" aria-label="Vissza a tetejére" title="Vissza a tetejére">↑</button>
 
-    <!-- Interaktív terminál (parancssoros easter-egg / navigáció) -->
     <div id="terminal" class="terminal" role="dialog" aria-modal="true" aria-label="Terminál" hidden>
       <div class="terminal-window" role="document">
         <div class="terminal-bar">
@@ -260,21 +249,19 @@
     </footer>
 
     <script>
-    // Theme initialize from system/localStorage
+
     (function initTheme(){
       const stored = localStorage.getItem('theme');
-      // Sötét a retro/synthwave alapértelmezés; csak explicit 'light' kapcsol világosra.
+
       if (stored !== 'light') document.documentElement.classList.add('dark');
     })();
 
-    // Register service worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./service-worker.js');
       });
     }
 
-    // Toast notification system
     function showToast(msg, type = '', duration = 2200) {
       const container = document.getElementById('toastContainer');
       if (!container) return;
@@ -288,7 +275,6 @@
       }, duration);
     }
 
-    // Scroll progress bar
     (function scrollProgress(){
       const bar = document.getElementById('scrollProgress');
       if (!bar) return;
@@ -299,26 +285,24 @@
       }, { passive: true });
     })();
 
-    // Dark mode toggle
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       themeBtn.textContent = isDark ? '☀️' : '🌙';
-      // microanimation
+
       themeBtn.classList.add('spin');
       setTimeout(() => themeBtn.classList.remove('spin'), 400);
     });
-    // Set initial icon
+
     themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
 
-    // Language toggle (HU / EN)
     const langBtn = document.getElementById('langToggle');
     const translations = {
       hu: {
         navHome: 'Főoldal',
         navAbout: 'Rólam',
-        navContent: 'Tartalom',
+        navContent: 'Projektek',
         navGallery: 'Galéria',
         navSnake: 'Snake',
         navTtt: 'Amőba',
@@ -329,7 +313,7 @@
         aboutTitle: 'Rólam',
         aboutP1: `Üdv, Botond vagyok. Szeretném ha ez az oldal egy jó gyakorlás lenne nekem és azon más embereknek akik hozzám hasonlóan érdeklődnek a kódolás és tech iránt. Minden projektem megtalálod <a href="https://github.com/Botirocky" target="_blank" rel="noopener">Github-on.</a>`,
         aboutP2: `A Linktree-men megtalálod a további elérhetőségeim <a href="https://linktr.ee/Botirocky?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWQNl2-lInl7A3nWM9S7Xys6Ys8_gdXIOU9fBeKkBRAvNe1Qx08PTWVAqwew_aem_MPR7IXLgXqppxHNUVWi5Sg" target="_blank" rel="noopener">itt.</a>`,
-        contentTitle: 'Tartalom',
+        contentTitle: 'Projektek',
         galleryTitle: 'Példaképeim',
         contactTitle: 'Elérhetőség',
         copyEmail: 'Másolás',
@@ -359,11 +343,15 @@
         statCoffee: 'Elfogyott kávé',
         videosTitle: 'Legújabb videók',
         videosSoon: 'Hamarosan',
+        projectsLoading: 'Projektek betöltése…',
+        projectsError: 'A GitHub most nem válaszol – nézd meg a repóimat közvetlenül ↗',
+        projectsMore: 'Összes repó a GitHubon ↗',
+        projectNoDesc: 'Leírás hamarosan.',
         newsletterTitle: 'Iratkozz fel',
         newsletterDesc: 'Kapj értesítést az új projektekről és tartalmakról. Spam nélkül.',
         newsletterPlaceholder: 'E‑mail címed',
         newsletterButton: 'Feliratkozás',
-        newsletterSuccess: 'Sikeres feliratkozás! 🎉',
+        newsletterSuccess: 'Megnyílt a leveleződ – küldd el a levelet, és felírlak! 📬',
         newsletterInvalid: 'Adj meg egy érvényes e‑mail címet!',
         newsletterDup: 'Ezzel az e‑maillel már feliratkoztál.',
         communityTitle: 'Csatlakozz a közösséghez',
@@ -373,7 +361,7 @@
       en: {
         navHome: 'Home',
         navAbout: 'About',
-        navContent: 'Content',
+        navContent: 'Projects',
         navGallery: 'Gallery',
         navSnake: 'Snake',
         navTtt: 'Tic-Tac-Toe',
@@ -384,7 +372,7 @@
         aboutTitle: 'About me',
         aboutP1: `Hi, I’m Botond. I want this site to be good practice for me and for other people who, like me, are interested in coding and tech. You can find all my projects on <a href="https://github.com/Botirocky" target="_blank" rel="noopener">GitHub</a>.`,
         aboutP2: `On my Linktree you can find my other contact links <a href="https://linktr.ee/Botirocky?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWQNl2-lInl7A3nWM9S7Xys6Ys8_gdXIOU9fBeKkBRAvNe1Qx08PTWVAqwew_aem_MPR7IXLgXqppxHNUVWi5Sg" target="_blank" rel="noopener">here.</a>`,
-        contentTitle: 'Content',
+        contentTitle: 'Projects',
         galleryTitle: 'My role models',
         contactTitle: 'Contact',
         copyEmail: 'Copy',
@@ -414,11 +402,15 @@
         statCoffee: 'Cups of coffee',
         videosTitle: 'Latest videos',
         videosSoon: 'Coming soon',
+        projectsLoading: 'Loading projects…',
+        projectsError: 'GitHub is not responding right now – check my repos directly ↗',
+        projectsMore: 'All repos on GitHub ↗',
+        projectNoDesc: 'Description coming soon.',
         newsletterTitle: 'Subscribe',
         newsletterDesc: 'Get notified about new projects and content. No spam.',
         newsletterPlaceholder: 'Your e‑mail',
         newsletterButton: 'Subscribe',
-        newsletterSuccess: 'Subscribed successfully! 🎉',
+        newsletterSuccess: 'Your mail app opened – send the message and you are on the list! 📬',
         newsletterInvalid: 'Please enter a valid e‑mail address!',
         newsletterDup: 'You are already subscribed with this e‑mail.',
         communityTitle: 'Join the community',
@@ -438,7 +430,6 @@
         langBtn.textContent = langCode === 'en' ? 'HU' : 'EN';
       }
 
-      // Nav
       const navHome = document.querySelector('a[href="#home"]');
       const navAbout = document.querySelector('a[href="#about"]');
       const navContent = document.querySelector('a[href="#content"]');
@@ -456,20 +447,17 @@
       if (navSkills) navSkills.textContent = t.navSkills;
       if (navContact) navContact.textContent = t.navContact;
 
-      // Home
       const homeTitle = document.querySelector('#home h2');
       const homeIntro = document.querySelector('#home p.muted');
       if (homeTitle) homeTitle.textContent = t.homeTitle;
       if (homeIntro) homeIntro.textContent = t.homeIntro;
 
-      // About
       const aboutTitle = document.querySelector('#about h2');
       const aboutPs = document.querySelectorAll('#about p');
       if (aboutTitle) aboutTitle.textContent = t.aboutTitle;
       if (aboutPs[0]) aboutPs[0].innerHTML = t.aboutP1;
       if (aboutPs[1]) aboutPs[1].innerHTML = t.aboutP2;
 
-      // Section titles
       const contentTitle = document.querySelector('#content h2');
       const galleryTitle = document.querySelector('#gallery h2');
       const skillsTitle = document.getElementById('skills-title');
@@ -479,11 +467,9 @@
       if (skillsTitle) skillsTitle.textContent = t.skillsTitle;
       if (contactTitle) contactTitle.textContent = t.contactTitle;
 
-      // Copy email button
       const copyBtn = document.getElementById('copyEmail');
       if (copyBtn) copyBtn.textContent = t.copyEmail;
 
-      // Inline Snake section
       const snakeInlineTitle = document.querySelector('#snake-game h2');
       if (snakeInlineTitle) snakeInlineTitle.textContent = t.snakeInlineTitle;
       const inlineStart = document.getElementById('inlineSnakeStart');
@@ -497,23 +483,19 @@
       if (inlineName) inlineName.placeholder = t.inlineNamePlaceholder;
       if (inlineDownload) inlineDownload.textContent = t.inlineDownload;
 
-      // Inline Snake labels PONT / LEGJOBB
       const scoreLabel = document.querySelector('#inlineSnakeScore')?.parentElement?.previousElementSibling;
       const bestLabel = document.querySelector('#inlineSnakeBest')?.parentElement?.previousElementSibling;
       if (scoreLabel) scoreLabel.textContent = t.inlinePointsLabel;
       if (bestLabel) bestLabel.textContent = t.inlineBestLabel;
 
-      // Tic-Tac-Toe
       const tttTitle = document.getElementById('ttt-title');
       const tttReset = document.getElementById('tttReset');
       if (tttTitle) tttTitle.textContent = t.tttTitle;
       if (tttReset) tttReset.textContent = t.tttReset;
 
-      // Videók menüpont
       const navVideos = document.querySelector('a[href="#videos"]');
       if (navVideos) navVideos.textContent = t.navVideos;
 
-      // Generikus fordítás: minden [data-i18n] / [data-i18n-ph] elem (új szekciók)
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] != null) el.textContent = t[key];
@@ -534,20 +516,18 @@
       });
     }
 
-    // Mobile nav toggle
     const hamburger = document.getElementById('hamburger');
     const mainNav = document.getElementById('mainNav');
     hamburger.addEventListener('click', () => {
       mainNav.classList.toggle('open');
     });
-    // Close nav on link click (mobile)
+
     mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
 
-    // Smooth scroll with offset for sticky header
     function scrollWithOffset(hash) {
       const el = document.querySelector(hash);
       if (!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY - 70; // header height approx
+      const y = el.getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -561,7 +541,6 @@
       });
     });
 
-    // Scroll to top button
     const toTop = document.getElementById('toTop');
     const onScroll = () => {
       const sections = document.querySelectorAll('main section');
@@ -581,7 +560,6 @@
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     onScroll();
 
-    // Reveal sections on view with staggered delays
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } });
     }, { threshold: 0.08 });
@@ -591,7 +569,6 @@
       io.observe(sec);
     });
 
-    // Copy email to clipboard
     document.getElementById('copyEmail').addEventListener('click', async () => {
       const email = 'buczibotond@gmail.com';
       try {
@@ -603,47 +580,79 @@
       }
     });
 
-    // Build Content list from html-ek/ directory using fetch of directory index (works when server exposes listing)
+    const GITHUB_USER = 'Botirocky';
+    const DISCORD_INVITE = '';
+
+    (function discordLinks(){
+      document.querySelectorAll('[data-discord]').forEach(a => {
+        if (DISCORD_INVITE) a.href = DISCORD_INVITE;
+        else a.hidden = true;
+      });
+      const community = document.getElementById('community');
+      if (community && !DISCORD_INVITE) community.hidden = true;
+    })();
+
+    function setRepoStat(n){
+      const el = document.getElementById('statRepoNum');
+      if (!el || !n) return;
+      el.dataset.target = String(n);
+      if (el.textContent !== '0') el.textContent = n.toLocaleString('hu-HU');
+    }
+
+    async function fetchRepos(){
+      const key = 'ghRepos:' + GITHUB_USER;
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
+        if (cached && Date.now() - cached.at < 30 * 60 * 1000) return cached.repos;
+      } catch (e) {}
+      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error('GitHub ' + res.status);
+      const repos = (await res.json())
+        .filter(r => !r.fork && !r.archived && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+        .map(r => ({ name: r.name, desc: r.description, lang: r.language, stars: r.stargazers_count, pushed: r.pushed_at, url: r.html_url, home: r.homepage }));
+      try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), repos })); } catch (e) {}
+      return repos;
+    }
+
     async function buildContentList() {
       const root = document.getElementById('contentList');
       if (!root) return;
-      const base = 'html-ek/';
-      const badgeMap = [
-        { test: /gal[eé]ria|gallery|kep|image/i, label: 'galéria' },
-        { test: /blog|cikk|article|post/i, label: 'blog' },
-        { test: /projekt|project|code|k[oó]d/i, label: 'projekt' },
-        { test: /teszt|demo|example/i, label: 'demo' },
-      ];
+      const tpl = document.getElementById('cardTpl');
+      const t = () => translations[currentLang] || translations.hu;
+      root.innerHTML = `<div class="card hint"><div class="card-inner"><div class="card-title">${t().projectsLoading}</div></div></div>`;
       try {
-        const res = await fetch(base);
-        const text = await res.text();
-        const links = Array.from(text.matchAll(/href=\"([^\"]+)\"/g)).map(m => m[1])
-          .filter(h => h.endsWith('.html'));
-        const unique = [...new Set(links)].sort((a,b) => a.localeCompare(b));
-        if (unique.length === 0) throw new Error('No index');
-        const tpl = document.getElementById('cardTpl');
+        const repos = await fetchRepos();
+        setRepoStat(repos.length);
+        if (!repos.length) throw new Error('empty');
         root.innerHTML = '';
-        unique.forEach(h => {
-          const url = base + h;
-          const name = h.replace(/[-_]/g, ' ').replace(/\.html$/,'');
+        repos.forEach(r => {
           const node = tpl.content.firstElementChild.cloneNode(true);
-          node.href = url;
-          node.querySelector('.card-title').textContent = name;
-          node.querySelector('.card-meta').textContent = `html-ek/${h}`;
+          node.href = r.home || r.url;
+          node.querySelector('.card-title').textContent = r.name.replace(/[-_]/g, ' ');
+          const desc = document.createElement('p');
+          desc.className = 'card-desc';
+          desc.textContent = r.desc || t().projectNoDesc;
+          node.querySelector('.card-title').after(desc);
+          const date = new Date(r.pushed).toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'hu-HU');
+          node.querySelector('.card-meta').textContent = [r.stars ? `★ ${r.stars}` : '', `⟳ ${date}`].filter(Boolean).join('  ·  ');
           const badges = node.querySelector('.card-badges');
-          const matched = badgeMap.find(b => b.test.test(h));
-          const badge = document.createElement('span');
-          badge.className = 'badge';
-          badge.textContent = matched ? matched.label : 'oldal';
-          // add subtle pulse randomly
-          if (Math.random() > 0.6) badge.classList.add('pulse');
-          badges.appendChild(badge);
+          [r.lang || 'repo', r.home ? 'live' : ''].filter(Boolean).forEach((label, i) => {
+            const badge = document.createElement('span');
+            badge.className = 'badge' + (i === 1 ? ' pulse' : '');
+            badge.textContent = label;
+            badges.appendChild(badge);
+          });
           root.appendChild(node);
         });
+        const more = document.createElement('a');
+        more.className = 'card hint';
+        more.href = `https://github.com/${GITHUB_USER}?tab=repositories`;
+        more.target = '_blank'; more.rel = 'noopener';
+        more.innerHTML = `<div class="card-inner"><div class="card-title">${t().projectsMore}</div></div>`;
+        root.appendChild(more);
         attachCardTilt();
       } catch (err) {
-        // Fallback: list a hint card
-        root.innerHTML = `<div class="card hint"><div class="card-inner"><div class="card-title">${currentLang === 'en' ? 'No content available yet' : 'Még nincs tartalom'}</div></div></div>`;
+        root.innerHTML = `<a class="card hint" href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener"><div class="card-inner"><div class="card-title">${t().projectsError}</div></div></a>`;
       }
     }
     buildContentList();
@@ -874,7 +883,7 @@
       const ctx = canvas.getContext('2d');
       const GRID_SIZE = 15;
       let TILE_SIZE = 400 / GRID_SIZE;
-      
+
       function randomFreeCell(snakeArr) {
         let pos;
         do {
@@ -882,7 +891,7 @@
         } while (snakeArr.some(s => s.x === pos.x && s.y === pos.y));
         return pos;
       }
-      
+
       let snake = [{x: 7, y: 7}, {x: 6, y: 7}, {x: 5, y: 7}, {x: 4, y: 7}];
       let food = randomFreeCell(snake);
       let direction = {x: 1, y: 0};
@@ -954,7 +963,7 @@
       function draw() {
         ctx.fillStyle = '#1a1a2e';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
+
         // Grid lines
         ctx.strokeStyle = 'rgba(77, 124, 255, 0.15)';
         ctx.lineWidth = 1;
@@ -981,7 +990,7 @@
           const brightness = 50 + (idx / snake.length) * 20;
           ctx.fillStyle = `hsl(${hue}, 75%, ${brightness}%)`;
           ctx.fillRect(segment.x * TILE_SIZE + 2, segment.y * TILE_SIZE + 2, TILE_SIZE - 4, TILE_SIZE - 4);
-          
+
           if (idx === 0) {
             ctx.strokeStyle = `hsl(${hue}, 100%, 70%)`;
             ctx.lineWidth = 2;
@@ -992,7 +1001,7 @@
 
       function update() {
         if (paused || !running) return;
-        
+
         direction = nextDirection;
         const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
 
@@ -1296,11 +1305,9 @@
         const email = (input.value || '').trim();
         const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         if (!valid) { showToast(t.newsletterInvalid || 'Hibás e‑mail', 'error'); input.focus(); return; }
-        let list = [];
-        try { list = JSON.parse(localStorage.getItem('newsletterSubs') || '[]'); } catch (err) {}
-        if (list.includes(email.toLowerCase())) { showToast(t.newsletterDup || 'Már feliratkoztál.', ''); return; }
-        list.push(email.toLowerCase());
-        try { localStorage.setItem('newsletterSubs', JSON.stringify(list)); } catch (err) {}
+        const subject = encodeURIComponent('Feliratkozás – botondmegintaneten.hu');
+        const body = encodeURIComponent(`Szia Botond!\n\nSzeretnék értesítést kapni az új projektekről és tartalmakról erre a címre: ${email}\n`);
+        window.location.href = `mailto:buczibotond@gmail.com?subject=${subject}&body=${body}`;
         input.value = '';
         showToast(t.newsletterSuccess || 'Feliratkoztál! 🎉', 'success');
         const r = form.getBoundingClientRect();
@@ -1310,9 +1317,7 @@
     </script>
 
     <script>
-    /* ── EXTRA EFFECTS ──────────────────────────────────────────────────── */
 
-    // 1. Cursor spotlight: update CSS variables --cx / --cy
     (function cursorSpotlight() {
       let raf = null;
       let px = -1000, py = -1000;
@@ -1330,7 +1335,6 @@
       });
     })();
 
-    // 2. Particle / constellation background
     (function initParticles() {
       const canvas = document.createElement('canvas');
       canvas.setAttribute('aria-hidden', 'true');
@@ -1395,7 +1399,6 @@
       });
     })();
 
-    // 3. Logo glitch effect
     (function glitchLogo() {
       const logo = document.querySelector('.logo-wave');
       if (!logo) return;
@@ -1408,7 +1411,6 @@
       setTimeout(trigger, 2000 + Math.random() * 3000);
     })();
 
-    // 4. Magnetic button effect
     (function magneticBtns() {
       function attach(el) {
         if (el._magnet) return;
@@ -1423,7 +1425,7 @@
         el.addEventListener('mouseleave', () => { el.style.transform = ''; });
       }
       document.querySelectorAll('.button, .icon-btn').forEach(attach);
-      // Attach to dynamically injected buttons (e.g. skills, toasts)
+
       new MutationObserver(muts => {
         muts.forEach(m => m.addedNodes.forEach(n => {
           if (n.nodeType !== 1) return;
@@ -1433,7 +1435,6 @@
       }).observe(document.body, { childList: true, subtree: true });
     })();
 
-    // 5. Text scramble on section h2 when revealed
     (function textScramble() {
       const CHARS = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
       function scramble(el) {
@@ -1472,9 +1473,8 @@
       document.querySelectorAll('section h2').forEach(h => io.observe(h));
     })();
 
-    // 6. Custom cursor ring (smooth lerp)
     (function customCursor() {
-      if (window.matchMedia('(pointer: coarse)').matches) return; // skip on touch
+      if (window.matchMedia('(pointer: coarse)').matches) return;
       const ring = document.createElement('div');
       ring.id = 'cursorRing';
       document.body.appendChild(ring);
@@ -1505,7 +1505,6 @@
       })();
     })();
 
-    // 7. Card mouse-shine (update --mx / --my on each card)
     (function cardShine() {
       document.querySelectorAll('.card').forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -1514,7 +1513,7 @@
           card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         });
       });
-      // Also attach to dynamic cards
+
       new MutationObserver(muts => {
         muts.forEach(m => m.addedNodes.forEach(n => {
           if (n.nodeType !== 1) return;
@@ -1531,7 +1530,6 @@
       }
     })();
 
-    // 8. Hero floating orbs
     (function heroOrbs() {
       const hero = document.querySelector('.hero');
       if (!hero) return;
@@ -1548,7 +1546,6 @@
       });
     })();
 
-    // 9. Global ripple on click
     (function globalRipple() {
       document.addEventListener('click', (e) => {
         if (e.target.closest('button,a,input,textarea')) return;
@@ -1561,7 +1558,6 @@
       });
     })();
 
-    // 10. Shooting stars (random, occasional)
     (function shootingStars() {
       function spawn() {
         const el = document.createElement('div');
@@ -1580,18 +1576,17 @@
       setTimeout(spawn, 1500);
     })();
 
-    // 12. Generic 3D tilt (glare) a nem-gomb kártyákra / linkekre
     (function tilt3D() {
       if (window.matchMedia('(pointer: coarse)').matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const SEL = '.stat, .video-card, .ts-link, .about-link-btn, .skill-tag';
-      const GLARE_ON = new Set(['STAT', 'TS-LINK', 'ABOUT-LINK-BTN']); // logikai csak
+      const GLARE_ON = new Set(['STAT', 'TS-LINK', 'ABOUT-LINK-BTN']);
       function attach(el) {
         if (el._tilt) return;
         el._tilt = true;
         el.style.transformStyle = 'preserve-3d';
         el.style.willChange = 'transform';
-        // glare réteg (a nagyobb elemeknél)
+
         let glare = null;
         if (el.matches('.stat, .ts-link, .about-link-btn, .video-card')) {
           glare = document.createElement('span');
@@ -1628,7 +1623,6 @@
       }).observe(document.body, { childList: true, subtree: true });
     })();
 
-    // 13. Hero 3D réteges parallax (egérre reagál, mélységgel)
     (function heroParallax3D() {
       if (window.matchMedia('(pointer: coarse)').matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1663,7 +1657,6 @@
       }
     })();
 
-    // 14. Matrix rain overlay (parancsból / Konami-ra indul)
     const MatrixRain = (function () {
       let canvas, ctx, raf, cols, drops, running = false, fontSize = 16;
       const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄABCDEF0123456789<>*#@$%&';
@@ -1717,7 +1710,6 @@
       };
     })();
 
-    // 15. Interaktív terminál
     (function terminal() {
       const modal = document.getElementById('terminal');
       const body = document.getElementById('terminalBody');

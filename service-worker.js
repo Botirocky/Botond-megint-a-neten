@@ -1,8 +1,11 @@
-const CACHE_NAME = 'botond-site-v2';
+const CACHE_NAME = 'botond-site-v3';
 const ASSETS = [
+  './',
   './index.html',
   './style.css',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './favicon.ico',
+  './favicon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -23,20 +26,18 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
-  if (url.origin === location.origin) {
-    event.respondWith(
-      caches.match(req).then(res => res || fetch(req).then(resp => {
-        if (resp.ok && req.method === 'GET') {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, clone));
-        }
-        return resp;
-      }).catch(() => {
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html').then(r => r || Response.error());
-        }
-        return Response.error();
-      }))
-    );
-  }
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  event.respondWith(
+    fetch(req).then(resp => {
+      if (resp.ok) {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then(c => c.put(req, clone));
+      }
+      return resp;
+    }).catch(() =>
+      caches.match(req).then(res => res || (req.mode === 'navigate'
+        ? caches.match('./index.html').then(r => r || Response.error())
+        : Response.error()))
+    )
+  );
 });

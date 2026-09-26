@@ -1,4 +1,4 @@
-/* Base styles */
+
 :root {
   --bg: #ffffff;
   --text: #111111;
@@ -22,7 +22,6 @@
 
 html { scroll-behavior: smooth; }
 
-/* Keyframes */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -51,7 +50,7 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
-  /* Safe area for notched phones */
+
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
@@ -91,7 +90,6 @@ h1 {
 .logo-wave span:nth-child(odd) { animation-delay: .1s; }
 .logo-wave span:nth-child(even) { animation-delay: .35s; }
 
-/* Hero / typing */
 .hero { display:flex; gap:12px; align-items:center; padding: 18px; background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent); border-radius: 10px; margin-bottom: 12px; }
 .hero .typing { font-weight:600; font-size:18px; color:var(--primary); }
 .typing .cursor { display:inline-block; width:8px; height:18px; background:currentColor; margin-left:6px; vertical-align:middle; animation: blink .9s steps(1) infinite; }
@@ -133,8 +131,7 @@ nav a.active {
   background: var(--primary);
   color: #fff;
 }
-/* Sötét módban a --primary világoskék, fehér szöveggel rossz a kontraszt,
-   ezért sötétebb kék hátteret használunk az aktív menüpontnál. */
+
 :root.dark nav a.active {
   background: #1f6feb;
   color: #fff;
@@ -173,7 +170,6 @@ section.revealed {
   transform: translateY(0);
 }
 
-/* Snake game styles (inline) */
 #inlineSnakeStart {
   display: inline-flex;
   align-items: center;
@@ -232,7 +228,6 @@ section.revealed {
   .snake-canvas { aspect-ratio: 1 / 1; }
 }
 
-/* Cards */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -250,7 +245,7 @@ section.revealed {
   overflow: hidden;
   position: relative;
 }
-/* 3D tilt container */
+
 .card { transform-style: preserve-3d; will-change: transform; perspective: 800px; }
 .card .card-inner { transform: translateZ(0); transition: transform .12s ease, box-shadow .12s ease; }
 .card.tilt { box-shadow: 0 18px 40px rgba(0,0,0,.12); }
@@ -267,7 +262,6 @@ section.revealed {
   border: 1px solid var(--border);
 }
 
-/* pulsing badge */
 .badge.pulse { animation: badgePulse 1600ms ease-in-out infinite; }
 @keyframes badgePulse {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(31,111,235,0.12); }
@@ -278,7 +272,6 @@ section.revealed {
 .card-meta { color: var(--muted); font-size: 12px; }
 .card.hint { background: var(--surface); color: var(--muted); }
 
-/* Gallery */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -299,15 +292,12 @@ section.revealed {
   border-color: var(--primary);
 }
 
-/* Drag-to-scroll gallery */
 .gallery { cursor: grab; user-select: none; }
 .gallery.dragging { cursor: grabbing; }
 
-/* header parallax background */
 .header-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .06; background: radial-gradient(800px 400px at 10% 20%, var(--primary), transparent 20%), radial-gradient(600px 300px at 85% 80%, #ff8fb1, transparent 12%); transform: translate3d(0,0,0); transition: transform .12s linear; }
 .header-inner { position: relative; }
 
-/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -384,9 +374,6 @@ section.revealed {
   display: none;
 }
 
-/* Asztali nézet: a menü egy sorban, logó balra, menü + vezérlők jobbra.
-   1160px felett fér el mind a 9 menüpont + 3 vezérlőgomb túllógás nélkül;
-   ez alatt a rendezett hamburger-menü lép életbe. */
 @media (min-width: 1160px) {
   .header-inner { justify-content: flex-start; gap: 14px; max-width: 1240px; }
   .header-inner > h1 { margin-right: auto; }
@@ -396,7 +383,6 @@ section.revealed {
   nav a { white-space: nowrap; }
 }
 
-/* Mobile / tablet / keskeny desktop nav (hamburger) */
 @media (max-width: 1159px) {
   nav ul {
     position: fixed;
@@ -418,7 +404,6 @@ section.revealed {
   nav a { padding: 12px 14px; min-height: 44px; display: flex; align-items: center; }
 }
 
-/* Phone-first layout */
 @media (max-width: 600px) {
   .header-inner { padding: 0 12px; gap: 8px; }
   h1 { font-size: 16px; }
@@ -463,7 +448,6 @@ section.revealed {
   footer { padding: 16px 12px; font-size: 14px; }
 }
 
-/* Inline Snake section on phone */
 @media (max-width: 600px) {
   section#snake-game { padding: 12px; margin-bottom: 14px; }
   section#snake-game h2 { font-size: 1.2rem; }
@@ -477,7 +461,6 @@ section.revealed {
   section#snake-game .button { min-width: 0; flex: 1 1 33%; }
 }
 
-/* Tic-Tac-Toe on phone */
 @media (max-width: 600px) {
   .ttt-wrap { max-width: 100%; padding: 0 8px; }
   .ttt-board { max-width: min(100%, 260px); padding: 8px; gap: 4px; }
@@ -485,7 +468,6 @@ section.revealed {
   .ttt-wrap .button { min-width: 100%; min-height: 44px; }
 }
 
-/* Prevent iOS zoom on focus (inputs ≥16px) */
 input, select, textarea { font-size: 16px; }
 @media (max-width: 600px) {
   input, select, textarea { font-size: max(16px, 1rem); }
@@ -499,7 +481,6 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-/* Scroll to top */
 #toTop {
   position: fixed;
   right: 16px;
@@ -519,7 +500,6 @@ footer {
 
 #toTop.show { display: flex; }
 
-/* Utilities */
 .button {
   display: inline-flex;
   align-items: center;
@@ -538,7 +518,6 @@ footer {
 
 .muted { color: var(--muted); }
 
-/* Tic-Tac-Toe (Amőba) */
 .ttt-wrap {
   max-width: 320px;
   margin: 0 auto;
@@ -594,9 +573,6 @@ footer {
 :root.dark .ttt-cell.o { color: #f87171; }
 .ttt-wrap .button { min-width: 120px; }
 
-
-
-/* Visually hidden (accessibility) */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -609,7 +585,6 @@ footer {
   border: 0;
 }
 
-/* Scroll progress bar */
 #scrollProgress {
   position: fixed;
   top: 0;
@@ -622,7 +597,6 @@ footer {
   pointer-events: none;
 }
 
-/* Toast notifications */
 #toastContainer {
   position: fixed;
   bottom: 70px;
@@ -657,7 +631,6 @@ footer {
   to   { opacity: 0; transform: translateX(20px); }
 }
 
-/* Skills section — retro terminál chipek, skillenként saját neon-akcenttel */
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
@@ -665,7 +638,7 @@ footer {
   margin-top: 12px;
 }
 .skill-tag {
-  --sk: 138, 180, 248;            /* akcentszín (RGB) — a nth-child felülírja */
+  --sk: 138, 180, 248;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -685,7 +658,7 @@ footer {
   transition: transform .2s ease, box-shadow .25s ease,
               background .25s ease, border-color .25s ease;
 }
-/* terminál-prompt jel a chip elején */
+
 .skill-tag::before {
   content: '>';
   color: rgb(var(--sk));
@@ -693,7 +666,7 @@ footer {
   opacity: .85;
   text-shadow: 0 0 8px rgba(var(--sk), .7);
 }
-/* fénysöprés (scanline) hoverre */
+
 .skill-tag::after {
   content: '';
   position: absolute;
@@ -717,24 +690,23 @@ footer {
   font-size: 18px;
   filter: drop-shadow(0 0 4px rgba(var(--sk), .55));
 }
-/* skillenkénti retro paletta (a JS-beli sorrend szerint) */
-.skill-tag:nth-child(1)  { --sk: 87, 224, 143; }   /* Python — zöld */
-.skill-tag:nth-child(2)  { --sk: 247, 223, 30; }   /* JavaScript — sárga */
-.skill-tag:nth-child(3)  { --sk: 255, 138, 101; }  /* HTML & CSS — narancs */
-.skill-tag:nth-child(4)  { --sk: 130, 170, 255; }  /* C — kék */
-.skill-tag:nth-child(5)  { --sk: 255, 209, 102; }  /* Linux — borostyán */
-.skill-tag:nth-child(6)  { --sk: 199, 146, 234; }  /* Git & GitHub — lila */
-.skill-tag:nth-child(7)  { --sk: 79, 214, 255; }   /* ESP / IoT — cián */
-.skill-tag:nth-child(8)  { --sk: 255, 121, 198; }  /* Flipper Zero — rózsaszín */
-.skill-tag:nth-child(9)  { --sk: 80, 250, 123; }   /* Etikus hekk — neonzöld */
-.skill-tag:nth-child(10) { --sk: 139, 233, 253; }  /* AI & API — világoskék */
+
+.skill-tag:nth-child(1)  { --sk: 87, 224, 143; }
+.skill-tag:nth-child(2)  { --sk: 247, 223, 30; }
+.skill-tag:nth-child(3)  { --sk: 255, 138, 101; }
+.skill-tag:nth-child(4)  { --sk: 130, 170, 255; }
+.skill-tag:nth-child(5)  { --sk: 255, 209, 102; }
+.skill-tag:nth-child(6)  { --sk: 199, 146, 234; }
+.skill-tag:nth-child(7)  { --sk: 79, 214, 255; }
+.skill-tag:nth-child(8)  { --sk: 255, 121, 198; }
+.skill-tag:nth-child(9)  { --sk: 80, 250, 123; }
+.skill-tag:nth-child(10) { --sk: 139, 233, 253; }
 @keyframes skillWiggle {
   0%, 100% { transform: rotate(0) scale(1); }
   30%      { transform: rotate(-12deg) scale(1.18); }
   60%      { transform: rotate(10deg)  scale(1.1); }
 }
 
-/* Footer improvements */
 .footer-links {
   display: flex;
   justify-content: center;
@@ -755,10 +727,6 @@ footer {
   background: rgba(31,111,235,.08);
 }
 
-
-/* ── EXTRA EFFECTS ─────────────────────────────────────────────────────────── */
-
-/* Cursor spotlight (via CSS vars --cx / --cy set by JS) */
 body {
   background:
     radial-gradient(700px circle at var(--cx, -1000px) var(--cy, -1000px),
@@ -774,7 +742,6 @@ body {
     var(--bg);
 }
 
-/* Custom cursor ring */
 #cursorRing {
   position: fixed;
   width: 30px;
@@ -795,7 +762,6 @@ body {
   border-color: #a78bfa;
 }
 
-/* Logo glitch */
 @keyframes glitchA {
   0%,100% { clip-path: inset(0 0 85% 0); transform: translate(-4px, 0) skewX(-3deg); color: #00ffff; }
   33%      { clip-path: inset(35% 0 45% 0); transform: translate(4px, 0) skewX(2deg); color: #00ffff; }
@@ -829,7 +795,6 @@ body {
   animation: glitchB .38s steps(2) forwards;
 }
 
-/* Neon pulse on inline snake canvas */
 @keyframes neonPulse {
   0%,100% {
     box-shadow:
@@ -849,7 +814,6 @@ body {
   animation: neonPulse 2.5s ease-in-out infinite;
 }
 
-/* Animated border glow on snake & ttt sections */
 @keyframes sectionHue {
   0%,100% { border-color: var(--primary); box-shadow: 0 10px 40px rgba(31,111,235,.12); }
   33%      { border-color: #a78bfa;       box-shadow: 0 10px 40px rgba(167,139,250,.18); }
@@ -860,7 +824,6 @@ section#tic-tac-toe {
   animation: sectionHue 6s ease-in-out infinite;
 }
 
-/* Card mouse-shine overlay (updated via JS custom props) */
 .card::after {
   content: '';
   position: absolute;
@@ -877,7 +840,6 @@ section#tic-tac-toe {
 }
 .card:hover::after { opacity: 1; }
 
-/* Floating decorative orbs in hero */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
@@ -892,14 +854,11 @@ section#tic-tac-toe {
 }
 section#home { position: relative; overflow: hidden; }
 
-/* Skill tag stagger (entrance handled by JS) */
 .skill-tag { opacity: 0; }
 .skill-tag.visible { opacity: 1; transition: opacity .4s ease, transform .4s ease; }
 
-/* Section h2 scramble flicker */
 .scrambling { color: var(--primary); }
 
-/* Ripple on click anywhere */
 .global-ripple {
   position: fixed;
   border-radius: 50%;
@@ -913,7 +872,6 @@ section#home { position: relative; overflow: hidden; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
 
-/* Shooting stars */
 @keyframes shootingStar {
   0%   { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 1; }
   100% { transform: translateX(400px) translateY(200px) rotate(-35deg); opacity: 0; }
@@ -930,15 +888,11 @@ section#home { position: relative; overflow: hidden; }
   opacity: 0;
 }
 
-/* ── ADDED IMPROVEMENTS ─────────────────────────────────────────────────────── */
-
-/* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-/* Section h2 typography */
 section > h2 {
   margin-top: 0;
   margin-bottom: 18px;
@@ -947,7 +901,6 @@ section > h2 {
   letter-spacing: -0.01em;
 }
 
-/* Gradient underline on section headings */
 section > h2::after {
   content: '';
   display: block;
@@ -958,7 +911,6 @@ section > h2::after {
   border-radius: 1px;
 }
 
-/* Link styling in body text */
 section p a {
   color: var(--primary);
   text-underline-offset: 3px;
@@ -967,7 +919,6 @@ section p a {
 }
 section p a:hover { text-decoration-color: var(--primary); }
 
-/* About section two-column layout */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -1006,7 +957,6 @@ section p a:hover { text-decoration-color: var(--primary); }
   .about-links { flex-direction: row; flex-wrap: wrap; }
 }
 
-/* Contact card layout */
 .contact-card {
   display: flex;
   align-items: center;
@@ -1039,7 +989,6 @@ section p a:hover { text-decoration-color: var(--primary); }
 }
 .contact-info a:hover { color: var(--primary); }
 
-/* Smooth theme-switch transition on key elements */
 body, header, footer, .button, .icon-btn, nav ul,
 .badge, .skill-tag, .ttt-cell, .ttt-board, input,
 .toast, .contact-card, .about-link-btn {
@@ -1047,11 +996,10 @@ body, header, footer, .button, .icon-btn, nav ul,
   transition-duration: .2s;
   transition-timing-function: ease;
 }
-/* Don't override animation-driven transitions */
+
 .hero-orb, .shooting-star, .global-ripple, .ripple, canvas,
 .logo-wave span, #scrollProgress { transition: none !important; }
 
-/* prefers-reduced-motion: disable decorative animations */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -1065,9 +1013,6 @@ body, header, footer, .button, .icon-btn, nav ul,
   section#snake-game, section#tic-tac-toe { animation: none; }
 }
 
-/* ── ADDED FEATURES (talkingsasquach-inspired) ───────────────────────── */
-
-/* Marquee ticker */
 .marquee {
   overflow: hidden;
   white-space: nowrap;
@@ -1087,14 +1032,12 @@ body, header, footer, .button, .icon-btn, nav ul,
 .marquee-track span { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* Stats counters */
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .stat { text-align: center; padding: 18px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .stat:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 10px 26px rgba(31,111,235,.15); }
 .stat-num { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1; background: linear-gradient(135deg, var(--primary), #a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .stat-label { margin-top: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
-/* Video grid */
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .video-card { display: block; text-decoration: none; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .video-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 14px 32px rgba(31,111,235,.18); }
@@ -1105,23 +1048,19 @@ body, header, footer, .button, .icon-btn, nav ul,
 .video-info { padding: 12px 14px; }
 .video-title { font-weight: 600; font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Newsletter */
 .newsletter-card { max-width: 520px; }
 .newsletter-form { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .newsletter-form input { flex: 1; min-width: 200px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px; transition: border-color .2s ease, box-shadow .2s ease; }
 .newsletter-form input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(31,111,235,.18); }
 
-/* Discord / community CTA */
 #community { background: linear-gradient(135deg, var(--surface), rgba(88,101,242,.12)); }
 .discord-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .discord-cta-text h2 { margin: 0 0 6px; }
 .discord-cta-text p { margin: 0; }
 .discord-btn { background: linear-gradient(135deg, #5865F2, #7983f5) !important; border-color: #5865F2 !important; color: #fff !important; white-space: nowrap; }
 
-/* Toast error variant */
 .toast.error { border-left-color: #ff6b6b; }
 
-/* Responsive for added features */
 @media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) {
   .video-grid { grid-template-columns: 1fr 1fr; }
@@ -1133,10 +1072,6 @@ body, header, footer, .button, .icon-btn, nav ul,
   .marquee-track span { font-size: 12px; }
 }
 
-
-/* ══ TALKINGSASQUACH-INSPIRED RETRO / SYNTHWAVE THEME ══════════════════ */
-
-/* Animated synthwave landscape background (neon grid + glowing horizon) */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -1164,7 +1099,6 @@ body::after {
 
 body { background: #04010d; }
 
-/* Neon glowing hacker headings */
 .logo-wave {
   font-family: 'VT323', monospace;
   font-size: clamp(16px, 2.4vw, 28px);
@@ -1178,7 +1112,6 @@ section > h2 {
   text-shadow: 1px 1px 2px #000, 0 0 8px rgba(22,22,231,.85), 0 0 3px rgba(7,7,170,.9);
 }
 
-/* Hero: link-in-bio over the animated scene */
 section#home { background: transparent; border: none; box-shadow: none; padding-top: 24px; }
 .ts-hero { text-align: center; padding: 44px 12px 36px; animation: fadeIn 1.4s ease both; }
 .ts-title {
@@ -1215,16 +1148,13 @@ section#home { background: transparent; border: none; box-shadow: none; padding-
 }
 .ts-ico { font-size: 22px; image-rendering: pixelated; filter: drop-shadow(0 0 4px rgba(0,153,255,.6)); }
 
-/* Footer neon */
 footer { background: rgba(4,1,13,.6); }
 footer p, footer a { font-family: 'VT323', monospace; font-size: 18px; color: #59c2ff; text-shadow: 0 0 6px rgba(0,153,255,.6); }
 
-/* Buttons + marquee tuned to the neon vibe */
 .button:hover { box-shadow: 0 0 14px rgba(20,33,206,.55); }
 .marquee { background: linear-gradient(90deg, #1421ce, #6a0dad); }
 .marquee-track span { font-family: 'VT323', monospace; font-size: 16px; text-shadow: 0 0 6px rgba(0,153,255,.7); }
 
-/* Stat numbers glow */
 .stat-num { text-shadow: 0 0 14px rgba(0,153,255,.45); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1233,24 +1163,15 @@ footer p, footer a { font-family: 'VT323', monospace; font-size: 18px; color: #5
 }
 @media (max-width: 600px) { .logo-wave { font-size: clamp(14px, 4.4vw, 22px); } }
 
-
-/* ══════════════════════════════════════════════════════════════════════════
-   ✦ NEON POLISH PASS — kohézió a synthwave témához
-   Üveges felületek, finom neon-glow, gördülékenyebb reveal, CRT scanline.
-   A felület-hátterek :root.dark alá vannak zárva (ez az alapértelmezett téma),
-   hogy a világos mód olvashatósága ne romoljon.
-   ══════════════════════════════════════════════════════════════════════════ */
-
 :root {
-  --neon:    #00aaff;   /* elektromos kék   */
-  --neon-2:  #a855f7;   /* neon lila        */
-  --neon-3:  #ff3ca0;   /* neon pink        */
-  --neon-cy: #22e0ff;   /* cián             */
+  --neon:    #00aaff;
+  --neon-2:  #a855f7;
+  --neon-3:  #ff3ca0;
+  --neon-cy: #22e0ff;
 }
 
-/* ── Gördülékenyebb, görgetésre induló szekció-belépés ───────────────────── */
 section {
-  animation: none;                     /* a régi betöltéskori fadeUp kikapcsolva */
+  animation: none;
   transition:
     opacity .7s cubic-bezier(.22,.61,.36,1),
     transform .7s cubic-bezier(.22,.61,.36,1),
@@ -1270,7 +1191,6 @@ section.revealed {
   filter: none;
 }
 
-/* ── Üveges neon szekció-felület (sötét téma) ────────────────────────────── */
 :root.dark section:not(#home) {
   background:
     linear-gradient(165deg, rgba(14,20,52,.72), rgba(8,9,28,.60));
@@ -1282,7 +1202,7 @@ section.revealed {
   backdrop-filter: blur(9px) saturate(1.18);
   position: relative;
 }
-/* Finom színátmenetes neon-keret (maszkolt, csak a szegélyt festi) */
+
 :root.dark section:not(#home)::before {
   content: '';
   position: absolute;
@@ -1299,13 +1219,11 @@ section.revealed {
   opacity: .55;
 }
 
-/* A játékszekciók maradjanak jól olvashatók (nem áttetsző háttér) */
 :root.dark section#snake-game,
 :root.dark section#tic-tac-toe {
   background: linear-gradient(165deg, rgba(10,12,34,.94), rgba(6,7,22,.94));
 }
 
-/* ── Neonos szekció-cím aláhúzás ─────────────────────────────────────────── */
 section > h2::after {
   width: 64px;
   height: 3px;
@@ -1317,7 +1235,6 @@ section > h2::after {
 }
 @keyframes underlineFlow { to { background-position: 220% 0; } }
 
-/* ── Üveges neon kártyák ─────────────────────────────────────────────────── */
 :root.dark .card {
   background: linear-gradient(160deg, rgba(16,22,56,.66), rgba(10,11,30,.50));
   border: 1px solid rgba(0,170,255,.20);
@@ -1336,7 +1253,6 @@ section > h2::after {
   text-shadow: 0 0 6px rgba(0,153,255,.5);
 }
 
-/* ── Stat-dobozok, videó-kártyák, kontakt, hírlevél: üveges neon ─────────── */
 :root.dark .stat,
 :root.dark .video-card,
 :root.dark .contact-card,
@@ -1362,7 +1278,6 @@ section > h2::after {
   box-shadow: 0 8px 22px rgba(0,90,200,.4), 0 0 20px rgba(0,153,255,.4);
 }
 
-/* ── Neon gombok (sötét téma) ────────────────────────────────────────────── */
 :root.dark .button {
   border: 1px solid rgba(0,170,255,.42);
   background: linear-gradient(135deg, rgba(0,110,220,.16), rgba(120,45,210,.14));
@@ -1382,7 +1297,6 @@ section > h2::after {
   box-shadow: 0 0 14px rgba(0,153,255,.4);
 }
 
-/* ── Neonos aktív navigáció ──────────────────────────────────────────────── */
 :root.dark nav a::after { box-shadow: 0 0 8px var(--neon); }
 :root.dark nav a:hover { text-shadow: 0 0 8px rgba(0,153,255,.7); }
 :root.dark nav a.active {
@@ -1390,7 +1304,6 @@ section > h2::after {
   box-shadow: 0 0 16px rgba(0,153,255,.45);
 }
 
-/* ── Amőba tábla neon ────────────────────────────────────────────────────── */
 :root.dark .ttt-board {
   background: rgba(8,10,30,.7);
   border-color: rgba(0,170,255,.3);
@@ -1406,7 +1319,6 @@ section > h2::after {
   box-shadow: inset 0 0 18px rgba(0,153,255,.45);
 }
 
-/* ── Vissza-a-tetejére és toast neonja ───────────────────────────────────── */
 :root.dark #toTop {
   background: linear-gradient(135deg, rgba(0,120,230,.6), rgba(120,40,200,.5));
   border-color: rgba(0,170,255,.5);
@@ -1421,7 +1333,6 @@ section > h2::after {
   backdrop-filter: blur(8px);
 }
 
-/* ── Neon görgetősáv ─────────────────────────────────────────────────────── */
 :root.dark ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--neon), var(--neon-2));
   border-radius: 3px;
@@ -1430,13 +1341,12 @@ section > h2::after {
   background: linear-gradient(180deg, var(--neon-cy), var(--neon-3));
 }
 
-/* ── CRT scanline + vignette overlay (csak sötét témában) ────────────────── */
 .crt-overlay { display: none; }
 :root.dark .crt-overlay {
   display: block;
   position: fixed;
   inset: 0;
-  z-index: 60;                 /* tartalom fölött, de fejléc/modál/toast alatt */
+  z-index: 60;
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
@@ -1460,7 +1370,6 @@ section > h2::after {
   99%           { opacity: .28; }
 }
 
-/* ── 3D tilt glare réteg ─────────────────────────────────────────────────── */
 .stat, .video-card, .ts-link, .about-link-btn {
   position: relative;
   overflow: hidden;
@@ -1476,7 +1385,6 @@ section > h2::after {
   z-index: 2;
 }
 
-/* ── Matrix eső overlay ──────────────────────────────────────────────────── */
 .matrix-canvas {
   position: fixed;
   inset: 0;
@@ -1489,7 +1397,6 @@ section > h2::after {
 }
 .matrix-canvas.on { opacity: .9; }
 
-/* ── Interaktív terminál ─────────────────────────────────────────────────── */
 .terminal {
   position: fixed;
   inset: 0;
@@ -1606,7 +1513,6 @@ section > h2::after {
   .terminal-body, .terminal-input, .term-prompt { font-size: 16px; }
 }
 
-/* ── Reduced-motion: minden statikus és olvasható marad ──────────────────── */
 @media (prefers-reduced-motion: reduce) {
   section, section:not(.revealed) {
     opacity: 1 !important;
@@ -1617,3 +1523,23 @@ section > h2::after {
   .crt-overlay { animation: none !important; }
   .matrix-canvas { display: none !important; }
 }
+
+.card-desc { color: var(--text); opacity: .85; font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+a.card.hint { text-decoration: none; display: flex; align-items: center; justify-content: center; text-align: center; }
+a.card.hint:hover { color: var(--primary); }
+
+.snake-wrap { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 600px; margin: 0 auto; }
+.snake-canvas-wrap { display: flex; justify-content: center; }
+.snake-panel { display: flex; flex-direction: column; gap: 16px; }
+.snake-buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.snake-buttons .button { flex: 1; min-width: 80px; }
+.snake-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+.snake-score { padding: 12px; background: var(--surface); border-radius: 8px; border: 1px solid var(--border); }
+.snake-score-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.snake-score-value { font-size: 24px; font-weight: bold; color: var(--primary); }
+.snake-score-value.best { font-size: 20px; }
+.snake-score-name { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.snake-name { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 14px; }
+.snake-download { width: 100%; padding: 12px; }
+
+[hidden] { display: none !important; }
