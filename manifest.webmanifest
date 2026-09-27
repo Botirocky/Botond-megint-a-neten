@@ -1,15 +1,15 @@
 {
-  "name": "botondmegintaneten.hu",
+  "name": "Buczi Botond – botondmegintaneten.hu",
   "short_name": "botond",
-  "description": "Etikus hekk, kódok, tippek és projektek – Botond megint a neten.",
+  "description": "Buczi Botond – etikus hekkelés, Linux-szerverek, beágyazott rendszerek és projektek.",
   "lang": "hu",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "./favicon-192.png",

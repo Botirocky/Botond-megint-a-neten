@@ -1,8 +1,9 @@
-const CACHE_NAME = 'botond-site-v3';
+const CACHE_NAME = 'botond-site-v4';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
+  './app.js',
   './manifest.webmanifest',
   './favicon.ico',
   './favicon-192.png'

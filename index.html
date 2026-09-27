@@ -1,1911 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title>botondmegintaneten.hu</title>
-    <meta name="description" content="Botond megint a neten – etikus hekk, kódok, tippek és elérhetőség.">
-    <meta property="og:title" content="botondmegintaneten.hu">
-    <meta property="og:description" content="Etikus hekk és kódok – Botond megint a neten">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://botondmegintaneten.hu">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#04010d">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Buczi Botond – botondmegintaneten.hu</title>
+  <meta name="description" content="Buczi Botond személyes oldala: etikus hekkelés, Linux-szerverek, beágyazott rendszerek és saját projektek.">
+  <meta property="og:title" content="Buczi Botond – botondmegintaneten.hu">
+  <meta property="og:description" content="Etikus hekkelés, Linux-szerverek, beágyazott rendszerek és saját projektek.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://botondmegintaneten.hu">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090b">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
-    <div id="scrollProgress" role="progressbar" aria-hidden="true"></div>
-    <div class="crt-overlay" aria-hidden="true"></div>
-    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
-    <header>
-        <div class="header-inner">
-        <div class="header-bg" aria-hidden="true"></div>
-        <h1 class="logo-wave"><span>b</span><span>o</span><span>t</span><span>o</span><span>n</span><span>d</span><span>m</span><span>e</span><span>g</span><span>i</span><span>n</span><span>t</span><span>a</span><span>n</span><span>e</span><span>t</span><span>e</span><span>n</span><span>.</span><span>h</span><span>u</span></h1>
-            <div class="controls">
-                <button id="themeToggle" class="icon-btn" aria-label="Téma váltása" title="Világos/Sötét mód">🌙</button>
-                <button id="termToggle" class="icon-btn" aria-label="Terminál megnyitása" title="Terminál (parancsok)">&gt;_</button>
-                <button id="langToggle" class="icon-btn" aria-label="Nyelv váltása" title="Magyar / English">EN</button>
-                <button id="hamburger" class="icon-btn hamburger" aria-label="Menü" title="Menü">☰</button>
-            </div>
-            <nav>
-                <ul id="mainNav">
-                    <li><a href="#home">Főoldal</a></li>
-                    <li><a href="#about">Rólam</a></li>
-                    <li><a href="#content">Projektek</a></li>
-                    <li><a href="#gallery">Galéria</a></li>
-                    <li><a href="#videos">Videók</a></li>
-                    <li><a href="#" class="snake-menu-link">Snake</a></li>
-                    <li><a href="#tic-tac-toe">Amőba</a></li>
-                    <li><a href="#skills">Ismeretek</a></li>
-                    <li><a href="#contact">Elérhetőség</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>⚡ ETIKUS HEKK</span><span>•</span><span>🐍 PYTHON</span><span>•</span><span>🌐 WEB</span><span>•</span><span>📡 ESP / IoT</span><span>•</span><span>🐬 FLIPPER ZERO</span><span>•</span><span>🤖 AI &amp; API</span><span>•</span><span>🐧 LINUX</span><span>•</span><span>🔓 CTF</span><span>•</span>
-        <span>⚡ ETIKUS HEKK</span><span>•</span><span>🐍 PYTHON</span><span>•</span><span>🌐 WEB</span><span>•</span><span>📡 ESP / IoT</span><span>•</span><span>🐬 FLIPPER ZERO</span><span>•</span><span>🤖 AI &amp; API</span><span>•</span><span>🐧 LINUX</span><span>•</span><span>🔓 CTF</span><span>•</span>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Kezdőlap">
+        <span class="brand-prompt">~/</span>botond
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Fő navigáció">
+        <a href="#projects" data-i18n="navProjects">Projektek</a>
+        <a href="#devlog" data-i18n="navLog">Napló</a>
+        <a href="#uses" data-i18n="navUses">Eszközök</a>
+        <a href="#security" data-i18n="navSecurity">Biztonság</a>
+        <a href="#contact" data-i18n="navContact">Kapcsolat</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" id="paletteOpen" type="button" aria-label="Keresés és parancsok (Ctrl+K)">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span data-i18n="searchLabel">Keresés</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="termOpen" type="button" aria-label="Terminál megnyitása" title="Terminál (`)">
+          <svg class="icon"><use href="#i-terminal"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Téma váltása">
+          <svg class="icon"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="siteNav">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
       </div>
     </div>
-    <main class="container">
-        <section id="home">
-        <div class="ts-hero">
-          <h2 class="ts-title">BOTOND</h2>
-          <p class="ts-subtitle">&gt; etikus hekk_ &bull; kódok &bull; tech</p>
-          <div class="ts-links">
-            <a class="ts-link" href="https://github.com/Botirocky" target="_blank" rel="noopener"><span class="ts-ico">🐙</span>GitHub</a>
-            <a class="ts-link" href="https://linktr.ee/Botirocky" target="_blank" rel="noopener"><span class="ts-ico">🔗</span>Linktree</a>
-            <a class="ts-link" href="https://www.youtube.com/@Botirocky" target="_blank" rel="noopener"><span class="ts-ico">▶️</span>YouTube</a>
-            <a class="ts-link" data-discord href="https://discord.gg/" target="_blank" rel="noopener"><span class="ts-ico">💬</span>Discord</a>
-            <a class="ts-link" href="mailto:buczibotond@gmail.com"><span class="ts-ico">✉️</span>E‑mail</a>
-          </div>
-        </div>
-        <div class="hero">
-          <div>
-          <h2>Főoldal</h2>
-          <p class="muted">Az oldal fejlesztés alatt. Kérem az esetleges hibákat jelezze az alábbi e‑mail címen.</p>
-          </div>
-          <div class="typing" aria-hidden="true">Itt lesz majd: <span id="typingTarget"></span><span class="cursor"></span></div>
-        </div>
-        </section>
-        <section id="about">
-            <h2>Rólam</h2>
-            <div class="about-grid">
-              <div class="about-text">
-                <p>Üdv, Botond vagyok. Szeretném ha ez az oldal egy jó gyakorlás lenne nekem és azon más embereknek akik hozzám hasonlóan érdeklődnek a kódolás és tech iránt.
-                Minden projektem megtalálod <a href="https://github.com/Botirocky" target="_blank" rel="noopener">Github-on.</a></p>
-                <p>A Linktree-men megtalálod a további elérhetőségeim <a href="https://linktr.ee/Botirocky?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWQNl2-lInl7A3nWM9S7Xys6Ys8_gdXIOU9fBeKkBRAvNe1Qx08PTWVAqwew_aem_MPR7IXLgXqppxHNUVWi5Sg" target="_blank" rel="noopener">itt.</a></p>
-              </div>
-              <div class="about-links">
-                <a href="https://github.com/Botirocky" class="about-link-btn" target="_blank" rel="noopener">🐙 GitHub</a>
-                <a href="https://linktr.ee/Botirocky" class="about-link-btn" target="_blank" rel="noopener">🔗 Linktree</a>
-                <a href="mailto:buczibotond@gmail.com" class="about-link-btn">✉ E‑mail</a>
-              </div>
-            </div>
-        </section>
-        <section id="stats">
-            <h2 data-i18n="statsTitle">Számokban</h2>
-            <div class="stats-grid">
-              <div class="stat">
-                <div class="stat-num" data-target="25" data-suffix="+">0</div>
-                <div class="stat-label" data-i18n="statProjects">Projekt</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num" id="statRepoNum" data-target="13">0</div>
-                <div class="stat-label" data-i18n="statRepos">GitHub repó</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num" data-target="4" data-suffix="+">0</div>
-                <div class="stat-label" data-i18n="statYears">Év kódolás</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num" data-target="999" data-suffix="+">0</div>
-                <div class="stat-label" data-i18n="statCoffee">Elfogyott kávé</div>
-              </div>
-            </div>
-        </section>
-        <section id="content">
-            <h2>Projektek</h2>
-        <div id="contentList" class="card-grid" aria-live="polite"></div>
-        <template id="cardTpl">
-          <a class="card" target="_blank" rel="noopener">
-          <div class="card-inner">
-            <div class="card-badges"></div>
-            <div class="card-title"></div>
-            <div class="card-meta"></div>
-          </div>
-          </a>
-        </template>
-        </section>
-        <section id="gallery">
-            <h2>Példaképeim</h2>
-            <div class="gallery" id="galleryGrid">
+  </header>
 
-                <img loading="lazy" src="https://cerebrodigital.net/wp-content/uploads/2025/09/portada-12.jpg" alt="Linus Torvalds" class="glight">
-                <img loading="lazy" src="https://i.scdn.co/image/ab67616d0000b2737c8786f3c0b85ec3a60d011b" alt="Tecak" class="glight">
-                <img loading="lazy" src="https://yt3.googleusercontent.com/ytc/AIdro_k2s1oV-ElOIvdSw3y-93nHW7TioYxFoWwF5i2um4PN-cs=s900-c-k-c0x00ffffff-no-rj" alt="Terry Davis" class="glight">
-            </div>
-        </section>
-        <section id="videos">
-            <h2 data-i18n="videosTitle">Legújabb videók</h2>
-            <div class="video-grid" id="videoGrid" aria-live="polite"></div>
-        </section>
-        <section id="skills">
-            <h2 id="skills-title">Ismeretek</h2>
-            <div class="skills-grid" id="skillsGrid"></div>
-        </section>
-        <section id="newsletter">
-            <h2 data-i18n="newsletterTitle">Iratkozz fel</h2>
-            <div class="newsletter-card">
-              <p class="muted" data-i18n="newsletterDesc">Kapj értesítést az új projektekről és tartalmakról. Spam nélkül.</p>
-              <form id="newsletterForm" class="newsletter-form" novalidate>
-                <input id="newsletterEmail" type="email" required placeholder="E‑mail címed" data-i18n-ph="newsletterPlaceholder" aria-label="E‑mail">
-                <button class="button" type="submit" data-i18n="newsletterButton">Feliratkozás</button>
-              </form>
-            </div>
-        </section>
-        <section id="community">
-            <div class="discord-cta">
-              <div class="discord-cta-text">
-                <h2 data-i18n="communityTitle">Csatlakozz a közösséghez</h2>
-                <p class="muted" data-i18n="communityDesc">Beszélgess kódolásról, techről és etikus hekkről a Discord szerveremen.</p>
-              </div>
-              <a class="button discord-btn" data-discord href="https://discord.gg/" target="_blank" rel="noopener" data-i18n="communityButton">💬 Discord meghívó</a>
-            </div>
-        </section>
-        <section id="contact">
-            <h2>Elérhetőség</h2>
-            <div class="contact-card">
-              <div class="contact-info">
-                <span class="contact-label">E‑mail</span>
-                <a id="emailLink" href="mailto:buczibotond@gmail.com">buczibotond@gmail.com</a>
-              </div>
-              <button id="copyEmail" class="button" type="button">Másolás</button>
-            </div>
-        </section>
-        <section id="snake-game" class="revealed" role="region" aria-labelledby="snake-title" style="--d: 400ms;">
-            <h2 id="snake-title">Játssz Snake-et</h2>
-            <div class="snake-wrap">
-              <div class="snake-canvas-wrap">
-                <canvas id="inlineSnakeCanvas" class="snake-canvas" width="400" height="400" aria-label="Snake játék"></canvas>
-              </div>
-              <div class="snake-panel">
-                <div class="snake-buttons">
-                  <button id="inlineSnakeStart" class="button" type="button">▶ Start</button>
-                  <button id="inlineSnakePause" class="button" type="button">⏸ Szünet</button>
-                  <button id="inlineSnakeReset" class="button" type="button">🔄 Újra</button>
-                </div>
-                <div class="snake-scores">
-                  <div class="snake-score">
-                    <div class="snake-score-label">PONT</div>
-                    <div class="snake-score-value"><span id="inlineSnakeScore">0</span></div>
-                  </div>
-                  <div class="snake-score">
-                    <div class="snake-score-label">LEGJOBB</div>
-                    <div class="snake-score-value best"><span id="inlineSnakeBest">0</span></div>
-                    <div class="snake-score-name"><span id="inlineSnakeBestName"></span></div>
-                  </div>
-                </div>
-                <label for="inlineSnakeName" class="visually-hidden">Név a ranglistához</label>
-                <input id="inlineSnakeName" class="snake-name" type="text" placeholder="💾 Add meg a neved" maxlength="15" aria-label="Neved a ranglistához">
-                <button id="inlineSnakeDownload" class="button snake-download" type="button">📥 Letöltés (Logfile)</button>
-              </div>
-            </div>
-        </section>
-        <section id="tic-tac-toe" class="revealed" role="region" aria-labelledby="ttt-title" style="--d: 400ms;">
-            <h2 id="ttt-title">Amőba (Tic-Tac-Toe)</h2>
-            <div class="ttt-wrap">
-                <p class="ttt-status" id="tttStatus" aria-live="polite">X következik</p>
-                <div class="ttt-board" id="tttBoard" role="grid" aria-label="Amőba tábla 3x3">
-                    <button type="button" class="ttt-cell" data-i="0" aria-label="Mező 1"></button>
-                    <button type="button" class="ttt-cell" data-i="1" aria-label="Mező 2"></button>
-                    <button type="button" class="ttt-cell" data-i="2" aria-label="Mező 3"></button>
-                    <button type="button" class="ttt-cell" data-i="3" aria-label="Mező 4"></button>
-                    <button type="button" class="ttt-cell" data-i="4" aria-label="Mező 5"></button>
-                    <button type="button" class="ttt-cell" data-i="5" aria-label="Mező 6"></button>
-                    <button type="button" class="ttt-cell" data-i="6" aria-label="Mező 7"></button>
-                    <button type="button" class="ttt-cell" data-i="7" aria-label="Mező 8"></button>
-                    <button type="button" class="ttt-cell" data-i="8" aria-label="Mező 9"></button>
-                </div>
-                <button type="button" id="tttReset" class="button">Új játék</button>
-            </div>
-        </section>
-    </main>
-    <button id="toTop" aria-label="Vissza a tetejére" title="Vissza a tetejére">↑</button>
-
-    <div id="terminal" class="terminal" role="dialog" aria-modal="true" aria-label="Terminál" hidden>
-      <div class="terminal-window" role="document">
-        <div class="terminal-bar">
-          <span class="term-dot red" aria-hidden="true"></span>
-          <span class="term-dot yellow" aria-hidden="true"></span>
-          <span class="term-dot green" aria-hidden="true"></span>
-          <span class="terminal-title">botond@neten: ~</span>
-          <button class="terminal-close" id="terminalClose" type="button" aria-label="Terminál bezárása">✕</button>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="prompt">$</span> whoami</p>
+          <h1>Buczi Botond</h1>
+          <p class="lead" data-i18n="heroLead">Hobbi fejlesztő. Linux-szerverekkel, hálózatokkal és beágyazott hardverrel foglalkozom – az etikus hekkelés szemszögéből: megérteni, hogyan működik valami, hogy biztonságosabbá lehessen tenni.</p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="heroStatus">Jelenleg: saját szerverpark egy Raspberry Pi-n</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects"><span data-i18n="heroCta">Projektek</span><svg class="icon"><use href="#i-chevron"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
+          </div>
         </div>
-        <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
-        <div class="terminal-input-line">
-          <span class="term-prompt">botond@neten:~$</span>
-          <input id="terminalInput" class="terminal-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Parancs beírása">
+        <aside class="spec-card" aria-label="Röviden">
+          <div class="spec-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="spec-title">botond.conf</span></div>
+          <dl class="spec-list">
+            <div><dt>stack</dt><dd>Python · C · JavaScript</dd></div>
+            <div><dt>os</dt><dd>CachyOS · Debian</dd></div>
+            <div><dt>hw</dt><dd>ESP32 · Flipper Zero · Raspberry Pi</dd></div>
+            <div><dt data-i18n="specFocus">fókusz</dt><dd data-i18n="specFocusVal">biztonság · self-hosting</dd></div>
+            <div><dt>repos</dt><dd id="specRepos">…</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="about-title" data-i18n="aboutTitle">Amivel foglalkozom</h2>
+          <p class="section-sub" data-i18n="aboutSub">Ez az oldal gyakorlás nekem, és hasznos lehet mindenkinek, akit hozzám hasonlóan érdekel a kódolás és a tech.</p>
+        </header>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <svg class="icon icon-lg"><use href="#i-shield"/></svg>
+            <h3 data-i18n="focus1Title">Biztonság</h3>
+            <p data-i18n="focus1Body">Etikus hekkelés, hálózatbiztonság és CTF-feladatok. Kizárólag saját vagy engedéllyel tesztelhető rendszereken.</p>
+          </article>
+          <article class="focus-card">
+            <svg class="icon icon-lg"><use href="#i-cpu"/></svg>
+            <h3 data-i18n="focus2Title">Beágyazott rendszerek</h3>
+            <p data-i18n="focus2Body">ESP32 és Flipper Zero, szenzorok, kijelzők és saját firmware C/C++ nyelven.</p>
+          </article>
+          <article class="focus-card">
+            <svg class="icon icon-lg"><use href="#i-server"/></svg>
+            <h3 data-i18n="focus3Title">Self-hosting és Linux</h3>
+            <p data-i18n="focus3Body">Saját szolgáltatások Raspberry Pi-n: DNS-szűrés, felhő, konténerek, VPN-elérés.</p>
+          </article>
+        </div>
+        <ul class="tag-list" aria-label="Technológiák">
+          <li>Python</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>C / C++</li><li>Bash</li><li>Ruby</li><li>Linux</li><li>Git</li><li>Docker</li><li>ESP32</li><li>Flipper Zero</li><li>AI &amp; API</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="projects-title" data-i18n="projectsTitle">Projektek</h2>
+          <p class="section-sub" data-i18n="projectsSub">Élőben a GitHubról – a legutóbb frissített elöl.</p>
+        </header>
+        <div class="toolbar">
+          <label class="field">
+            <span class="visually-hidden" data-i18n="projectsSearch">Keresés a projektek között</span>
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="projectSearch" type="search" placeholder="Keresés…" data-i18n-ph="projectsSearchPh" autocomplete="off">
+          </label>
+          <label class="select">
+            <span class="visually-hidden" data-i18n="projectsSort">Rendezés</span>
+            <select id="projectSort">
+              <option value="pushed" data-i18n="sortPushed">Legutóbb frissített</option>
+              <option value="name" data-i18n="sortName">Név szerint</option>
+              <option value="stars" data-i18n="sortStars">Csillagok szerint</option>
+            </select>
+          </label>
+        </div>
+        <div class="chips" id="langFilters" role="group" aria-label="Szűrés nyelv szerint"></div>
+        <div class="project-grid" id="projectGrid" aria-live="polite" aria-busy="true"></div>
+        <p class="grid-foot"><a class="text-link" href="https://github.com/Botirocky?tab=repositories" target="_blank" rel="noopener"><span data-i18n="projectsAll">Összes repó a GitHubon</span><svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="devlog" aria-labelledby="devlog-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="devlog-title" data-i18n="logTitle">Napló</h2>
+          <p class="section-sub" data-i18n="logSub">Rövid bejegyzések arról, min dolgozom – hardver, szerver, szoftver.</p>
+        </header>
+        <div class="chips" id="logFilters" role="group" aria-label="Szűrés kategória szerint"></div>
+        <ol class="log-list" id="logList"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="uses" aria-labelledby="uses-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="uses-title" data-i18n="usesTitle">Eszközök</h2>
+          <p class="section-sub" data-i18n="usesSub">Amivel nap mint nap dolgozom.</p>
+        </header>
+        <div class="uses-grid">
+          <div class="uses-group">
+            <h3 data-i18n="uses1">Munkaállomás</h3>
+            <ul>
+              <li><span>CachyOS</span><span class="muted" data-i18n="uses1a">Arch-alapú Linux</span></li>
+              <li><span>Hyprland</span><span class="muted" data-i18n="uses1b">csempéző ablakkezelő</span></li>
+              <li><span>Neovim</span><span class="muted">LazyVim</span></li>
+            </ul>
+          </div>
+          <div class="uses-group">
+            <h3 data-i18n="uses2">Szerver</h3>
+            <ul>
+              <li><span>Raspberry Pi</span><span class="muted">Debian</span></li>
+              <li><span>Pi-hole</span><span class="muted" data-i18n="uses2a">DNS-szűrés</span></li>
+              <li><span>Nextcloud · Docker</span><span class="muted" data-i18n="uses2b">saját felhő</span></li>
+              <li><span>Tailscale</span><span class="muted" data-i18n="uses2c">távoli elérés</span></li>
+            </ul>
+          </div>
+          <div class="uses-group">
+            <h3 data-i18n="uses3">Hardver</h3>
+            <ul>
+              <li><span>ESP32</span><span class="muted">Arduino CLI</span></li>
+              <li><span>Flipper Zero</span><span class="muted">Momentum firmware</span></li>
+              <li><span>BME280 · SSD1306</span><span class="muted" data-i18n="uses3a">szenzor · OLED</span></li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 Buczi Botond. Minden jog fenntartva.</p>
-        <div class="footer-links">
-            <a href="https://github.com/Botirocky" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://linktr.ee/Botirocky" target="_blank" rel="noopener">Linktree</a>
-            <a href="mailto:buczibotond@gmail.com">E‑mail</a>
+    <section class="section" id="security" aria-labelledby="security-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="security-title" data-i18n="secTitle">Felelős közzététel</h2>
+          <p class="section-sub" data-i18n="secSub">Ha hibát vagy sebezhetőséget találsz ezen az oldalon vagy valamelyik projektemben, kérlek először nekem jelezd, mielőtt nyilvánosságra hoznád.</p>
+        </header>
+        <div class="sec-grid">
+          <ol class="principles">
+            <li><span class="p-num">01</span><div><h3 data-i18n="sec1Title">Csak engedéllyel</h3><p data-i18n="sec1Body">Kizárólag saját, vagy írásos engedéllyel rendelkező rendszereket tesztelek.</p></div></li>
+            <li><span class="p-num">02</span><div><h3 data-i18n="sec2Title">Előbb a tulajdonos</h3><p data-i18n="sec2Body">A talált hibát a tulajdonosnak jelzem, és időt hagyok a javításra.</p></div></li>
+            <li><span class="p-num">03</span><div><h3 data-i18n="sec3Title">Nincs kész exploit</h3><p data-i18n="sec3Body">Működő támadókódot nem teszek közzé, a cél a tanulás és a védekezés.</p></div></li>
+          </ol>
+          <div class="sec-card">
+            <p class="muted" data-i18n="secReport">Bejelentés e-mailben, lehetőleg a hiba leírásával és a reprodukálás lépéseivel.</p>
+            <a class="btn btn-primary" href="mailto:buczibotond@gmail.com?subject=Biztons%C3%A1gi%20bejelent%C3%A9s"><svg class="icon"><use href="#i-mail"/></svg><span data-i18n="secMail">Hiba bejelentése</span></a>
+            <a class="text-link" href="./.well-known/security.txt" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>security.txt</a>
+          </div>
         </div>
-    </footer>
-
-    <script>
-
-    (function initTheme(){
-      const stored = localStorage.getItem('theme');
-
-      if (stored !== 'light') document.documentElement.classList.add('dark');
-    })();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js');
-      });
-    }
-
-    function showToast(msg, type = '', duration = 2200) {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const toast = document.createElement('div');
-      toast.className = 'toast' + (type ? ' ' + type : '');
-      toast.textContent = msg;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add('out');
-        toast.addEventListener('animationend', () => toast.remove(), { once: true });
-      }, duration);
-    }
-
-    (function scrollProgress(){
-      const bar = document.getElementById('scrollProgress');
-      if (!bar) return;
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        bar.style.width = (docH > 0 ? (scrollTop / docH) * 100 : 0) + '%';
-      }, { passive: true });
-    })();
-
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      themeBtn.textContent = isDark ? '☀️' : '🌙';
-
-      themeBtn.classList.add('spin');
-      setTimeout(() => themeBtn.classList.remove('spin'), 400);
-    });
-
-    themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
-
-    const langBtn = document.getElementById('langToggle');
-    const translations = {
-      hu: {
-        navHome: 'Főoldal',
-        navAbout: 'Rólam',
-        navContent: 'Projektek',
-        navGallery: 'Galéria',
-        navSnake: 'Snake',
-        navTtt: 'Amőba',
-        navSkills: 'Ismeretek',
-        navContact: 'Elérhetőség',
-        homeTitle: 'Főoldal',
-        homeIntro: 'Az oldal fejlesztés alatt. Kérem az esetleges hibákat jelezze az alábbi e‑mail címen.',
-        aboutTitle: 'Rólam',
-        aboutP1: `Üdv, Botond vagyok. Szeretném ha ez az oldal egy jó gyakorlás lenne nekem és azon más embereknek akik hozzám hasonlóan érdeklődnek a kódolás és tech iránt. Minden projektem megtalálod <a href="https://github.com/Botirocky" target="_blank" rel="noopener">Github-on.</a>`,
-        aboutP2: `A Linktree-men megtalálod a további elérhetőségeim <a href="https://linktr.ee/Botirocky?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWQNl2-lInl7A3nWM9S7Xys6Ys8_gdXIOU9fBeKkBRAvNe1Qx08PTWVAqwew_aem_MPR7IXLgXqppxHNUVWi5Sg" target="_blank" rel="noopener">itt.</a>`,
-        contentTitle: 'Projektek',
-        galleryTitle: 'Példaképeim',
-        contactTitle: 'Elérhetőség',
-        copyEmail: 'Másolás',
-        copyEmailFeedback: 'Másolva!',
-        skillsTitle: 'Ismeretek',
-        gameOver: 'Játék vége!',
-        snakeInlineTitle: 'Játssz Snake-et',
-        inlineStart: '▶ Start',
-        inlinePause: '⏸ Szünet',
-        inlineResume: '▶ Folytatás',
-        inlineReset: '🔄 Újra',
-        inlinePointsLabel: 'PONT',
-        inlineBestLabel: 'LEGJOBB',
-        inlineNamePlaceholder: '💾 Add meg a neved',
-        inlineDownload: '📥 Letöltés (Logfile)',
-        tttTitle: 'Amőba (Tic-Tac-Toe)',
-        tttStatusInitial: 'X következik',
-        tttReset: 'Új játék',
-        tttWinSuffix: ' nyert!',
-        tttDraw: 'Döntetlen!',
-        tttTurnSuffix: ' következik',
-        navVideos: 'Videók',
-        statsTitle: 'Számokban',
-        statProjects: 'Projekt',
-        statRepos: 'GitHub repó',
-        statYears: 'Év kódolás',
-        statCoffee: 'Elfogyott kávé',
-        videosTitle: 'Legújabb videók',
-        videosSoon: 'Hamarosan',
-        projectsLoading: 'Projektek betöltése…',
-        projectsError: 'A GitHub most nem válaszol – nézd meg a repóimat közvetlenül ↗',
-        projectsMore: 'Összes repó a GitHubon ↗',
-        projectNoDesc: 'Leírás hamarosan.',
-        newsletterTitle: 'Iratkozz fel',
-        newsletterDesc: 'Kapj értesítést az új projektekről és tartalmakról. Spam nélkül.',
-        newsletterPlaceholder: 'E‑mail címed',
-        newsletterButton: 'Feliratkozás',
-        newsletterSuccess: 'Megnyílt a leveleződ – küldd el a levelet, és felírlak! 📬',
-        newsletterInvalid: 'Adj meg egy érvényes e‑mail címet!',
-        newsletterDup: 'Ezzel az e‑maillel már feliratkoztál.',
-        communityTitle: 'Csatlakozz a közösséghez',
-        communityDesc: 'Beszélgess kódolásról, techről és etikus hekkről a Discord szerveremen.',
-        communityButton: '💬 Discord meghívó'
-      },
-      en: {
-        navHome: 'Home',
-        navAbout: 'About',
-        navContent: 'Projects',
-        navGallery: 'Gallery',
-        navSnake: 'Snake',
-        navTtt: 'Tic-Tac-Toe',
-        navSkills: 'Skills',
-        navContact: 'Contact',
-        homeTitle: 'Home',
-        homeIntro: 'This site is under development. Please report any issues to the e‑mail address below.',
-        aboutTitle: 'About me',
-        aboutP1: `Hi, I’m Botond. I want this site to be good practice for me and for other people who, like me, are interested in coding and tech. You can find all my projects on <a href="https://github.com/Botirocky" target="_blank" rel="noopener">GitHub</a>.`,
-        aboutP2: `On my Linktree you can find my other contact links <a href="https://linktr.ee/Botirocky?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWQNl2-lInl7A3nWM9S7Xys6Ys8_gdXIOU9fBeKkBRAvNe1Qx08PTWVAqwew_aem_MPR7IXLgXqppxHNUVWi5Sg" target="_blank" rel="noopener">here.</a>`,
-        contentTitle: 'Projects',
-        galleryTitle: 'My role models',
-        contactTitle: 'Contact',
-        copyEmail: 'Copy',
-        copyEmailFeedback: 'Copied!',
-        skillsTitle: 'Skills',
-        gameOver: 'Game Over!',
-        snakeInlineTitle: 'Play Snake',
-        inlineStart: '▶ Start',
-        inlinePause: '⏸ Pause',
-        inlineResume: '▶ Resume',
-        inlineReset: '🔄 Restart',
-        inlinePointsLabel: 'SCORE',
-        inlineBestLabel: 'BEST',
-        inlineNamePlaceholder: '💾 Enter your name',
-        inlineDownload: '📥 Download (log file)',
-        tttTitle: 'Tic-Tac-Toe',
-        tttStatusInitial: 'X to move',
-        tttReset: 'New game',
-        tttWinSuffix: ' won!',
-        tttDraw: "It's a draw!",
-        tttTurnSuffix: ' to move',
-        navVideos: 'Videos',
-        statsTitle: 'By the numbers',
-        statProjects: 'Projects',
-        statRepos: 'GitHub repos',
-        statYears: 'Years coding',
-        statCoffee: 'Cups of coffee',
-        videosTitle: 'Latest videos',
-        videosSoon: 'Coming soon',
-        projectsLoading: 'Loading projects…',
-        projectsError: 'GitHub is not responding right now – check my repos directly ↗',
-        projectsMore: 'All repos on GitHub ↗',
-        projectNoDesc: 'Description coming soon.',
-        newsletterTitle: 'Subscribe',
-        newsletterDesc: 'Get notified about new projects and content. No spam.',
-        newsletterPlaceholder: 'Your e‑mail',
-        newsletterButton: 'Subscribe',
-        newsletterSuccess: 'Your mail app opened – send the message and you are on the list! 📬',
-        newsletterInvalid: 'Please enter a valid e‑mail address!',
-        newsletterDup: 'You are already subscribed with this e‑mail.',
-        communityTitle: 'Join the community',
-        communityDesc: 'Chat about coding, tech and ethical hacking on my Discord server.',
-        communityButton: '💬 Discord invite'
-      }
-    };
-
-    let currentLang = (localStorage.getItem('siteLang') === 'en') ? 'en' : 'hu';
-
-    function applyLang(lang) {
-      const langCode = (lang === 'en') ? 'en' : 'hu';
-      const t = translations[langCode];
-
-      document.documentElement.setAttribute('lang', langCode === 'en' ? 'en' : 'hu');
-      if (langBtn) {
-        langBtn.textContent = langCode === 'en' ? 'HU' : 'EN';
-      }
-
-      const navHome = document.querySelector('a[href="#home"]');
-      const navAbout = document.querySelector('a[href="#about"]');
-      const navContent = document.querySelector('a[href="#content"]');
-      const navGallery = document.querySelector('a[href="#gallery"]');
-      const navSnake = document.querySelector('.snake-menu-link');
-      const navTtt = document.querySelector('a[href="#tic-tac-toe"]');
-      const navSkills = document.querySelector('a[href="#skills"]');
-      const navContact = document.querySelector('a[href="#contact"]');
-      if (navHome) navHome.textContent = t.navHome;
-      if (navAbout) navAbout.textContent = t.navAbout;
-      if (navContent) navContent.textContent = t.navContent;
-      if (navGallery) navGallery.textContent = t.navGallery;
-      if (navSnake) navSnake.textContent = t.navSnake;
-      if (navTtt) navTtt.textContent = t.navTtt;
-      if (navSkills) navSkills.textContent = t.navSkills;
-      if (navContact) navContact.textContent = t.navContact;
-
-      const homeTitle = document.querySelector('#home h2');
-      const homeIntro = document.querySelector('#home p.muted');
-      if (homeTitle) homeTitle.textContent = t.homeTitle;
-      if (homeIntro) homeIntro.textContent = t.homeIntro;
-
-      const aboutTitle = document.querySelector('#about h2');
-      const aboutPs = document.querySelectorAll('#about p');
-      if (aboutTitle) aboutTitle.textContent = t.aboutTitle;
-      if (aboutPs[0]) aboutPs[0].innerHTML = t.aboutP1;
-      if (aboutPs[1]) aboutPs[1].innerHTML = t.aboutP2;
-
-      const contentTitle = document.querySelector('#content h2');
-      const galleryTitle = document.querySelector('#gallery h2');
-      const skillsTitle = document.getElementById('skills-title');
-      const contactTitle = document.querySelector('#contact h2');
-      if (contentTitle) contentTitle.textContent = t.contentTitle;
-      if (galleryTitle) galleryTitle.textContent = t.galleryTitle;
-      if (skillsTitle) skillsTitle.textContent = t.skillsTitle;
-      if (contactTitle) contactTitle.textContent = t.contactTitle;
-
-      const copyBtn = document.getElementById('copyEmail');
-      if (copyBtn) copyBtn.textContent = t.copyEmail;
-
-      const snakeInlineTitle = document.querySelector('#snake-game h2');
-      if (snakeInlineTitle) snakeInlineTitle.textContent = t.snakeInlineTitle;
-      const inlineStart = document.getElementById('inlineSnakeStart');
-      const inlinePause = document.getElementById('inlineSnakePause');
-      const inlineReset = document.getElementById('inlineSnakeReset');
-      const inlineName = document.getElementById('inlineSnakeName');
-      const inlineDownload = document.getElementById('inlineSnakeDownload');
-      if (inlineStart) inlineStart.textContent = t.inlineStart;
-      if (inlinePause) inlinePause.textContent = t.inlinePause;
-      if (inlineReset) inlineReset.textContent = t.inlineReset;
-      if (inlineName) inlineName.placeholder = t.inlineNamePlaceholder;
-      if (inlineDownload) inlineDownload.textContent = t.inlineDownload;
-
-      const scoreLabel = document.querySelector('#inlineSnakeScore')?.parentElement?.previousElementSibling;
-      const bestLabel = document.querySelector('#inlineSnakeBest')?.parentElement?.previousElementSibling;
-      if (scoreLabel) scoreLabel.textContent = t.inlinePointsLabel;
-      if (bestLabel) bestLabel.textContent = t.inlineBestLabel;
-
-      const tttTitle = document.getElementById('ttt-title');
-      const tttReset = document.getElementById('tttReset');
-      if (tttTitle) tttTitle.textContent = t.tttTitle;
-      if (tttReset) tttReset.textContent = t.tttReset;
-
-      const navVideos = document.querySelector('a[href="#videos"]');
-      if (navVideos) navVideos.textContent = t.navVideos;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key] != null) el.textContent = t[key];
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const key = el.getAttribute('data-i18n-ph');
-        if (t[key] != null) el.placeholder = t[key];
-      });
-    }
-
-    applyLang(currentLang);
-
-    if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        currentLang = currentLang === 'en' ? 'hu' : 'en';
-        localStorage.setItem('siteLang', currentLang);
-        applyLang(currentLang);
-      });
-    }
-
-    const hamburger = document.getElementById('hamburger');
-    const mainNav = document.getElementById('mainNav');
-    hamburger.addEventListener('click', () => {
-      mainNav.classList.toggle('open');
-    });
-
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
-
-    function scrollWithOffset(hash) {
-      const el = document.querySelector(hash);
-      if (!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const href = a.getAttribute('href');
-        if (href.length > 1) {
-          e.preventDefault();
-          history.pushState(null, '', href);
-          scrollWithOffset(href);
-        }
-      });
-    });
-
-    const toTop = document.getElementById('toTop');
-    const onScroll = () => {
-      const sections = document.querySelectorAll('main section');
-      let currentId = '';
-      const offset = 80;
-      sections.forEach(sec => {
-        const top = sec.offsetTop - offset;
-        if (window.scrollY >= top) currentId = sec.id;
-      });
-      document.querySelectorAll('#mainNav a').forEach(a => {
-        const active = a.getAttribute('href') === '#' + currentId;
-        a.classList.toggle('active', active);
-      });
-      if (window.scrollY > 200) toTop.classList.add('show'); else toTop.classList.remove('show');
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    onScroll();
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    const sectionsToReveal = document.querySelectorAll('section');
-    sectionsToReveal.forEach((sec, i) => {
-      sec.style.setProperty('--d', `${i * 80}ms`);
-      io.observe(sec);
-    });
-
-    document.getElementById('copyEmail').addEventListener('click', async () => {
-      const email = 'buczibotond@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-        const t = translations[currentLang];
-        showToast(t.copyEmailFeedback || 'Másolva!', 'success');
-      } catch (e) {
-        showToast('E‑mail: ' + email);
-      }
-    });
-
-    const GITHUB_USER = 'Botirocky';
-    const DISCORD_INVITE = '';
-
-    (function discordLinks(){
-      document.querySelectorAll('[data-discord]').forEach(a => {
-        if (DISCORD_INVITE) a.href = DISCORD_INVITE;
-        else a.hidden = true;
-      });
-      const community = document.getElementById('community');
-      if (community && !DISCORD_INVITE) community.hidden = true;
-    })();
-
-    function setRepoStat(n){
-      const el = document.getElementById('statRepoNum');
-      if (!el || !n) return;
-      el.dataset.target = String(n);
-      if (el.textContent !== '0') el.textContent = n.toLocaleString('hu-HU');
-    }
-
-    async function fetchRepos(){
-      const key = 'ghRepos:' + GITHUB_USER;
-      try {
-        const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
-        if (cached && Date.now() - cached.at < 30 * 60 * 1000) return cached.repos;
-      } catch (e) {}
-      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!res.ok) throw new Error('GitHub ' + res.status);
-      const repos = (await res.json())
-        .filter(r => !r.fork && !r.archived && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
-        .map(r => ({ name: r.name, desc: r.description, lang: r.language, stars: r.stargazers_count, pushed: r.pushed_at, url: r.html_url, home: r.homepage }));
-      try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), repos })); } catch (e) {}
-      return repos;
-    }
-
-    async function buildContentList() {
-      const root = document.getElementById('contentList');
-      if (!root) return;
-      const tpl = document.getElementById('cardTpl');
-      const t = () => translations[currentLang] || translations.hu;
-      root.innerHTML = `<div class="card hint"><div class="card-inner"><div class="card-title">${t().projectsLoading}</div></div></div>`;
-      try {
-        const repos = await fetchRepos();
-        setRepoStat(repos.length);
-        if (!repos.length) throw new Error('empty');
-        root.innerHTML = '';
-        repos.forEach(r => {
-          const node = tpl.content.firstElementChild.cloneNode(true);
-          node.href = r.home || r.url;
-          node.querySelector('.card-title').textContent = r.name.replace(/[-_]/g, ' ');
-          const desc = document.createElement('p');
-          desc.className = 'card-desc';
-          desc.textContent = r.desc || t().projectNoDesc;
-          node.querySelector('.card-title').after(desc);
-          const date = new Date(r.pushed).toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'hu-HU');
-          node.querySelector('.card-meta').textContent = [r.stars ? `★ ${r.stars}` : '', `⟳ ${date}`].filter(Boolean).join('  ·  ');
-          const badges = node.querySelector('.card-badges');
-          [r.lang || 'repo', r.home ? 'live' : ''].filter(Boolean).forEach((label, i) => {
-            const badge = document.createElement('span');
-            badge.className = 'badge' + (i === 1 ? ' pulse' : '');
-            badge.textContent = label;
-            badges.appendChild(badge);
-          });
-          root.appendChild(node);
-        });
-        const more = document.createElement('a');
-        more.className = 'card hint';
-        more.href = `https://github.com/${GITHUB_USER}?tab=repositories`;
-        more.target = '_blank'; more.rel = 'noopener';
-        more.innerHTML = `<div class="card-inner"><div class="card-title">${t().projectsMore}</div></div>`;
-        root.appendChild(more);
-        attachCardTilt();
-      } catch (err) {
-        root.innerHTML = `<a class="card hint" href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener"><div class="card-inner"><div class="card-title">${t().projectsError}</div></div></a>`;
-      }
-    }
-    buildContentList();
-
-    // Skills section
-    (function buildSkills(){
-      const grid = document.getElementById('skillsGrid');
-      if (!grid) return;
-      const skills = [
-        { icon: '🐍', label: 'Python' },
-        { icon: '🌐', label: 'JavaScript' },
-        { icon: '🎨', label: 'HTML & CSS' },
-        { icon: '⚙️', label: 'C' },
-        { icon: '🐧', label: 'Linux' },
-        { icon: '🐙', label: 'Git & GitHub' },
-        { icon: '📡', label: 'ESP / IoT' },
-        { icon: '🐬', label: 'Flipper Zero' },
-        { icon: '🔒', label: 'Etikus hekk' },
-        { icon: '🤖', label: 'AI & API' },
-      ];
-      skills.forEach((s, i) => {
-        const tag = document.createElement('span');
-        tag.className = 'skill-tag';
-        tag.style.animationDelay = (i * 60) + 'ms';
-        tag.innerHTML = `<span class="skill-icon">${s.icon}</span>${s.label}`;
-        grid.appendChild(tag);
-      });
-    })();
-
-    // Lightbox for gallery
-    (function lightbox(){
-      const imgs = document.querySelectorAll('.glight');
-      if (!imgs.length) return;
-      const overlay = document.createElement('div');
-      overlay.className = 'lightbox';
-      overlay.innerHTML = '<button class="close" aria-label="Bezárás">✕</button><img alt="Megnyitott kép">';
-      document.body.appendChild(overlay);
-      const imgTag = overlay.querySelector('img');
-      const closeBtn = overlay.querySelector('.close');
-      function open(src, alt){ imgTag.src = src; imgTag.alt = alt || ''; overlay.classList.add('show'); }
-      function close(){ overlay.classList.remove('show'); imgTag.src=''; imgTag.alt=''; }
-      imgs.forEach(i => i.addEventListener('click', () => open(i.src, i.alt)));
-      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-      closeBtn.addEventListener('click', close);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    })();
-
-    // Ripple effect on buttons
-    (function attachRipples(){
-      function createRipple(e){
-        const el = e.currentTarget;
-        const rect = el.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height) * 1.2;
-        const span = document.createElement('span');
-        span.className = 'ripple';
-        span.style.width = span.style.height = size + 'px';
-        span.style.left = (e.clientX - rect.left - size/2) + 'px';
-        span.style.top = (e.clientY - rect.top - size/2) + 'px';
-        el.appendChild(span);
-        span.addEventListener('animationend', () => span.remove());
-      }
-      document.querySelectorAll('.button, .icon-btn').forEach(btn => {
-        btn.addEventListener('click', createRipple);
-      });
-    })();
-
-    // Typing effect for hero
-    (function typingEffect(){
-      const el = document.getElementById('typingTarget');
-      if (!el) return;
-      const allPhrases = {
-        hu: ['projektek', 'érdekességek', 'kódminták', 'mini demo-k', 'blog bejegyzések'],
-        en: ['projects', 'interesting stuff', 'code samples', 'mini demos', 'blog posts']
-      };
-      let langCode = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'hu';
-      let phrases = allPhrases[langCode];
-      let pi = 0, ci = 0, deleting = false;
-      function step(){
-        const docLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'hu';
-        if (docLang !== langCode) {
-          langCode = docLang;
-          phrases = allPhrases[langCode] || allPhrases.hu;
-          pi = 0;
-          ci = 0;
-          deleting = false;
-        }
-        const cur = phrases[pi];
-        if (!deleting) {
-          el.textContent = cur.slice(0, ci+1);
-          ci++;
-          if (ci >= cur.length) { deleting = true; setTimeout(step, 1200); return; }
-        } else {
-          el.textContent = cur.slice(0, ci-1);
-          ci--;
-          if (ci <= 0) { deleting = false; pi = (pi+1) % phrases.length; }
-        }
-        setTimeout(step, deleting ? 70 : 90);
-      }
-      step();
-    })();
-
-    // 3D tilt for cards
-    function attachCardTilt(){
-      document.querySelectorAll('.card').forEach(card => {
-        const inner = card.querySelector('.card-inner') || card;
-        function onMove(e){
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotX = (-y) * 6;
-          const rotY = (x) * 10;
-          inner.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
-          card.classList.add('tilt');
-        }
-        function onLeave(){ inner.style.transform = ''; card.classList.remove('tilt'); }
-        card.addEventListener('mousemove', onMove);
-        card.addEventListener('mouseleave', onLeave);
-      });
-    }
-    attachCardTilt();
-
-    // Drag-to-scroll gallery
-    (function dragGallery(){
-      const gallery = document.getElementById('galleryGrid');
-      if (!gallery) return;
-      let isDown=false, startX, scrollLeft;
-      gallery.addEventListener('mousedown', (e)=>{
-        isDown = true; gallery.classList.add('dragging'); startX = e.pageX - gallery.offsetLeft; scrollLeft = gallery.scrollLeft; e.preventDefault();
-      });
-      gallery.addEventListener('mouseleave', ()=>{ isDown=false; gallery.classList.remove('dragging'); });
-      gallery.addEventListener('mouseup', ()=>{ isDown=false; gallery.classList.remove('dragging'); });
-      gallery.addEventListener('mousemove', (e)=>{
-        if(!isDown) return; const x = e.pageX - gallery.offsetLeft; const walk = (x - startX) * 1.2; gallery.scrollLeft = scrollLeft - walk;
-      });
-      // touch support
-      gallery.addEventListener('touchstart', (e)=>{ startX = e.touches[0].pageX - gallery.offsetLeft; scrollLeft = gallery.scrollLeft; });
-      gallery.addEventListener('touchmove', (e)=>{ e.preventDefault(); const x = e.touches[0].pageX - gallery.offsetLeft; const walk = (x - startX) * 1.2; gallery.scrollLeft = scrollLeft - walk; }, { passive: false });
-    })();
-
-    // Header parallax on mousemove
-    (function headerParallax(){
-      const hdr = document.querySelector('.header-inner');
-      const bg = document.querySelector('.header-bg');
-      if (!hdr || !bg) return;
-      hdr.addEventListener('mousemove', (e)=>{
-        const r = hdr.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        const tx = x * 18; const ty = y * 8;
-        bg.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      });
-      hdr.addEventListener('mouseleave', ()=>{ bg.style.transform = ''; });
-    })();
-
-    // Simple confetti burst at coordinates
-    function confettiBurst(x,y){
-      const container = document.createElement('div');
-      container.className = 'confetti';
-      container.style.left = '0'; container.style.top = '0';
-      document.body.appendChild(container);
-      const colors = ['#ff4d4f','#ffd166','#06d6a0','#4d7cff','#d16cff'];
-      for(let i=0;i<18;i++){
-        const p = document.createElement('div'); p.className = 'p';
-        const w = 6 + Math.round(Math.random()*10);
-        p.style.width = w + 'px'; p.style.height = (w+4) + 'px';
-        p.style.background = colors[Math.floor(Math.random()*colors.length)];
-        p.style.left = (x + (Math.random()-0.5)*80) + 'px';
-        p.style.top = (y + (Math.random()-0.5)*30) + 'px';
-        p.style.transform = `translate3d(0,0,0) rotate(${Math.random()*360}deg)`;
-        container.appendChild(p);
-        // animate
-        const dx = (Math.random()-0.5) * 300;
-        const dy = 200 + Math.random()*200;
-        const rot = (Math.random()-0.5)*720;
-        requestAnimationFrame(()=>{
-          p.style.transition = 'transform 900ms cubic-bezier(.2,.8,.2,1), opacity 900ms ease';
-          p.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg)`;
-          p.style.opacity = '0';
-        });
-      }
-      setTimeout(()=> container.remove(), 1200);
-    }
-
-    // Trigger confetti on copy and keyboard shortcuts
-    const copyBtn = document.getElementById('copyEmail');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', (e) => {
-        const rect = copyBtn.getBoundingClientRect();
-        confettiBurst(rect.left + rect.width/2, rect.top + rect.height/2);
-      });
-    }
-
-    // Keyboard shortcuts: 't' toggle theme, 'g' go to gallery
-    document.addEventListener('keydown', (e) => {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      if (e.key === 't') { themeBtn.click(); }
-      if (e.key === 'g') { scrollWithOffset('#gallery'); }
-    });
-
-    // Snake menüpont: görgetés a beágyazott játékhoz
-    (function() {
-      const snakeMenuLink = document.querySelector('.snake-menu-link');
-      if (snakeMenuLink) {
-        snakeMenuLink.addEventListener('click', (e) => {
-          e.preventDefault();
-          scrollWithOffset('#snake-game');
-        });
-      }
-    })();
-
-    // Inline Snake Game
-    (function() {
-      const canvas = document.getElementById('inlineSnakeCanvas');
-      const scoreDisplay = document.getElementById('inlineSnakeScore');
-      const bestDisplay = document.getElementById('inlineSnakeBest');
-      const bestNameDisplay = document.getElementById('inlineSnakeBestName');
-      const nameInput = document.getElementById('inlineSnakeName');
-      const startBtn = document.getElementById('inlineSnakeStart');
-      const pauseBtn = document.getElementById('inlineSnakePause');
-      const resetBtn = document.getElementById('inlineSnakeReset');
-      const downloadBtn = document.getElementById('inlineSnakeDownload');
-
-      if (!canvas || !startBtn || !pauseBtn || !resetBtn) {
-        console.error('Snake game elements missing');
-        return;
-      }
-
-      const ctx = canvas.getContext('2d');
-      const GRID_SIZE = 15;
-      let TILE_SIZE = 400 / GRID_SIZE;
-
-      function randomFreeCell(snakeArr) {
-        let pos;
-        do {
-          pos = { x: Math.floor(Math.random() * GRID_SIZE), y: Math.floor(Math.random() * GRID_SIZE) };
-        } while (snakeArr.some(s => s.x === pos.x && s.y === pos.y));
-        return pos;
-      }
-
-      let snake = [{x: 7, y: 7}, {x: 6, y: 7}, {x: 5, y: 7}, {x: 4, y: 7}];
-      let food = randomFreeCell(snake);
-      let direction = {x: 1, y: 0};
-      let nextDirection = {x: 1, y: 0};
-      let score = 0;
-      let best = 0;
-      let bestName = '';
-      let running = false;
-      let paused = false;
-      let gameLoop = null;
-      let tickMs = 300;
-
-      // Load best score from localStorage
-      function loadBest() {
-        try {
-          const data = JSON.parse(localStorage.getItem('inlineSnakeBestData') || '{"name":"","score":0}');
-          best = data.score || 0;
-          bestName = data.name || '';
-        } catch (e) {}
-        updateBestDisplay();
-      }
-
-      function updateBestDisplay() {
-        if (bestDisplay) bestDisplay.textContent = best;
-        if (bestNameDisplay) bestNameDisplay.textContent = bestName ? `(${bestName})` : '';
-      }
-
-      function saveBest(name) {
-        try {
-          localStorage.setItem('inlineSnakeBestData', JSON.stringify({name, score: best}));
-          bestName = name;
-          updateBestDisplay();
-          saveToLog(name, best);
-        } catch (e) {}
-      }
-
-      function saveToLog(name, points) {
-        try {
-          const log = JSON.parse(localStorage.getItem('inlineSnakeLog') || '[]');
-          const date = new Date().toLocaleString('hu-HU');
-          log.push({name, points, date});
-          localStorage.setItem('inlineSnakeLog', JSON.stringify(log));
-        } catch (e) {}
-      }
-
-      function downloadLog() {
-        try {
-          const log = JSON.parse(localStorage.getItem('inlineSnakeLog') || '[]');
-          let content = 'SNAKE GAME LOG\n==============\n\n';
-          if (log.length === 0) {
-            content += 'Nincs még mentett eredmény.\n';
-          } else {
-            log.forEach((entry, i) => {
-              content += `${i + 1}. ${entry.name || 'Ismeretlen'} - ${entry.points} pont - ${entry.date}\n`;
-            });
-          }
-          const blob = new Blob([content], {type: 'text/plain'});
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `snake_log_${new Date().getTime()}.txt`;
-          a.click();
-          URL.revokeObjectURL(url);
-        } catch (e) {
-          console.error('Download failed:', e);
-        }
-      }
-
-      function draw() {
-        ctx.fillStyle = '#1a1a2e';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Grid lines
-        ctx.strokeStyle = 'rgba(77, 124, 255, 0.15)';
-        ctx.lineWidth = 1;
-        for (let i = 0; i <= GRID_SIZE; i++) {
-          ctx.beginPath();
-          ctx.moveTo(i * TILE_SIZE, 0);
-          ctx.lineTo(i * TILE_SIZE, canvas.height);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(0, i * TILE_SIZE);
-          ctx.lineTo(canvas.width, i * TILE_SIZE);
-          ctx.stroke();
-        }
-
-        // Food
-        ctx.fillStyle = '#ff6b6b';
-        ctx.beginPath();
-        ctx.arc(food.x * TILE_SIZE + TILE_SIZE / 2, food.y * TILE_SIZE + TILE_SIZE / 2, TILE_SIZE / 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Snake
-        snake.forEach((segment, idx) => {
-          const hue = 220;
-          const brightness = 50 + (idx / snake.length) * 20;
-          ctx.fillStyle = `hsl(${hue}, 75%, ${brightness}%)`;
-          ctx.fillRect(segment.x * TILE_SIZE + 2, segment.y * TILE_SIZE + 2, TILE_SIZE - 4, TILE_SIZE - 4);
-
-          if (idx === 0) {
-            ctx.strokeStyle = `hsl(${hue}, 100%, 70%)`;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(segment.x * TILE_SIZE + 2, segment.y * TILE_SIZE + 2, TILE_SIZE - 4, TILE_SIZE - 4);
-          }
-        });
-      }
-
-      function update() {
-        if (paused || !running) return;
-
-        direction = nextDirection;
-        const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
-
-        // Boundary check
-        if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
-          gameOver();
-          return;
-        }
-
-        // Self collision
-        if (snake.some(s => s.x === head.x && s.y === head.y)) {
-          gameOver();
-          return;
-        }
-
-        snake.unshift(head);
-
-        // Food collision
-        if (head.x === food.x && head.y === food.y) {
-          score++;
-          if (scoreDisplay) scoreDisplay.textContent = score;
-          food = randomFreeCell(snake);
-          tickMs = Math.max(80, tickMs - 12);
-          clearInterval(gameLoop);
-          gameLoop = setInterval(update, tickMs);
-        } else {
-          snake.pop();
-        }
-
-        draw();
-      }
-
-      function gameOver() {
-        running = false;
-        clearInterval(gameLoop);
-        tickMs = 300;
-        if (score > best) {
-          best = score;
-          const name = (nameInput && nameInput.value.trim()) || 'Ismeretlen';
-          saveBest(name);
-        }
-        const t = translations[currentLang] || translations.hu;
-        startBtn.textContent = t.inlineStart || '▶ Start';
-        showToast(t.gameOver || 'Játék vége!');
-      }
-
-      function start() {
-        if (running && !paused) return;
-        const t = translations[currentLang] || translations.hu;
-        if (paused) {
-          paused = false;
-          if (pauseBtn) pauseBtn.textContent = t.inlinePause || '⏸ Szünet';
-          startBtn.textContent = t.inlinePause || '⏸ Szünet';
-          gameLoop = setInterval(update, tickMs);
-          return;
-        }
-        running = true;
-        paused = false;
-        startBtn.textContent = t.inlinePause || '⏸ Szünet';
-        gameLoop = setInterval(update, tickMs);
-      }
-
-      function togglePause() {
-        if (!running) return;
-        paused = !paused;
-        const t = translations[currentLang] || translations.hu;
-        if (paused) {
-          clearInterval(gameLoop);
-          if (pauseBtn) pauseBtn.textContent = t.inlineResume || '▶ Folytatás';
-          startBtn.textContent = t.inlineResume || '▶ Folytatás';
-        } else {
-          gameLoop = setInterval(update, tickMs);
-          if (pauseBtn) pauseBtn.textContent = t.inlinePause || '⏸ Szünet';
-          startBtn.textContent = t.inlinePause || '⏸ Szünet';
-        }
-      }
-
-      function reset() {
-        clearInterval(gameLoop);
-        tickMs = 300;
-        snake = [{x: 3, y: 3}, {x: 2, y: 3}, {x: 1, y: 3}, {x: 0, y: 3}];
-        food = randomFreeCell(snake);
-        direction = {x: 1, y: 0};
-        nextDirection = {x: 1, y: 0};
-        score = 0;
-        if (scoreDisplay) scoreDisplay.textContent = '0';
-        running = false;
-        paused = false;
-        const t = translations[currentLang] || translations.hu;
-        startBtn.textContent = t.inlineStart || '▶ Start';
-        if (pauseBtn) pauseBtn.textContent = t.inlinePause || '⏸ Szünet';
-        draw();
-      }
-
-      // Event listeners
-      startBtn.addEventListener('click', () => {
-        if (!running) start();
-        else togglePause();
-      });
-
-      pauseBtn.addEventListener('click', togglePause);
-      resetBtn.addEventListener('click', reset);
-
-      if (downloadBtn) {
-        downloadBtn.addEventListener('click', downloadLog);
-      }
-
-      // Keyboard controls
-      document.addEventListener('keydown', (e) => {
-        if (!running) return;
-        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-          e.preventDefault();
-          if (direction.y === 0) nextDirection = {x: 0, y: -1};
-        }
-        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-          e.preventDefault();
-          if (direction.y === 0) nextDirection = {x: 0, y: 1};
-        }
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-          e.preventDefault();
-          if (direction.x === 0) nextDirection = {x: -1, y: 0};
-        }
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-          e.preventDefault();
-          if (direction.x === 0) nextDirection = {x: 1, y: 0};
-        }
-      });
-
-      // Touch controls
-      canvas.addEventListener('touchstart', (e) => {
-        if (!running) return;
-        e.preventDefault();
-        const touch = e.touches[0];
-        const rect = canvas.getBoundingClientRect();
-        const x = touch.clientX - rect.left;
-        const y = touch.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const dx = x - centerX;
-        const dy = y - centerY;
-
-        if (Math.abs(dx) > Math.abs(dy)) {
-          if (dx > 0 && direction.x === 0) nextDirection = {x: 1, y: 0};
-          else if (dx < 0 && direction.x === 0) nextDirection = {x: -1, y: 0};
-        } else {
-          if (dy > 0 && direction.y === 0) nextDirection = {x: 0, y: 1};
-          else if (dy < 0 && direction.y === 0) nextDirection = {x: 0, y: -1};
-        }
-      }, { passive: false });
-
-      // Initialize
-      loadBest();
-      draw();
-    })();
-
-    // Tic-Tac-Toe (Amőba)
-    (function ticTacToe() {
-      const boardEl = document.getElementById('tttBoard');
-      const statusEl = document.getElementById('tttStatus');
-      const resetBtn = document.getElementById('tttReset');
-      if (!boardEl || !statusEl || !resetBtn) return;
-
-      const cells = Array.from(boardEl.querySelectorAll('.ttt-cell'));
-      const wins = [
-        [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
-      ];
-      let board = ['','','','','','','','',''];
-      let turn = 'X';
-      let over = false;
-
-      function checkWin() {
-        for (const [a, b, c] of wins) {
-          if (board[a] && board[a] === board[b] && board[b] === board[c])
-            return { win: true, who: board[a], line: [a, b, c] };
-        }
-        if (board.every(c => c)) return { draw: true };
-        return null;
-      }
-
-      function setStatus(msg) {
-        statusEl.textContent = msg;
-      }
-
-      function render() {
-        cells.forEach((cell, i) => {
-          cell.textContent = board[i];
-          cell.classList.remove('x', 'o', 'win');
-          if (board[i]) cell.classList.add(board[i].toLowerCase());
-        });
-      }
-
-      function highlightWin(line) {
-        if (line) line.forEach(i => cells[i].classList.add('win'));
-      }
-
-      function handleClick(e) {
-        const cell = e.target;
-        if (!cell.classList.contains('ttt-cell')) return;
-        if (over) return;
-        const i = parseInt(cell.getAttribute('data-i'), 10);
-        if (board[i]) return;
-
-        board[i] = turn;
-        render();
-        const result = checkWin();
-
-        if (result) {
-          over = true;
-          const t = translations[currentLang] || translations.hu;
-          if (result.win) {
-            setStatus(result.who + (t.tttWinSuffix || ' nyert!'));
-            highlightWin(result.line);
-          } else {
-            setStatus(t.tttDraw || 'Döntetlen!');
-          }
-          return;
-        }
-        turn = turn === 'X' ? 'O' : 'X';
-        setStatus(turn + ((translations[currentLang] || translations.hu).tttTurnSuffix || ' következik'));
-      }
-
-      function reset() {
-        board = ['','','','','','','','',''];
-        turn = 'X';
-        over = false;
-        setStatus('X' + ((translations[currentLang] || translations.hu).tttTurnSuffix || ' következik'));
-        render();
-      }
-
-      boardEl.addEventListener('click', handleClick);
-      resetBtn.addEventListener('click', reset);
-      render();
-      setStatus('X' + ((translations[currentLang] || translations.hu).tttTurnSuffix || ' következik'));
-    })();
-
-    // Animated stat counters (count-up on reveal)
-    (function statsCounter(){
-      const nums = document.querySelectorAll('.stat-num[data-target]');
-      if (!nums.length) return;
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          const el = e.target;
-          obs.unobserve(el);
-          const target = parseInt(el.dataset.target, 10) || 0;
-          const suffix = el.dataset.suffix || '';
-          const dur = 1400, start = performance.now();
-          function tick(now){
-            const p = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(target * eased).toLocaleString('hu-HU') + (p < 1 ? '' : suffix);
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-      }, { threshold: 0.4 });
-      nums.forEach(n => obs.observe(n));
-    })();
-
-    // Latest videos grid (töltsd fel a saját YouTube videó-azonosítóiddal)
-    (function buildVideos(){
-      const grid = document.getElementById('videoGrid');
-      if (!grid) return;
-      const channel = 'https://www.youtube.com/@Botirocky';
-      const videos = [
-        // { id: 'dQw4w9WgXcQ', title: 'Példa videó címe' },
-      ];
-      const t = translations[currentLang] || translations.hu;
-      grid.innerHTML = '';
-      if (!videos.length) {
-        for (let i = 0; i < 3; i++) {
-          const card = document.createElement('a');
-          card.className = 'video-card placeholder';
-          card.href = channel; card.target = '_blank'; card.rel = 'noopener';
-          card.innerHTML = `<div class="video-thumb"><span class="video-play">▶</span></div>` +
-            `<div class="video-info"><div class="video-title" data-i18n="videosSoon">${t.videosSoon}</div></div>`;
-          grid.appendChild(card);
-        }
-        return;
-      }
-      videos.forEach(v => {
-        const card = document.createElement('a');
-        card.className = 'video-card';
-        card.href = `https://www.youtube.com/watch?v=${v.id}`;
-        card.target = '_blank'; card.rel = 'noopener';
-        card.innerHTML =
-          `<div class="video-thumb" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')"><span class="video-play">▶</span></div>` +
-          `<div class="video-info"><div class="video-title">${v.title}</div></div>`;
-        grid.appendChild(card);
-      });
-    })();
-
-    // Newsletter subscribe (front-end, localStorage)
-    (function newsletter(){
-      const form = document.getElementById('newsletterForm');
-      if (!form) return;
-      const input = document.getElementById('newsletterEmail');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const t = translations[currentLang] || translations.hu;
-        const email = (input.value || '').trim();
-        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        if (!valid) { showToast(t.newsletterInvalid || 'Hibás e‑mail', 'error'); input.focus(); return; }
-        const subject = encodeURIComponent('Feliratkozás – botondmegintaneten.hu');
-        const body = encodeURIComponent(`Szia Botond!\n\nSzeretnék értesítést kapni az új projektekről és tartalmakról erre a címre: ${email}\n`);
-        window.location.href = `mailto:buczibotond@gmail.com?subject=${subject}&body=${body}`;
-        input.value = '';
-        showToast(t.newsletterSuccess || 'Feliratkoztál! 🎉', 'success');
-        const r = form.getBoundingClientRect();
-        if (typeof confettiBurst === 'function') confettiBurst(r.left + r.width / 2, r.top + r.height / 2);
-      });
-    })();
-    </script>
-
-    <script>
-
-    (function cursorSpotlight() {
-      let raf = null;
-      let px = -1000, py = -1000;
-      document.addEventListener('mousemove', (e) => {
-        px = e.clientX; py = e.clientY;
-        if (!raf) raf = requestAnimationFrame(() => {
-          document.documentElement.style.setProperty('--cx', px + 'px');
-          document.documentElement.style.setProperty('--cy', py + 'px');
-          raf = null;
-        });
-      });
-      document.addEventListener('mouseleave', () => {
-        document.documentElement.style.setProperty('--cx', '-1000px');
-        document.documentElement.style.setProperty('--cy', '-1000px');
-      });
-    })();
-
-    (function initParticles() {
-      const canvas = document.createElement('canvas');
-      canvas.setAttribute('aria-hidden', 'true');
-      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';
-      document.body.prepend(canvas);
-      const ctx = canvas.getContext('2d');
-
-      const N = window.innerWidth < 600 ? 16 : 32, LINK = 128;
-      let W, H, pts = [];
-
-      function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-
-      for (let i = 0; i < N; i++) {
-        pts.push({
-          x: Math.random() * (W || 1200),
-          y: Math.random() * (H || 800),
-          vx: (Math.random() - .5) * .38,
-          vy: (Math.random() - .5) * .38,
-          r: 1.3 + Math.random() * 1.6
-        });
-      }
-
-      let raf;
-      function frame() {
-        ctx.clearRect(0, 0, W, H);
-        const dark = document.documentElement.classList.contains('dark');
-        const rgb = dark ? '138,180,248' : '31,111,235';
-
-        for (let i = 0; i < N; i++) {
-          const p = pts[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
-          if (p.y < 0) p.y = H; else if (p.y > H) p.y = 0;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb},.55)`;
-          ctx.fill();
-
-          for (let j = i + 1; j < N; j++) {
-            const q = pts[j];
-            const dx = p.x - q.x, dy = p.y - q.y;
-            const d = Math.sqrt(dx * dx + dy * dy);
-            if (d < LINK) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(${rgb},${.18 * (1 - d / LINK)})`;
-              ctx.lineWidth = .7;
-              ctx.stroke();
-            }
-          }
-        }
-        raf = requestAnimationFrame(frame);
-      }
-      frame();
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-        else { if (!raf) raf = requestAnimationFrame(frame); }
-      });
-    })();
-
-    (function glitchLogo() {
-      const logo = document.querySelector('.logo-wave');
-      if (!logo) return;
-      logo.setAttribute('data-text', logo.textContent);
-      function trigger() {
-        logo.classList.add('glitching');
-        setTimeout(() => logo.classList.remove('glitching'), 420);
-        setTimeout(trigger, 4000 + Math.random() * 7000);
-      }
-      setTimeout(trigger, 2000 + Math.random() * 3000);
-    })();
-
-    (function magneticBtns() {
-      function attach(el) {
-        if (el._magnet) return;
-        el._magnet = true;
-        const MAX = 0.24;
-        el.addEventListener('mousemove', (e) => {
-          const r = el.getBoundingClientRect();
-          const dx = e.clientX - (r.left + r.width / 2);
-          const dy = e.clientY - (r.top + r.height / 2);
-          el.style.transform = `translate(${dx * MAX}px, ${dy * MAX}px)`;
-        });
-        el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-      }
-      document.querySelectorAll('.button, .icon-btn').forEach(attach);
-
-      new MutationObserver(muts => {
-        muts.forEach(m => m.addedNodes.forEach(n => {
-          if (n.nodeType !== 1) return;
-          if (n.matches?.('.button,.icon-btn')) attach(n);
-          n.querySelectorAll?.('.button,.icon-btn').forEach(attach);
-        }));
-      }).observe(document.body, { childList: true, subtree: true });
-    })();
-
-    (function textScramble() {
-      const CHARS = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-      function scramble(el) {
-        const orig = el.dataset.orig || el.textContent;
-        el.dataset.orig = orig;
-        el.classList.add('scrambling');
-        let frame = 0;
-        const rate = 2;
-        function tick() {
-          let out = '';
-          let done = 0;
-          for (let i = 0; i < orig.length; i++) {
-            if (orig[i] === ' ') { out += ' '; done++; continue; }
-            const revealAt = i * rate;
-            if (frame >= revealAt + rate) { out += orig[i]; done++; }
-            else { out += CHARS[Math.floor(Math.random() * CHARS.length)]; }
-          }
-          el.textContent = out;
-          frame++;
-          if (done < orig.length) requestAnimationFrame(tick);
-          else { el.textContent = orig; el.classList.remove('scrambling'); }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      const seen = new WeakSet();
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting && !seen.has(e.target)) {
-            seen.add(e.target);
-            setTimeout(() => scramble(e.target), 150);
-          }
-        });
-      }, { threshold: 0.6 });
-
-      document.querySelectorAll('section h2').forEach(h => io.observe(h));
-    })();
-
-    (function customCursor() {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-      const ring = document.createElement('div');
-      ring.id = 'cursorRing';
-      document.body.appendChild(ring);
-
-      let tx = 0, ty = 0, cx = 0, cy = 0;
-
-      document.addEventListener('mousemove', (e) => {
-        tx = e.clientX; ty = e.clientY;
-        if (!ring.classList.contains('active')) ring.classList.add('active');
-      });
-      document.addEventListener('mouseleave', () => ring.classList.remove('active'));
-
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('a,button,.card,input,textarea,select,.icon-btn'))
-          ring.classList.add('over-link');
-      });
-      document.addEventListener('mouseout', (e) => {
-        if (e.target.closest('a,button,.card,input,textarea,select,.icon-btn'))
-          ring.classList.remove('over-link');
-      });
-
-      (function lerp() {
-        cx += (tx - cx) * .14;
-        cy += (ty - cy) * .14;
-        ring.style.left = cx + 'px';
-        ring.style.top = cy + 'px';
-        requestAnimationFrame(lerp);
-      })();
-    })();
-
-    (function cardShine() {
-      document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-
-      new MutationObserver(muts => {
-        muts.forEach(m => m.addedNodes.forEach(n => {
-          if (n.nodeType !== 1) return;
-          if (n.matches?.('.card')) attachShine(n);
-          n.querySelectorAll?.('.card').forEach(attachShine);
-        }));
-      }).observe(document.body, { childList: true, subtree: true });
-      function attachShine(card) {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      }
-    })();
-
-    (function heroOrbs() {
-      const hero = document.querySelector('.hero');
-      if (!hero) return;
-      const orbs = [
-        { size: 120, top: '-20px', left: '-30px', color: 'var(--primary)', dur: '9s', delay: '0s' },
-        { size: 80,  top: '60%',   left: '80%',   color: '#a78bfa',        dur: '7s', delay: '-3s' },
-        { size: 60,  top: '20%',   left: '70%',   color: '#06d6a0',        dur: '11s', delay: '-5s' },
-      ];
-      orbs.forEach(o => {
-        const el = document.createElement('div');
-        el.className = 'hero-orb';
-        el.style.cssText = `width:${o.size}px;height:${o.size}px;top:${o.top};left:${o.left};background:${o.color};--dur:${o.dur};animation-delay:${o.delay};`;
-        hero.appendChild(el);
-      });
-    })();
-
-    (function globalRipple() {
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('button,a,input,textarea')) return;
-        const el = document.createElement('div');
-        el.className = 'global-ripple';
-        const size = 60 + Math.random() * 60;
-        el.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;`;
-        document.body.appendChild(el);
-        el.addEventListener('animationend', () => el.remove());
-      });
-    })();
-
-    (function shootingStars() {
-      function spawn() {
-        const el = document.createElement('div');
-        el.className = 'shooting-star';
-        const dur = (.5 + Math.random() * .5).toFixed(2) + 's';
-        el.style.cssText = `
-          left:${Math.random() * 70}vw;
-          top:${Math.random() * 50}vh;
-          --dur:${dur};
-          transform: rotate(${-20 + Math.random() * -30}deg);
-        `;
-        document.body.appendChild(el);
-        el.addEventListener('animationend', () => el.remove());
-        setTimeout(spawn, 3000 + Math.random() * 7000);
-      }
-      setTimeout(spawn, 1500);
-    })();
-
-    (function tilt3D() {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const SEL = '.stat, .video-card, .ts-link, .about-link-btn, .skill-tag';
-      const GLARE_ON = new Set(['STAT', 'TS-LINK', 'ABOUT-LINK-BTN']);
-      function attach(el) {
-        if (el._tilt) return;
-        el._tilt = true;
-        el.style.transformStyle = 'preserve-3d';
-        el.style.willChange = 'transform';
-
-        let glare = null;
-        if (el.matches('.stat, .ts-link, .about-link-btn, .video-card')) {
-          glare = document.createElement('span');
-          glare.className = 'tilt-glare';
-          el.appendChild(glare);
-        }
-        const MAXR = el.matches('.skill-tag') ? 10 : 8;
-        el.addEventListener('mousemove', (e) => {
-          const r = el.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          const rotY = (px - 0.5) * MAXR * 2;
-          const rotX = (0.5 - py) * MAXR * 2;
-          el.style.transform =
-            `perspective(650px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
-          if (glare) {
-            glare.style.opacity = '1';
-            glare.style.background =
-              `radial-gradient(circle at ${px*100}% ${py*100}%, rgba(120,210,255,.35), transparent 55%)`;
-          }
-        });
-        el.addEventListener('mouseleave', () => {
-          el.style.transform = '';
-          if (glare) glare.style.opacity = '0';
-        });
-      }
-      document.querySelectorAll(SEL).forEach(attach);
-      new MutationObserver(muts => {
-        muts.forEach(m => m.addedNodes.forEach(n => {
-          if (n.nodeType !== 1) return;
-          if (n.matches?.(SEL)) attach(n);
-          n.querySelectorAll?.(SEL).forEach(attach);
-        }));
-      }).observe(document.body, { childList: true, subtree: true });
-    })();
-
-    (function heroParallax3D() {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const home = document.getElementById('home');
-      const title = document.querySelector('.ts-title');
-      const subtitle = document.querySelector('.ts-subtitle');
-      const links = document.querySelector('.ts-links');
-      if (!home || !title) return;
-      const layers = [
-        { el: title,    depth: 26 },
-        { el: subtitle, depth: 16 },
-        { el: links,    depth: 9  },
-      ].filter(l => l.el);
-      let raf = null, mx = 0, my = 0;
-      home.addEventListener('mousemove', (e) => {
-        const r = home.getBoundingClientRect();
-        mx = (e.clientX - r.left) / r.width - 0.5;
-        my = (e.clientY - r.top) / r.height - 0.5;
-        if (!raf) raf = requestAnimationFrame(apply);
-      });
-      home.addEventListener('mouseleave', () => {
-        mx = 0; my = 0;
-        if (!raf) raf = requestAnimationFrame(apply);
-      });
-      function apply() {
-        raf = null;
-        layers.forEach(({ el, depth }) => {
-          el.style.transform =
-            `translate3d(${(-mx*depth).toFixed(1)}px, ${(-my*depth).toFixed(1)}px, 0) ` +
-            `rotateX(${(my*4).toFixed(2)}deg) rotateY(${(-mx*5).toFixed(2)}deg)`;
-        });
-      }
-    })();
-
-    const MatrixRain = (function () {
-      let canvas, ctx, raf, cols, drops, running = false, fontSize = 16;
-      const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄABCDEF0123456789<>*#@$%&';
-      function build() {
-        canvas = document.createElement('canvas');
-        canvas.className = 'matrix-canvas';
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
-        ctx = canvas.getContext('2d');
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-      }
-      function resize() {
-        if (!canvas) return;
-        canvas.width = innerWidth; canvas.height = innerHeight;
-        cols = Math.floor(canvas.width / fontSize);
-        drops = new Array(cols).fill(0).map(() => Math.random() * -50);
-      }
-      function frame() {
-        ctx.fillStyle = 'rgba(4,1,13,.10)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.font = fontSize + 'px monospace';
-        for (let i = 0; i < cols; i++) {
-          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-          const x = i * fontSize, y = drops[i] * fontSize;
-          ctx.fillStyle = Math.random() > 0.975 ? '#eaffff' : '#00e0ff';
-          ctx.shadowColor = '#00aaff'; ctx.shadowBlur = 8;
-          ctx.fillText(ch, x, y);
-          ctx.shadowBlur = 0;
-          if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
-          drops[i]++;
-        }
-        raf = requestAnimationFrame(frame);
-      }
-      return {
-        toggle(ms) {
-          if (running) { this.stop(); return false; }
-          if (!canvas) build();
-          canvas.classList.add('on');
-          running = true; frame();
-          if (ms) setTimeout(() => this.stop(), ms);
-          return true;
-        },
-        stop() {
-          if (!running) return;
-          running = false;
-          if (raf) cancelAnimationFrame(raf);
-          if (canvas) canvas.classList.remove('on');
-        },
-        get running() { return running; }
-      };
-    })();
-
-    (function terminal() {
-      const modal = document.getElementById('terminal');
-      const body = document.getElementById('terminalBody');
-      const input = document.getElementById('terminalInput');
-      const openBtn = document.getElementById('termToggle');
-      const closeBtn = document.getElementById('terminalClose');
-      if (!modal || !body || !input || !openBtn) return;
-
-      const history = [];
-      let histIdx = -1;
-      let lastFocus = null;
-
-      function print(text, cls) {
-        const line = document.createElement('div');
-        line.className = 'term-line' + (cls ? ' ' + cls : '');
-        line.innerHTML = text;
-        body.appendChild(line);
-        body.scrollTop = body.scrollHeight;
-      }
-      function printPrompt(cmd) {
-        print(`<span class="term-prompt">botond@neten:~$</span> <span class="term-cmd">${escapeHtml(cmd)}</span>`);
-      }
-      function escapeHtml(s) {
-        return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-      }
-
-      const banner = [
-        '<span class="term-accent">botondmegintaneten.hu</span> — interaktív terminál',
-        "Írd be: <span class='term-accent'>help</span> a parancsok listájához."
-      ];
-
-      const commands = {
-        help() {
-          return [
-            "Elérhető parancsok:",
-            "  <span class='term-accent'>help</span>      – ez a lista",
-            "  <span class='term-accent'>whoami</span>    – rólam röviden",
-            "  <span class='term-accent'>projects</span>  – GitHub projektek",
-            "  <span class='term-accent'>skills</span>    – amiket ismerek",
-            "  <span class='term-accent'>social</span>    – elérhetőségeim",
-            "  <span class='term-accent'>theme</span>     – világos/sötét váltás",
-            "  <span class='term-accent'>lang</span>      – magyar/angol váltás",
-            "  <span class='term-accent'>snake</span>     – ugrás a Snake játékhoz",
-            "  <span class='term-accent'>matrix</span>    – Matrix eső be/ki",
-            "  <span class='term-accent'>date</span>      – dátum és idő",
-            "  <span class='term-accent'>echo</span> &lt;szöveg&gt; – visszaírás",
-            "  <span class='term-accent'>clear</span>     – képernyő törlése",
-            "  <span class='term-accent'>exit</span>      – terminál bezárása",
-          ];
-        },
-        whoami() {
-          return [
-            "Botond vagyok – etikus hekk, kódolás és tech iránt érdeklődő.",
-            "Python, web, ESP/IoT, Flipper Zero, Linux és AI/API a fő területeim.",
-          ];
-        },
-        projects() {
-          window.open('https://github.com/Botirocky', '_blank', 'noopener');
-          return ["Megnyitom a GitHub profilom új lapon → <span class='term-accent'>github.com/Botirocky</span>"];
-        },
-        skills() {
-          return ["Python · JavaScript · HTML/CSS · C · Linux · Git · ESP/IoT · Flipper Zero · Etikus hekk · AI &amp; API"];
-        },
-        social() {
-          return [
-            "GitHub:   <span class='term-accent'>github.com/Botirocky</span>",
-            "Linktree: <span class='term-accent'>linktr.ee/Botirocky</span>",
-            "YouTube:  <span class='term-accent'>youtube.com/@Botirocky</span>",
-            "E-mail:   <span class='term-accent'>buczibotond@gmail.com</span>",
-          ];
-        },
-        theme() {
-          document.getElementById('themeToggle')?.click();
-          const dark = document.documentElement.classList.contains('dark');
-          return ["Téma: <span class='term-accent'>" + (dark ? 'sötét 🌙' : 'világos ☀️') + "</span>"];
-        },
-        lang() {
-          document.getElementById('langToggle')?.click();
-          const en = document.documentElement.getAttribute('lang') === 'en';
-          return ["Nyelv: <span class='term-accent'>" + (en ? 'English 🇬🇧' : 'Magyar 🇭🇺') + "</span>"];
-        },
-        snake() {
-          close();
-          setTimeout(() => scrollWithOffset('#snake-game'), 250);
-          return ["Görgetek a Snake játékhoz… 🐍"];
-        },
-        matrix() {
-          const on = MatrixRain.toggle();
-          return ["Matrix eső: <span class='term-accent'>" + (on ? 'BE' : 'KI') + "</span>"];
-        },
-        date() { return [new Date().toLocaleString('hu-HU')]; },
-        echo(args) { return [args.length ? escapeHtml(args.join(' ')) : '']; },
-        sudo() { return ["Szép próbálkozás 😏 – itt nincs root."]; },
-        clear() { body.innerHTML = ''; return null; },
-        exit() { close(); return null; },
-      };
-      const aliases = { about: 'whoami', ls: 'projects', contact: 'social', cls: 'clear', quit: 'exit' };
-
-      function run(raw) {
-        const line = raw.trim();
-        if (!line) return;
-        printPrompt(line);
-        history.push(line); histIdx = history.length;
-        const [name, ...args] = line.split(/\s+/);
-        const key = aliases[name.toLowerCase()] || name.toLowerCase();
-        const fn = commands[key];
-        if (!fn) {
-          print("Ismeretlen parancs: <span class='term-err'>" + escapeHtml(name) +
-            "</span>. Írd be: <span class='term-accent'>help</span>", 'term-err');
-          return;
-        }
-        const out = fn(args);
-        if (out) out.forEach(l => print(l));
-      }
-
-      function open() {
-        lastFocus = document.activeElement;
-        modal.hidden = false;
-        requestAnimationFrame(() => modal.classList.add('show'));
-        if (!body.dataset.init) {
-          banner.forEach(l => print(l, 'term-accent-line'));
-          body.dataset.init = '1';
-        }
-        setTimeout(() => input.focus(), 60);
-      }
-      function close() {
-        modal.classList.remove('show');
-        setTimeout(() => { modal.hidden = true; }, 260);
-        lastFocus?.focus?.();
-      }
-
-      openBtn.addEventListener('click', open);
-      closeBtn?.addEventListener('click', close);
-      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { run(input.value); input.value = ''; }
-        else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (histIdx > 0) { histIdx--; input.value = history[histIdx] || ''; }
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          if (histIdx < history.length - 1) { histIdx++; input.value = history[histIdx] || ''; }
-          else { histIdx = history.length; input.value = ''; }
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.hidden) close();
-        // Backtick nyitja a terminált (ha nem beviteli mezőben vagyunk)
-        if (e.key === '`' && modal.hidden) {
-          const tag = document.activeElement?.tagName;
-          if (tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); open(); }
-        }
-      });
-    })();
-
-    // 16. Konami-kód easter egg → Matrix eső + konfetti + toast
-    (function konami() {
-      const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-      let pos = 0;
-      document.addEventListener('keydown', (e) => {
-        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-        if (key === seq[pos]) {
-          pos++;
-          if (pos === seq.length) {
-            pos = 0;
-            MatrixRain.toggle(6000);
-            if (typeof confettiBurst === 'function') confettiBurst(innerWidth/2, innerHeight/3);
-            showToast('🎮 Konami aktiválva – hacker mód!', 'success', 3000);
-          }
-        } else {
-          pos = (key === seq[0]) ? 1 : 0;
-        }
-      });
-    })();
-
-    // 11. Skill tag stagger entrance
-    (function skillTagEntrance() {
-      const tags = document.querySelectorAll('.skill-tag');
-      if (!tags.length) return;
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            tags.forEach((tag, i) => {
-              setTimeout(() => {
-                tag.style.transform = 'translateY(12px)';
-                tag.classList.add('visible');
-                requestAnimationFrame(() => { tag.style.transform = ''; });
-              }, i * 55);
-            });
-            io.disconnect();
-          }
-        });
-      }, { threshold: 0.3 });
-      const grid = document.getElementById('skillsGrid');
-      if (grid) io.observe(grid);
-    })();
-    </script>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">06</p>
+          <h2 id="contact-title" data-i18n="contactTitle">Kapcsolat</h2>
+          <p class="section-sub" data-i18n="contactSub">Kérdés, ötlet, közös projekt – írj bátran.</p>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-main">
+            <span class="label">E-mail</span>
+            <a class="contact-email" href="mailto:buczibotond@gmail.com">buczibotond@gmail.com</a>
+            <button class="btn btn-ghost" id="copyEmail" type="button"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="copy">Másolás</span></button>
+          </div>
+          <ul class="link-list">
+            <li><a href="https://discord.gg/jNqdrqf6E" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Discord</span><span class="muted" data-i18n="discordNote">közösségi szerver</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://github.com/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span><span class="muted">@Botirocky</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-youtube"/></svg><span>YouTube</span><span class="muted">@Botirocky</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://linktr.ee/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Linktree</span><span class="muted" data-i18n="linktreeNote">minden link egy helyen</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; 2026 Buczi Botond</p>
+      <p class="muted footer-hint"><span data-i18n="footerHint">Tipp:</span> <kbd>Ctrl K</kbd> <span data-i18n="footerHintK">keresés</span> · <kbd>`</kbd> <span data-i18n="footerHintT">terminál</span></p>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="overlay" id="palette" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Keresés és parancsok">
+      <div class="palette-input">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ugrás, projekt, parancs…" data-i18n-ph="palettePh" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div class="overlay" id="terminal" hidden>
+    <div class="terminal" role="dialog" aria-modal="true" aria-label="Terminál">
+      <div class="terminal-bar">
+        <span class="terminal-title">botond@neten: ~</span>
+        <button class="icon-btn" id="termClose" type="button" aria-label="Terminál bezárása"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="terminal-body" id="termBody" aria-live="polite"></div>
+      <label class="terminal-line">
+        <span class="t-prompt">botond@neten:~$</span>
+        <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Parancs">
+      </label>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
