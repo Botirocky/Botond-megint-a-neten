@@ -6,6 +6,8 @@
 <title>Botond – kapcsolási rajz</title>
 <meta name="description" content="Botond hobbifejlesztő: otthoni szerverpark egy Raspberry Pi-n, ESP32 és Pico eszközök, Flipper firmware, Linux.">
 <link rel="icon" href="favicon.ico">
+<link rel="alternate" hreflang="hu" href="https://botirocky.github.io/Botond-megint-a-neten/">
+<link rel="alternate" hreflang="en" href="https://botirocky.github.io/Botond-megint-a-neten/en/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,13 +79,14 @@ a:hover { text-decoration-thickness: 2px; }
 .top nav { display: flex; gap: 20px; align-items: center; }
 .top nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
 .top nav a:hover { color: var(--ink); }
+.top nav a.lang { color: var(--ink); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
 .theme {
   background: none; border: 1px solid var(--line); color: var(--ink);
   width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center;
 }
 .theme svg { width: 16px; height: 16px; }
-@media (max-width: 560px) { .top nav a { display: none; } }
+@media (max-width: 560px) { .top nav a:not(.lang) { display: none; } }
 
 .hero { padding: 24px 0 56px; }
 .hero h1 {
@@ -246,6 +249,7 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: .88rem; border
       <a href="#projektek">Projektek</a>
       <a href="#hogyan">Hogyan dolgozom</a>
       <a href="#kapcsolat">Kapcsolat</a>
+      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button class="theme" id="theme" type="button" aria-label="Világos vagy sötét mód váltása">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
       </button>
@@ -461,7 +465,7 @@ const PARTS = [
     items: ["Pi-hole: reklámszűrés az egész lakásnak", "Nextcloud: saját felhő a fotóknak", "Saját AI-asszisztens Ollamával", "Captive portál és wifi-tartalék", "Élő szerverterem demóoldal"] },
   { id: "U2", x: 70, y: 200, w: 120, h: 60, name: "Laptop", hw: "Lenovo LOQ, CachyOS + Hyprland",
     items: ["Saját Hyprland rice Lua-configgal", "LazyVim, ami a háttérkép színeit követi", "moodtop, a CPU-tól függő hangulatú kedvenc", "Innen fejlesztek mindent"] },
-  { id: "U3", x: 560, y: 200, w: 110, h: 60, name: "Nagy gép", hw: "x86 szerver, Botirocky OS",
+  { id: "U3", x: 560, y: 200, w: 130, h: 60, name: "Nagy gép", hw: "x86 szerver, Botirocky OS",
     items: ["Saját Debian-alapú szerverdisztró", "Mentés-cél, ha nincs külső lemez", "A Pi hotspotján lóg"] },
   { id: "U4", x: 460, y: 60, w: 130, h: 60, name: "Kijelző", hw: "ESP32 CYD érintőkijelző", led: true,
     items: ["A Pi állapota egy pillantással", "Fordított kép, infólap", "Launcherrel a Bruce firmware mellett"] },
@@ -625,7 +629,7 @@ if (!reduce) {
     el("path", { class: "x-cable", d: `M${port[0]} ${port[1]} C ${port[0] + 60} ${port[1]}, ${hub[0] - 50} ${hub[1]}, ${hub[0]} ${hub[1]}` }, g);
     el("path", { class: "x-cable", d: `M${hubOut[0]} ${hubOut[1]} C ${hubOut[0]} ${hubOut[1] + 20}, ${ssdIn[0]} ${ssdIn[1] - 20}, ${ssdIn[0]} ${ssdIn[1]}` }, g);
 
-    const RX = 285, LX = -205;
+    const RX = 335, LX = -205;
     function callout(at, x, label, sub, anchorEnd) {
       el("line", { class: "x-lead", x1: at[0], y1: at[1], x2: x, y2: at[1] }, labels);
       el("circle", { class: "x-dot", cx: at[0], cy: at[1], r: 2.5 }, labels);

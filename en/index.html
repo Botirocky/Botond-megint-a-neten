@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botond – wiring diagram</title>
+<meta name="description" content="Botond, hobby developer: a home server park on a Raspberry Pi, ESP32 and Pico gadgets, Flipper firmware, Linux.">
+<link rel="icon" href="../favicon.ico">
+<link rel="alternate" hreflang="hu" href="https://botirocky.github.io/Botond-megint-a-neten/">
+<link rel="alternate" hreflang="en" href="https://botirocky.github.io/Botond-megint-a-neten/en/">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #E8EDF1;
+  --paper-2: #DCE3E9;
+  --ink: #14213D;
+  --ink-soft: #5C6A80;
+  --trace: #2D5BD0;
+  --led: #1E9E5A;
+  --grid: rgba(45, 91, 208, .09);
+  --line: rgba(20, 33, 61, .16);
+  --chip: #F7F9FB;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #101A2E;
+    --paper-2: #16233C;
+    --ink: #E3E9F0;
+    --ink-soft: #94A3BA;
+    --trace: #7C9DF2;
+    --led: #3CCB7F;
+    --grid: rgba(124, 157, 242, .08);
+    --line: rgba(227, 233, 240, .14);
+    --chip: #1A2A47;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #101A2E;
+  --paper-2: #16233C;
+  --ink: #E3E9F0;
+  --ink-soft: #94A3BA;
+  --trace: #7C9DF2;
+  --led: #3CCB7F;
+  --grid: rgba(124, 157, 242, .08);
+  --line: rgba(227, 233, 240, .14);
+  --chip: #1A2A47;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+}
+a { color: var(--trace); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--trace); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0;
+}
+.mark { font: 600 1rem "Bricolage Grotesque", sans-serif; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 20px; align-items: center; }
+.top nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
+.top nav a:hover { color: var(--ink); }
+.top nav a.lang { color: var(--ink); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.theme {
+  background: none; border: 1px solid var(--line); color: var(--ink);
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center;
+}
+.theme svg { width: 16px; height: 16px; }
+@media (max-width: 560px) { .top nav a:not(.lang) { display: none; } }
+
+.hero { padding: 24px 0 56px; }
+.hero h1 {
+  font: 800 clamp(3rem, 9vw, 6.5rem)/.92 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.035em;
+  margin: 0 0 20px;
+  font-variation-settings: "opsz" 96;
+}
+.hero .lead { max-width: 38ch; font-size: 1.2rem; color: var(--ink-soft); margin: 0; }
+.hero .lead strong { color: var(--ink); font-weight: 600; }
+
+.board {
+  margin-top: 40px;
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) { .board { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+
+.sheet {
+  border: 1.5px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  position: relative;
+}
+.sheet svg.schem { display: block; width: 100%; height: auto; }
+.titleblock {
+  display: grid; grid-template-columns: 1fr auto auto;
+  border-top: 1.5px solid var(--ink);
+  font: 400 .72rem/1.3 "Martian Mono", monospace;
+}
+.titleblock > div { padding: 8px 12px; border-left: 1px solid var(--line); }
+.titleblock > div:first-child { border-left: 0; }
+.titleblock span { display: block; color: var(--ink-soft); font-size: .65rem; }
+
+.schem .wire { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.schem .wire.rf { stroke-dasharray: 5 5; stroke: var(--ink-soft); }
+.schem .pulse { fill: none; stroke: var(--trace); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 18 1200; stroke-dashoffset: 18; opacity: 0; }
+.schem .joint { fill: var(--ink); }
+.schem .part { cursor: pointer; }
+.schem .part rect.body { fill: var(--chip); stroke: var(--ink); stroke-width: 1.5; transition: fill .15s, stroke .15s; }
+.schem .part .pin { stroke: var(--ink); stroke-width: 1.5; }
+.schem .part text { fill: var(--ink); font-family: "Instrument Sans", sans-serif; font-size: 14px; font-weight: 600; }
+.schem .part text.ref { font-family: "Martian Mono", monospace; font-size: 10px; font-weight: 400; fill: var(--ink-soft); }
+.schem .part .led { fill: var(--led); }
+@media (max-width: 600px) { .schem .part text { font-size: 18px; } .schem .part text.ref { font-size: 13px; } }
+.schem .part:hover rect.body, .schem .part:focus-visible rect.body { stroke: var(--trace); }
+.schem .part[aria-pressed="true"] rect.body { fill: var(--trace); stroke: var(--trace); }
+.schem .part[aria-pressed="true"] text { fill: var(--paper); }
+.schem .part:focus { outline: none; }
+.schem .part:focus-visible rect.body { stroke-width: 3; }
+
+.detail { border-left: 1.5px solid var(--ink); padding: 4px 0 4px 20px; }
+.detail .ref { font: 400 .75rem "Martian Mono", monospace; color: var(--ink-soft); margin: 0; }
+.detail h2 { font: 600 1.6rem/1.15 "Bricolage Grotesque", sans-serif; margin: 6px 0 4px; letter-spacing: -.01em; }
+.detail .hw { color: var(--ink-soft); margin: 0 0 14px; font-size: .95rem; }
+.detail ul { margin: 0; padding: 0; list-style: none; }
+.detail li { padding: 7px 0; border-top: 1px solid var(--line); font-size: .98rem; }
+.detail li:first-child { border-top: 0; }
+.detail .hint { margin-top: 18px; font-size: .88rem; color: var(--ink-soft); }
+.detail.swap { animation: swap .25s ease-out; }
+@keyframes swap { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+
+section.block { padding: 72px 0; border-top: 1.5px solid var(--ink); }
+section.block > .wrap > h2 {
+  font: 800 clamp(2rem, 5vw, 3.25rem)/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.025em; margin: 0 0 12px;
+}
+section.block .intro { max-width: 60ch; color: var(--ink-soft); margin: 0 0 40px; }
+
+.explode { margin: 0 0 64px; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.explode svg { display: block; width: 100%; height: auto; max-height: 720px; }
+.explode figcaption { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; border-top: 1.5px solid var(--ink); padding: 14px 16px; }
+.explode figcaption p { margin: 0; max-width: 60ch; color: var(--ink-soft); font-size: .95rem; }
+.explode .btn { background: none; font: inherit; font-weight: 600; cursor: pointer; padding: 10px 18px; }
+.x-face { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.x-top { fill: var(--chip); }
+.x-left { fill: color-mix(in srgb, var(--chip) 82%, var(--ink)); }
+.x-right { fill: color-mix(in srgb, var(--chip) 68%, var(--ink)); }
+.x-board .x-top { fill: color-mix(in srgb, var(--led) 22%, var(--chip)); }
+.x-board .x-left, .x-board .x-right { fill: color-mix(in srgb, var(--led) 45%, var(--chip)); }
+.x-dark .x-top { fill: color-mix(in srgb, var(--ink) 75%, var(--chip)); }
+.x-dark .x-left, .x-dark .x-right { fill: var(--ink); }
+.x-usb3 .x-top, .x-usb3 .x-left, .x-usb3 .x-right { fill: color-mix(in srgb, var(--trace) 55%, var(--chip)); }
+.x-metal .x-top { fill: color-mix(in srgb, var(--ink-soft) 30%, var(--chip)); }
+.x-hole { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.x-blade { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; }
+.x-cable { fill: none; stroke: var(--trace); stroke-width: 2; stroke-dasharray: 4 4; }
+.x-lead { stroke: var(--ink-soft); stroke-width: 1; }
+.x-dot { fill: var(--ink); }
+.x-label { fill: var(--ink); font: 600 13px "Instrument Sans", sans-serif; }
+.x-sub { fill: var(--ink-soft); font: 400 11px "Instrument Sans", sans-serif; }
+@media (max-width: 600px) { .x-label { font-size: 17px; } .x-sub { font-size: 14px; } }
+
+.srv { display: grid; gap: 48px; }
+@media (min-width: 900px) { .srv { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+.stack-diagram { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.layer {
+  display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center;
+  border: 1.5px solid var(--ink); padding: 12px 14px; background: var(--chip);
+}
+.layer.base { background: var(--ink); color: var(--paper); }
+.layer .lname { font: 600 1rem "Bricolage Grotesque", sans-serif; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: .86rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.layer.base .chips span { border-color: color-mix(in srgb, var(--paper) 35%, transparent); }
+@media (max-width: 520px) { .layer { grid-template-columns: 1fr; gap: 8px; } }
+.srv-text h3, .lessons h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 8px; }
+.facts { list-style: none; margin: 0 0 32px; padding: 0; }
+.facts li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.facts li strong { color: var(--ink); font-weight: 600; }
+.lessons { margin-top: 56px; }
+.lesson-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .lesson-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.lesson-grid > div { border-left: 3px solid var(--trace); padding-left: 18px; }
+.lesson-grid p { margin: 0; max-width: 60ch; }
+.lesson-grid .when { font-weight: 600; margin-bottom: 4px; }
+
+.groups { display: grid; gap: 48px; }
+@media (min-width: 900px) { .groups { grid-template-columns: 1fr 1fr; column-gap: 64px; } }
+.group h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 4px; }
+.group > p { margin: 0 0 12px; color: var(--ink-soft); font-size: .95rem; }
+.proj { list-style: none; margin: 0; padding: 0; }
+.proj li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.proj .name { font-weight: 600; }
+.proj .what { color: var(--ink-soft); font-size: .96rem; max-width: 60ch; }
+.proj .stack { font: 400 .72rem "Martian Mono", monospace; color: var(--trace); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--led); font-weight: 600; margin-left: 8px; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
+
+.how { display: grid; gap: 32px; }
+@media (min-width: 900px) { .how { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+.how h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 8px; }
+.how p { margin: 0; color: var(--ink-soft); }
+
+.contact { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border: 1.5px solid var(--ink); color: var(--ink);
+  text-decoration: none; font-weight: 600; border-radius: 999px;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { border-color: var(--trace); }
+.btn.primary:hover { background: var(--trace); }
+
+footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: .88rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail.swap { animation: none; }
+  .schem .pulse { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Botond</a>
+    <nav aria-label="Main navigation">
+      <a href="#szerver">Server</a>
+      <a href="#projektek">Projects</a>
+      <a href="#hogyan">How I work</a>
+      <a href="#kapcsolat">Contact</a>
+      <a class="lang" href="../" hreflang="hu" lang="hu" aria-label="Magyar változat">HU</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <h1 id="h1">I’m Botond,<br>and this is the<br>wiring diagram of my home.</h1>
+      <p class="lead">I’m a hobby developer. <strong>I turned a Raspberry Pi into a server park</strong>, soldered ESP32 and Pico gadgets around it, and fix most of the bugs at 2 a.m. Click a part to see what runs on it.</p>
+
+      <div class="board">
+        <figure class="sheet" style="margin:0">
+          <svg class="schem" id="schem" viewBox="0 0 720 460" role="group" aria-label="Wiring diagram of my home machines">
+            <g id="wires">
+              <path class="wire" d="M300 230 H190"/>
+              <path class="wire" d="M420 230 H560"/>
+              <path class="wire" d="M360 190 V90 H460"/>
+              <path class="wire" d="M360 90 H260"/>
+              <path class="wire" d="M340 270 V370 H250"/>
+              <path class="wire" d="M380 270 V370 H480"/>
+              <path class="wire rf" d="M110 260 V350"/>
+              <path class="wire rf" d="M110 200 V110 H160"/>
+              <circle class="joint" cx="360" cy="90" r="3.5"/>
+            </g>
+            <g id="pulses">
+              <path class="pulse" d="M300 230 H190"/>
+              <path class="pulse" d="M420 230 H560"/>
+              <path class="pulse" d="M360 190 V90 H460"/>
+              <path class="pulse" d="M360 190 V90 H260"/>
+              <path class="pulse" d="M340 270 V370 H250"/>
+              <path class="pulse" d="M380 270 V370 H480"/>
+            </g>
+            <g id="parts"></g>
+          </svg>
+          <figcaption class="titleblock">
+            <div><span>Drawing</span>Home park, sheet 1</div>
+            <div><span>Rev.</span>2026-10</div>
+            <div><span>Designer</span>Botond</div>
+          </figcaption>
+        </figure>
+
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="block" id="szerver" aria-labelledby="srv-h">
+  <div class="wrap">
+    <h2 id="srv-h">The server: a Raspberry Pi 4</h2>
+    <p class="intro">It’s the size of a deck of cards, its drives hang off a USB hub, and it serves the whole flat. Here’s how it’s built, from the bottom up.</p>
+
+    <figure class="explode" id="explode">
+      <svg id="xsvg" role="img" aria-labelledby="xcap"></svg>
+      <figcaption>
+        <p id="xcap">The picloud taken apart: case bottom, Raspberry Pi 4 board, heatsink, fan and case top, with the USB hub and the SSD next to it.</p>
+        <button class="btn" id="xbtn" type="button" aria-pressed="false">Take apart</button>
+      </figcaption>
+    </figure>
+
+    <div class="srv">
+      <ol class="stack-diagram" aria-label="Layers of the server, from the bottom up">
+        <li class="layer">
+          <span class="lname">Services</span>
+          <span class="chips"><span>Pi-hole</span><span>Nextcloud</span><span>Ollama AI</span><span>Chat</span><span>Samba</span><span>Homepage</span><span>Captive portal</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">Network</span>
+          <span class="chips"><span>*.park.lan addresses</span><span>Reverse proxy</span><span>Tailscale</span><span>Own hotspot</span><span>Wi-Fi failover</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">Containers</span>
+          <span class="chips"><span>Docker</span><span>systemd services and timers</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">System</span>
+          <span class="chips"><span>Debian 13</span><span>My own modular bash installer</span></span>
+        </li>
+        <li class="layer base">
+          <span class="lname">Hardware</span>
+          <span class="chips"><span>Raspberry Pi 4</span><span>240 GB SSD</span><span>2 USB sticks</span><span>Card reader</span><span>Tapo smart plug</span></span>
+        </li>
+      </ol>
+
+      <div class="srv-text">
+        <h3>What it does all day</h3>
+        <ul class="facts">
+          <li><strong>Blocks ads</strong> on every device, because every DNS request goes through Pi-hole.</li>
+          <li><strong>Stores my files</strong> in Nextcloud, and I back up the telescope’s astrophotos here too.</li>
+          <li><strong>Runs a small AI</strong> locally. The first answer takes about 100 seconds, but nothing leaves the network.</li>
+          <li><strong>Hosts its own Wi-Fi</strong> for guests, and I approve them on my phone before they get in.</li>
+        </ul>
+
+        <h3>How it stays alive</h3>
+        <ul class="facts">
+          <li>If it freezes, a <strong>watchdog on my laptop</strong> power-cycles it through the smart plug.</li>
+          <li>If a drive disappears, the <strong>USB watchdog</strong> notices within a minute and resets the hub on its own.</li>
+          <li>If the internet goes down, it <strong>switches over</strong> to a saved Wi-Fi network or my phone’s hotspot.</li>
+          <li>If someone logs in over SSH, the <strong>Pico guard</strong> beeps on my desk, and the CYD display shows its status.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lessons">
+      <h3>What the Pi taught me</h3>
+      <div class="lesson-grid">
+        <div>
+          <p class="when">13 October 2026</p>
+          <p>All four drives vanished at once. It turned out the unpowered USB hub couldn’t handle the SSD and the USB sticks. Re-enabling the hub brought them back, and a watchdog has been keeping an eye on it ever since. Lesson learned: use a powered hub.</p>
+        </div>
+        <div>
+          <p class="when">The AI jam</p>
+          <p>The model got stuck in a “stopping” state at 300% CPU. The cause was an overly patient retry setting that built up ten-minute queues. I turned off retries and capped the response length.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projektek" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h">Projects</h2>
+    <p class="intro">Each one started with a problem of my own. The ones with a green dot are running right now and I use them.</p>
+
+    <div class="groups">
+      <div class="group">
+        <h3>Server park</h3>
+        <p>Everything that lives on the Pi and the big machine.</p>
+        <ul class="proj">
+          <li><span class="name">picloud<span class="live">live</span></span><span class="what">Pi-hole, Nextcloud, my own AI, virtual machines and *.park.lan addresses on a single Raspberry Pi 4.</span><span class="stack">Debian · Docker · Pi-hole · Caddy</span></li>
+          <li><span class="name">Captive portal<span class="live">live</span></span><span class="what">Anyone joining the Pi’s hotspot signs up, and I let them in for 30 days with one tap on my phone.</span><span class="stack">Python · nftables · ntfy</span></li>
+          <li><span class="name">Wi-Fi failover<span class="live">live</span></span><span class="what">When the internet drops, the Pi switches to a saved Wi-Fi network or my phone’s hotspot by itself.</span><span class="stack">NetworkManager · bash</span></li>
+          <li><span class="name">Live server room<span class="live">live</span></span><span class="what">A demo page where you can watch DNS requests pass through the filter in real time.</span><span class="stack">Python · SSE</span></li>
+          <li><span class="name">Botirocky OS</span><span class="what">My own Debian-based server distro and rescue ISO for the big machine, with a modular installer.</span><span class="stack">Debian live-build · bash</span></li>
+          <li><span class="name">picloud CLI</span><span class="what">A terminal dashboard: one command shows the status of the Pi and the big machine.</span><span class="stack">Ruby</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Hardware and firmware</h3>
+        <p>Soldering iron, arduino-cli, lots of patience.</p>
+        <ul class="proj">
+          <li><span class="name">Server display<span class="live">live</span></span><span class="what">An ESP32 touchscreen on my desk that tells me at a glance whether the Pi is okay.</span><span class="stack">ESP32 CYD · Arduino</span></li>
+          <li><span class="name">Wake-up box<span class="live">live</span></span><span class="what">A Feather ESP32 that wakes my laptop with Wake-on-LAN and puts the Pi to sleep at night.</span><span class="stack">ESP32 · WoL · GPIO</span></li>
+          <li><span class="name">Security guard<span class="live">live</span></span><span class="what">A Pico W with a display and a buzzer: it alerts me when someone uses SSH or sudo, or gets banned by fail2ban.</span><span class="stack">MicroPython · Pico W</span></li>
+          <li><span class="name">Botirocky FW</span><span class="what">My own Flipper Zero firmware forked from Momentum, with its own look.</span><span class="stack">C · fbt</span></li>
+          <li><span class="name">Flipper WiFi Recon</span><span class="what">A Flipper app that lists nearby Wi-Fi networks using an ESP32 over UART.</span><span class="stack">C · ESP32 · UART</span></li>
+          <li><span class="name">Weather station</span><span class="what">A small OLED station with a BME280 sensor and Open-Meteo forecasts.</span><span class="stack">ESP32 · BME280</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Apps</h3>
+        <p>Desktop and web things that other people use too.</p>
+        <ul class="proj">
+          <li><span class="name">Chat<span class="live">live</span></span><span class="what">A multi-user chat in the browser, served from the Pi.</span><span class="stack">Python · websockets</span></li>
+          <li><span class="name">Till for a shoe shop</span><span class="what">An Excel-based sales and stock app with a barcode scanner and its own updater.</span><span class="stack">Python · tkinter · openpyxl</span></li>
+          <li><span class="name">AI Crypto Tracker</span><span class="what">A desktop asset analyser, plus a Discord bot that sends signals.</span><span class="stack">PySide6 · discord.py</span></li>
+          <li><span class="name">Folio</span><span class="what">An expense, crypto and stock tracker: one shared core with a CLI and a Rails app on top.</span><span class="stack">Ruby · Rails 8 · RSpec</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>My desktop</h3>
+        <p>The laptop itself is an ongoing project.</p>
+        <ul class="proj">
+          <li><span class="name">CachyOS + Hyprland</span><span class="what">A fully custom rice: Lua config, eww widgets per workspace, and colours that follow the wallpaper everywhere.</span><span class="stack">Hyprland · quickshell · matugen</span></li>
+          <li><span class="name">moodtop</span><span class="what">A tiny desktop pet whose mood depends on CPU load.</span><span class="stack">C · raylib</span></li>
+          <li><span class="name">Minegrub</span><span class="what">A Minecraft-style boot menu that survives updates.</span><span class="stack">GRUB · systemd</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="hogyan" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How I work</h2>
+    <p class="intro">I come from ethical hacking: first understand how something works, then make it safer.</p>
+    <div class="how">
+      <div><h3>My own problems first</h3><p>I don’t practise on made-up exercises. If something bugs me at home, it becomes the next project.</p></div>
+      <div><h3>It has to run for real</h3><p>A project is done when it lives on the Pi or on the wall and I haven’t had to touch it for days.</p></div>
+      <div><h3>Have a plan for failure</h3><p>Watchdogs, backup Wi-Fi, automatic restarts. I learn the most from things breaking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="kapcsolat" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Get in touch</h2>
+    <p class="intro">Got a question about a project, or found a bug? The code is on GitHub, and you can chat with me on Discord.</p>
+    <div class="contact">
+      <a class="btn primary" href="https://github.com/Botirocky">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        Open GitHub
+      </a>
+      <a class="btn" href="https://discord.gg/jNqdrqf6E">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+        Join the Discord
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Drawn by hand, no build step. Botond, 2026. Earlier versions (Hungarian): <a href="../old/">clean</a>, <a href="../old/retro/">retro</a>.</div>
+</footer>
+
+<script>
+const PARTS = [
+  { id: "U1", x: 300, y: 190, w: 120, h: 80, name: "picloud", hw: "Raspberry Pi 4, Debian", led: true,
+    items: ["Pi-hole: ad blocking for the whole flat", "Nextcloud: my own cloud for photos", "My own AI assistant with Ollama", "Captive portal and Wi-Fi failover", "Live server room demo page"] },
+  { id: "U2", x: 70, y: 200, w: 120, h: 60, name: "Laptop", hw: "Lenovo LOQ, CachyOS + Hyprland",
+    items: ["Custom Hyprland rice with a Lua config", "LazyVim that follows the wallpaper colours", "moodtop, a pet whose mood follows the CPU", "Where I build everything"] },
+  { id: "U3", x: 560, y: 200, w: 130, h: 60, name: "Big machine", hw: "x86 server, Botirocky OS",
+    items: ["My own Debian-based server distro", "Backup target when no external drive is attached", "Hangs off the Pi’s hotspot"] },
+  { id: "U4", x: 460, y: 60, w: 130, h: 60, name: "Display", hw: "ESP32 CYD touchscreen", led: true,
+    items: ["The Pi’s status at a glance", "Flipped screen, info page", "Runs next to Bruce firmware via a launcher"] },
+  { id: "U5", x: 160, y: 60, w: 100, h: 60, name: "Wake-up", hw: "Adafruit Feather ESP32 V2", led: true,
+    items: ["Wake-on-LAN for the laptop", "Starts the Pi’s virtual machines", "Shuts the Pi down at night and wakes it in the morning"] },
+  { id: "U6", x: 152, y: 345, w: 98, h: 50, name: "Guard", hw: "Raspberry Pi Pico W", led: true,
+    items: ["Alerts on SSH logins and sudo", "Tells me when fail2ban bans someone", "OLED display and buzzer", "Quiet mode with the BOOTSEL button"] },
+  { id: "U7", x: 480, y: 345, w: 120, h: 50, name: "Smart plug", hw: "Tapo P100",
+    items: ["The Pi’s power runs through it", "If the Pi freezes, a watchdog restarts it", "Can be switched from the terminal"] },
+  { id: "U8", x: 20, y: 350, w: 120, h: 50, name: "Flipper", hw: "Flipper Zero + ESP32 module",
+    items: ["Botirocky FW, my own firmware forked from Momentum", "WiFi Recon app over UART", "I only test on my own devices"] },
+];
+
+const svgNS = "http://www.w3.org/2000/svg";
+const partsG = document.getElementById("parts");
+const detail = document.getElementById("detail");
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function render(p, animate) {
+  detail.innerHTML = "";
+  const ref = document.createElement("p"); ref.className = "ref"; ref.textContent = p.id;
+  const h = document.createElement("h2"); h.textContent = p.name;
+  const hw = document.createElement("p"); hw.className = "hw"; hw.textContent = p.hw;
+  const ul = document.createElement("ul");
+  p.items.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  const hint = document.createElement("p"); hint.className = "hint";
+  hint.textContent = "Pick another part on the drawing, or step through them with the arrow keys.";
+  detail.append(ref, h, hw, ul, hint);
+  if (animate) { detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap"); }
+}
+
+const nodes = PARTS.map((p, i) => {
+  const g = el("g", { class: "part", tabindex: i === 0 ? "0" : "-1", role: "button", "aria-pressed": "false", "aria-label": `${p.id}: ${p.name}, ${p.hw}` }, partsG);
+  for (let k = 1; k <= 3; k++) {
+    const py = p.y + (p.h / 4) * k;
+    el("line", { class: "pin", x1: p.x - 8, y1: py, x2: p.x, y2: py }, g);
+    el("line", { class: "pin", x1: p.x + p.w, y1: py, x2: p.x + p.w + 8, y2: py }, g);
+  }
+  el("rect", { class: "body", x: p.x, y: p.y, width: p.w, height: p.h, rx: 3 }, g);
+  const r = el("text", { class: "ref", x: p.x + 10, y: p.y + 18 }, g); r.textContent = p.id;
+  const t = el("text", { x: p.x + 10, y: p.y + p.h - 14 }, g); t.textContent = p.name;
+  if (p.led) el("circle", { class: "led", cx: p.x + p.w - 12, cy: p.y + 13, r: 4 }, g);
+  g.addEventListener("click", () => select(i, true));
+  g.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i, true); }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select((i + 1) % PARTS.length, true, true); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select((i - 1 + PARTS.length) % PARTS.length, true, true); }
+  });
+  return g;
+});
+
+function select(i, animate, focus) {
+  nodes.forEach((n, j) => { n.setAttribute("aria-pressed", j === i ? "true" : "false"); n.setAttribute("tabindex", j === i ? "0" : "-1"); });
+  if (focus) nodes[i].focus();
+  render(PARTS[i], animate);
+}
+select(0, false);
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  document.querySelectorAll(".pulse").forEach((p, i) => {
+    const len = p.getTotalLength();
+    p.animate(
+      [{ strokeDashoffset: 18, opacity: 1 }, { strokeDashoffset: -len, opacity: 1 }, { strokeDashoffset: -len, opacity: 0 }],
+      { duration: 1400, delay: 400 + i * 120, easing: "ease-in-out", fill: "forwards" }
+    );
+  });
+}
+
+(() => {
+  const svg = document.getElementById("xsvg");
+  const btn = document.getElementById("xbtn");
+  const S = 2.4;
+  const C = Math.cos(Math.PI / 6) * S, H = 0.5 * S;
+  const P = (x, y, z) => [(x - y) * C, (x + y) * H - z * S];
+  const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(",")).join(" ");
+
+  function box(g, x, y, z, w, d, h, cls) {
+    const b = el("g", { class: cls || "" }, g);
+    el("polygon", { class: "x-face x-left", points: pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]) }, b);
+    el("polygon", { class: "x-face x-right", points: pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]) }, b);
+    el("polygon", { class: "x-face x-top", points: pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]) }, b);
+    return b;
+  }
+  function circle(g, cx, cy, z, r, cls) {
+    const a = [];
+    for (let i = 0; i < 36; i++) { const t = i / 36 * Math.PI * 2; a.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, z]); }
+    return el("polygon", { class: cls, points: pts(a) }, g);
+  }
+
+  const PARTS = [
+    { key: "base", z0: 0, z1: 0, label: "Case bottom", sub: "the board sits in here", anchor: [-3.5, 59.5, 10], side: "l" },
+    { key: "board", z0: 3, z1: 46, label: "Raspberry Pi 4 board", sub: "85 × 56 mm, this is the server itself", anchor: [85, 56, 0] },
+    { key: "sink", z0: 6.1, z1: 92, label: "Heatsink", sub: "carries heat away from the CPU", anchor: [36, 32, 0] },
+    { key: "fan", z0: 15, z1: 128, label: "Fan", sub: "30 mm, screwed into the case top", anchor: [48, 44, 0] },
+    { key: "lid", z0: 22, z1: 168, label: "Case top", sub: "with an opening for the fan", anchor: [88.5, -3.5, 3] }
+  ];
+  const SUBS = [
+    { label: "GPIO", sub: "where the ESP32 wakes it up", at: [30, 3, 8.5], side: "l" },
+    { label: "CPU", sub: "BCM2711, 4 cores", at: [28, 24, 1.5], side: "l" },
+    { label: "Gigabit Ethernet", sub: "", at: [74, 10, 13.5], side: "r" },
+    { label: "USB 3.0 (blue)", sub: "where the SSD belongs", at: [76, 47, 16], side: "r" }
+  ];
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const zAt = (p, t) => p.z0 + (p.z1 - p.z0) * t;
+  let t = 0;
+
+  function draw() {
+    svg.innerHTML = "";
+    const g = el("g", {}, svg);
+    const labels = el("g", { opacity: Math.max(0, (t - .6) / .4).toFixed(2) }, svg);
+    const z = k => zAt(PARTS.find(p => p.key === k), t);
+
+    const bz = z("base");
+    box(g, -3.5, -3.5, bz, 92, 63, 3, "x-metal");
+    box(g, -3.5, -3.5, bz + 3, 92, 2, 18);
+    box(g, -3.5, -3.5, bz + 3, 2, 63, 18);
+
+    const pz = z("board");
+    box(g, 0, 0, pz, 85, 56, 1.6, "x-board");
+    box(g, 7, 1, pz + 1.6, 51, 5, 8.5, "x-dark");
+    box(g, 22, 18, pz + 1.6, 12, 12, 1.5, "x-metal");
+    box(g, 38, 18, pz + 1.6, 10, 13, 1, "x-dark");
+    box(g, 2, 50, pz + 1.6, 8, 6, 3, "x-metal");
+    box(g, 25, 50, pz + 1.6, 8, 6, 3, "x-metal");
+    box(g, 64, 2, pz + 1.6, 21, 16, 13.5, "x-metal");
+    box(g, 68, 21, pz + 1.6, 17, 13, 16, "x-metal");
+    box(g, 68, 38, pz + 1.6, 17, 13, 16, "x-usb3");
+
+    const sz = z("sink");
+    box(g, 20, 16, sz, 16, 16, 2, "x-metal");
+    for (let i = 0; i < 5; i++) box(g, 21 + i * 3.2, 16, sz + 2, 1.4, 16, 6, "x-metal");
+
+    const fz = z("fan");
+    box(g, 18, 14, fz, 30, 30, 7, "x-dark");
+    circle(g, 33, 29, fz + 7, 13, "x-hole");
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2, b = a + 0.9;
+      const p1 = P(33 + Math.cos(a) * 4, 29 + Math.sin(a) * 4, fz + 7), p2 = P(33 + Math.cos(b) * 12, 29 + Math.sin(b) * 12, fz + 7);
+      el("line", { class: "x-blade", x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, g);
+    }
+    circle(g, 33, 29, fz + 7, 4, "x-face x-top");
+
+    box(g, 86.5, -3.5, bz + 3, 2, 63, 18);
+    box(g, -3.5, 57.5, bz + 3, 92, 2, 18);
+
+    const lz = z("lid");
+    box(g, -3.5, -3.5, lz, 92, 63, 3);
+    circle(g, 33, 29, lz + 3, 13, "x-hole");
+
+    box(g, 125, 10, 0, 34, 14, 9, "x-metal");
+    box(g, 125, 40, 0, 40, 28, 7);
+    const port = P(85, 44, pz + 9), hub = P(125, 17, 4.5), ssdIn = P(145, 40, 3.5), hubOut = P(142, 24, 4.5);
+    el("path", { class: "x-cable", d: `M${port[0]} ${port[1]} C ${port[0] + 60} ${port[1]}, ${hub[0] - 50} ${hub[1]}, ${hub[0]} ${hub[1]}` }, g);
+    el("path", { class: "x-cable", d: `M${hubOut[0]} ${hubOut[1]} C ${hubOut[0]} ${hubOut[1] + 20}, ${ssdIn[0]} ${ssdIn[1] - 20}, ${ssdIn[0]} ${ssdIn[1]}` }, g);
+
+    const RX = 335, LX = -205;
+    function callout(at, x, label, sub, anchorEnd) {
+      el("line", { class: "x-lead", x1: at[0], y1: at[1], x2: x, y2: at[1] }, labels);
+      el("circle", { class: "x-dot", cx: at[0], cy: at[1], r: 2.5 }, labels);
+      const tx = anchorEnd ? x - 6 : x + 6;
+      const a = el("text", { class: "x-label", x: tx, y: at[1] - 2, "text-anchor": anchorEnd ? "end" : "start" }, labels); a.textContent = label;
+      if (sub) { const b = el("text", { class: "x-sub", x: tx, y: at[1] + 13, "text-anchor": anchorEnd ? "end" : "start" }, labels); b.textContent = sub; }
+    }
+    PARTS.forEach(p => { const a = p.anchor; callout(P(a[0], a[1], zAt(p, t) + a[2]), p.side === "l" ? LX : RX, p.label, p.sub, p.side === "l"); });
+    SUBS.forEach(s => { const a = P(s.at[0], s.at[1], pz + 1.6 + s.at[2]); callout(a, s.side === "l" ? LX : RX, s.label, s.sub, s.side === "l"); });
+    const hl = P(159, 10, 9), sl = P(165, 68, 7);
+    callout(hl, RX, "USB hub", "needs to be powered: the unpowered one already dropped the drives once");
+    callout(sl, RX, "240 GB SSD", "Nextcloud, backups, astrophotos");
+  }
+
+  t = 1; draw();
+  const bb = svg.getBBox();
+  svg.setAttribute("viewBox", `${bb.x - 20} ${bb.y - 20} ${bb.width + 40} ${bb.height + 40}`);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let target = 0, raf = 0;
+  function go(to) {
+    target = to;
+    btn.textContent = to ? "Put together" : "Take apart";
+    btn.setAttribute("aria-pressed", to ? "true" : "false");
+    cancelAnimationFrame(raf);
+    if (reduce) { t = to; draw(); return; }
+    const from = t, start = performance.now(), dur = 1600;
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur);
+      t = from + (to - from) * ease(k);
+      draw();
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  t = 0; draw();
+  btn.addEventListener("click", () => go(target ? 0 : 1));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => go(1), 300); } }, { threshold: .5 });
+    io.observe(svg);
+  } else { go(1); }
+})();
+
+const root = document.documentElement;
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
