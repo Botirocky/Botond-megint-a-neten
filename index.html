@@ -1,307 +1,680 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Buczi Botond – botondmegintaneten.hu</title>
-  <meta name="description" content="Buczi Botond személyes oldala: etikus hekkelés, Linux-szerverek, beágyazott rendszerek és saját projektek.">
-  <meta property="og:title" content="Buczi Botond – botondmegintaneten.hu">
-  <meta property="og:description" content="Etikus hekkelés, Linux-szerverek, beágyazott rendszerek és saját projektek.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://botondmegintaneten.hu">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09090b">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./favicon.ico">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botond – kapcsolási rajz</title>
+<meta name="description" content="Botond hobbifejlesztő: otthoni szerverpark egy Raspberry Pi-n, ESP32 és Pico eszközök, Flipper firmware, Linux.">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #E8EDF1;
+  --paper-2: #DCE3E9;
+  --ink: #14213D;
+  --ink-soft: #5C6A80;
+  --trace: #2D5BD0;
+  --led: #1E9E5A;
+  --grid: rgba(45, 91, 208, .09);
+  --line: rgba(20, 33, 61, .16);
+  --chip: #F7F9FB;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #101A2E;
+    --paper-2: #16233C;
+    --ink: #E3E9F0;
+    --ink-soft: #94A3BA;
+    --trace: #7C9DF2;
+    --led: #3CCB7F;
+    --grid: rgba(124, 157, 242, .08);
+    --line: rgba(227, 233, 240, .14);
+    --chip: #1A2A47;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #101A2E;
+  --paper-2: #16233C;
+  --ink: #E3E9F0;
+  --ink-soft: #94A3BA;
+  --trace: #7C9DF2;
+  --led: #3CCB7F;
+  --grid: rgba(124, 157, 242, .08);
+  --line: rgba(227, 233, 240, .14);
+  --chip: #1A2A47;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+}
+a { color: var(--trace); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--trace); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0;
+}
+.mark { font: 600 1rem "Bricolage Grotesque", sans-serif; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 20px; align-items: center; }
+.top nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
+.top nav a:hover { color: var(--ink); }
+.theme {
+  background: none; border: 1px solid var(--line); color: var(--ink);
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center;
+}
+.theme svg { width: 16px; height: 16px; }
+@media (max-width: 560px) { .top nav a { display: none; } }
+
+.hero { padding: 24px 0 56px; }
+.hero h1 {
+  font: 800 clamp(3rem, 9vw, 6.5rem)/.92 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.035em;
+  margin: 0 0 20px;
+  font-variation-settings: "opsz" 96;
+}
+.hero .lead { max-width: 38ch; font-size: 1.2rem; color: var(--ink-soft); margin: 0; }
+.hero .lead strong { color: var(--ink); font-weight: 600; }
+
+.board {
+  margin-top: 40px;
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) { .board { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+
+.sheet {
+  border: 1.5px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  position: relative;
+}
+.sheet svg.schem { display: block; width: 100%; height: auto; }
+.titleblock {
+  display: grid; grid-template-columns: 1fr auto auto;
+  border-top: 1.5px solid var(--ink);
+  font: 400 .72rem/1.3 "Martian Mono", monospace;
+}
+.titleblock > div { padding: 8px 12px; border-left: 1px solid var(--line); }
+.titleblock > div:first-child { border-left: 0; }
+.titleblock span { display: block; color: var(--ink-soft); font-size: .65rem; }
+
+.schem .wire { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.schem .wire.rf { stroke-dasharray: 5 5; stroke: var(--ink-soft); }
+.schem .pulse { fill: none; stroke: var(--trace); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 18 1200; stroke-dashoffset: 18; opacity: 0; }
+.schem .joint { fill: var(--ink); }
+.schem .part { cursor: pointer; }
+.schem .part rect.body { fill: var(--chip); stroke: var(--ink); stroke-width: 1.5; transition: fill .15s, stroke .15s; }
+.schem .part .pin { stroke: var(--ink); stroke-width: 1.5; }
+.schem .part text { fill: var(--ink); font-family: "Instrument Sans", sans-serif; font-size: 14px; font-weight: 600; }
+.schem .part text.ref { font-family: "Martian Mono", monospace; font-size: 10px; font-weight: 400; fill: var(--ink-soft); }
+.schem .part .led { fill: var(--led); }
+@media (max-width: 600px) { .schem .part text { font-size: 18px; } .schem .part text.ref { font-size: 13px; } }
+.schem .part:hover rect.body, .schem .part:focus-visible rect.body { stroke: var(--trace); }
+.schem .part[aria-pressed="true"] rect.body { fill: var(--trace); stroke: var(--trace); }
+.schem .part[aria-pressed="true"] text { fill: var(--paper); }
+.schem .part:focus { outline: none; }
+.schem .part:focus-visible rect.body { stroke-width: 3; }
+
+.detail { border-left: 1.5px solid var(--ink); padding: 4px 0 4px 20px; }
+.detail .ref { font: 400 .75rem "Martian Mono", monospace; color: var(--ink-soft); margin: 0; }
+.detail h2 { font: 600 1.6rem/1.15 "Bricolage Grotesque", sans-serif; margin: 6px 0 4px; letter-spacing: -.01em; }
+.detail .hw { color: var(--ink-soft); margin: 0 0 14px; font-size: .95rem; }
+.detail ul { margin: 0; padding: 0; list-style: none; }
+.detail li { padding: 7px 0; border-top: 1px solid var(--line); font-size: .98rem; }
+.detail li:first-child { border-top: 0; }
+.detail .hint { margin-top: 18px; font-size: .88rem; color: var(--ink-soft); }
+.detail.swap { animation: swap .25s ease-out; }
+@keyframes swap { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+
+section.block { padding: 72px 0; border-top: 1.5px solid var(--ink); }
+section.block > .wrap > h2 {
+  font: 800 clamp(2rem, 5vw, 3.25rem)/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.025em; margin: 0 0 12px;
+}
+section.block .intro { max-width: 60ch; color: var(--ink-soft); margin: 0 0 40px; }
+
+.explode { margin: 0 0 64px; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.explode svg { display: block; width: 100%; height: auto; max-height: 720px; }
+.explode figcaption { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; border-top: 1.5px solid var(--ink); padding: 14px 16px; }
+.explode figcaption p { margin: 0; max-width: 60ch; color: var(--ink-soft); font-size: .95rem; }
+.explode .btn { background: none; font: inherit; font-weight: 600; cursor: pointer; padding: 10px 18px; }
+.x-face { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.x-top { fill: var(--chip); }
+.x-left { fill: color-mix(in srgb, var(--chip) 82%, var(--ink)); }
+.x-right { fill: color-mix(in srgb, var(--chip) 68%, var(--ink)); }
+.x-board .x-top { fill: color-mix(in srgb, var(--led) 22%, var(--chip)); }
+.x-board .x-left, .x-board .x-right { fill: color-mix(in srgb, var(--led) 45%, var(--chip)); }
+.x-dark .x-top { fill: color-mix(in srgb, var(--ink) 75%, var(--chip)); }
+.x-dark .x-left, .x-dark .x-right { fill: var(--ink); }
+.x-usb3 .x-top, .x-usb3 .x-left, .x-usb3 .x-right { fill: color-mix(in srgb, var(--trace) 55%, var(--chip)); }
+.x-metal .x-top { fill: color-mix(in srgb, var(--ink-soft) 30%, var(--chip)); }
+.x-hole { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.x-blade { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; }
+.x-cable { fill: none; stroke: var(--trace); stroke-width: 2; stroke-dasharray: 4 4; }
+.x-lead { stroke: var(--ink-soft); stroke-width: 1; }
+.x-dot { fill: var(--ink); }
+.x-label { fill: var(--ink); font: 600 13px "Instrument Sans", sans-serif; }
+.x-sub { fill: var(--ink-soft); font: 400 11px "Instrument Sans", sans-serif; }
+@media (max-width: 600px) { .x-label { font-size: 17px; } .x-sub { font-size: 14px; } }
+
+.srv { display: grid; gap: 48px; }
+@media (min-width: 900px) { .srv { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+.stack-diagram { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.layer {
+  display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center;
+  border: 1.5px solid var(--ink); padding: 12px 14px; background: var(--chip);
+}
+.layer.base { background: var(--ink); color: var(--paper); }
+.layer .lname { font: 600 1rem "Bricolage Grotesque", sans-serif; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: .86rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.layer.base .chips span { border-color: color-mix(in srgb, var(--paper) 35%, transparent); }
+@media (max-width: 520px) { .layer { grid-template-columns: 1fr; gap: 8px; } }
+.srv-text h3, .lessons h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 8px; }
+.facts { list-style: none; margin: 0 0 32px; padding: 0; }
+.facts li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.facts li strong { color: var(--ink); font-weight: 600; }
+.lessons { margin-top: 56px; }
+.lesson-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .lesson-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.lesson-grid > div { border-left: 3px solid var(--trace); padding-left: 18px; }
+.lesson-grid p { margin: 0; max-width: 60ch; }
+.lesson-grid .when { font-weight: 600; margin-bottom: 4px; }
+
+.groups { display: grid; gap: 48px; }
+@media (min-width: 900px) { .groups { grid-template-columns: 1fr 1fr; column-gap: 64px; } }
+.group h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 4px; }
+.group > p { margin: 0 0 12px; color: var(--ink-soft); font-size: .95rem; }
+.proj { list-style: none; margin: 0; padding: 0; }
+.proj li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.proj .name { font-weight: 600; }
+.proj .what { color: var(--ink-soft); font-size: .96rem; max-width: 60ch; }
+.proj .stack { font: 400 .72rem "Martian Mono", monospace; color: var(--trace); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--led); font-weight: 600; margin-left: 8px; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
+
+.how { display: grid; gap: 32px; }
+@media (min-width: 900px) { .how { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+.how h3 { font: 600 1.25rem "Bricolage Grotesque", sans-serif; margin: 0 0 8px; }
+.how p { margin: 0; color: var(--ink-soft); }
+
+.contact { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border: 1.5px solid var(--ink); color: var(--ink);
+  text-decoration: none; font-weight: 600; border-radius: 999px;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { border-color: var(--trace); }
+.btn.primary:hover { background: var(--trace); }
+
+footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: .88rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail.swap { animation: none; }
+  .schem .pulse { display: none; }
+}
+</style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
-      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
-      <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-      <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
-    </defs>
-  </svg>
 
-  <a class="skip-link" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
-
-  <header class="site-header">
-    <div class="container header-row">
-      <a class="brand" href="#top" aria-label="Kezdőlap">
-        <span class="brand-prompt">~/</span>botond
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Fő navigáció">
-        <a href="#projects" data-i18n="navProjects">Projektek</a>
-        <a href="#devlog" data-i18n="navLog">Napló</a>
-        <a href="#uses" data-i18n="navUses">Eszközök</a>
-        <a href="#security" data-i18n="navSecurity">Biztonság</a>
-        <a href="#contact" data-i18n="navContact">Kapcsolat</a>
-      </nav>
-      <div class="header-actions">
-        <button class="search-trigger" id="paletteOpen" type="button" aria-label="Keresés és parancsok (Ctrl+K)">
-          <svg class="icon"><use href="#i-search"/></svg>
-          <span data-i18n="searchLabel">Keresés</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <button class="icon-btn" id="termOpen" type="button" aria-label="Terminál megnyitása" title="Terminál (`)">
-          <svg class="icon"><use href="#i-terminal"/></svg>
-        </button>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Téma váltása">
-          <svg class="icon"><use href="#i-sun"/></svg>
-        </button>
-        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
-        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="siteNav">
-          <svg class="icon"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Botond</a>
+    <nav aria-label="Fő navigáció">
+      <a href="#szerver">Szerver</a>
+      <a href="#projektek">Projektek</a>
+      <a href="#hogyan">Hogyan dolgozom</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+      <button class="theme" id="theme" type="button" aria-label="Világos vagy sötét mód váltása">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="prompt">$</span> whoami</p>
-          <h1>Buczi Botond</h1>
-          <p class="lead" data-i18n="heroLead">Hobbi fejlesztő. Linux-szerverekkel, hálózatokkal és beágyazott hardverrel foglalkozom – az etikus hekkelés szemszögéből: megérteni, hogyan működik valami, hogy biztonságosabbá lehessen tenni.</p>
-          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="heroStatus">Jelenleg: saját szerverpark egy Raspberry Pi-n</span></p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects"><span data-i18n="heroCta">Projektek</span><svg class="icon"><use href="#i-chevron"/></svg></a>
-            <a class="btn btn-ghost" href="https://github.com/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
-          </div>
-        </div>
-        <aside class="spec-card" aria-label="Röviden">
-          <div class="spec-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="spec-title">botond.conf</span></div>
-          <dl class="spec-list">
-            <div><dt>stack</dt><dd>Python · C · JavaScript</dd></div>
-            <div><dt>os</dt><dd>CachyOS · Debian</dd></div>
-            <div><dt>hw</dt><dd>ESP32 · Flipper Zero · Raspberry Pi</dd></div>
-            <div><dt data-i18n="specFocus">fókusz</dt><dd data-i18n="specFocusVal">biztonság · self-hosting</dd></div>
-            <div><dt>repos</dt><dd id="specRepos">…</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <h1 id="h1">Botond vagyok,<br>és ez az otthonom<br>kapcsolási rajza.</h1>
+      <p class="lead">Hobbifejlesztő vagyok. <strong>Egy Raspberry Pi-ből szerverparkot építettem</strong>, köré ESP32-es és Pico-s kütyüket forrasztottam, és a legtöbb hibát éjjel kettőkor javítom meg. Kattints egy alkatrészre, és megmutatom, mi fut rajta.</p>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">01</p>
-          <h2 id="about-title" data-i18n="aboutTitle">Amivel foglalkozom</h2>
-          <p class="section-sub" data-i18n="aboutSub">Ez az oldal gyakorlás nekem, és hasznos lehet mindenkinek, akit hozzám hasonlóan érdekel a kódolás és a tech.</p>
-        </header>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <svg class="icon icon-lg"><use href="#i-shield"/></svg>
-            <h3 data-i18n="focus1Title">Biztonság</h3>
-            <p data-i18n="focus1Body">Etikus hekkelés, hálózatbiztonság és CTF-feladatok. Kizárólag saját vagy engedéllyel tesztelhető rendszereken.</p>
-          </article>
-          <article class="focus-card">
-            <svg class="icon icon-lg"><use href="#i-cpu"/></svg>
-            <h3 data-i18n="focus2Title">Beágyazott rendszerek</h3>
-            <p data-i18n="focus2Body">ESP32 és Flipper Zero, szenzorok, kijelzők és saját firmware C/C++ nyelven.</p>
-          </article>
-          <article class="focus-card">
-            <svg class="icon icon-lg"><use href="#i-server"/></svg>
-            <h3 data-i18n="focus3Title">Self-hosting és Linux</h3>
-            <p data-i18n="focus3Body">Saját szolgáltatások Raspberry Pi-n: DNS-szűrés, felhő, konténerek, VPN-elérés.</p>
-          </article>
-        </div>
-        <ul class="tag-list" aria-label="Technológiák">
-          <li>Python</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>C / C++</li><li>Bash</li><li>Ruby</li><li>Linux</li><li>Git</li><li>Docker</li><li>ESP32</li><li>Flipper Zero</li><li>AI &amp; API</li>
-        </ul>
-      </div>
-    </section>
+      <div class="board">
+        <figure class="sheet" style="margin:0">
+          <svg class="schem" id="schem" viewBox="0 0 720 460" role="group" aria-label="Az otthoni gépek kapcsolási rajza">
+            <g id="wires">
+              <path class="wire" d="M300 230 H190"/>
+              <path class="wire" d="M420 230 H560"/>
+              <path class="wire" d="M360 190 V90 H460"/>
+              <path class="wire" d="M360 90 H260"/>
+              <path class="wire" d="M340 270 V370 H250"/>
+              <path class="wire" d="M380 270 V370 H480"/>
+              <path class="wire rf" d="M110 260 V350"/>
+              <path class="wire rf" d="M110 200 V110 H160"/>
+              <circle class="joint" cx="360" cy="90" r="3.5"/>
+            </g>
+            <g id="pulses">
+              <path class="pulse" d="M300 230 H190"/>
+              <path class="pulse" d="M420 230 H560"/>
+              <path class="pulse" d="M360 190 V90 H460"/>
+              <path class="pulse" d="M360 190 V90 H260"/>
+              <path class="pulse" d="M340 270 V370 H250"/>
+              <path class="pulse" d="M380 270 V370 H480"/>
+            </g>
+            <g id="parts"></g>
+          </svg>
+          <figcaption class="titleblock">
+            <div><span>Rajz</span>Otthoni park, 1. lap</div>
+            <div><span>Rev.</span>2026-10</div>
+            <div><span>Tervező</span>Botond</div>
+          </figcaption>
+        </figure>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">02</p>
-          <h2 id="projects-title" data-i18n="projectsTitle">Projektek</h2>
-          <p class="section-sub" data-i18n="projectsSub">Élőben a GitHubról – a legutóbb frissített elöl.</p>
-        </header>
-        <div class="toolbar">
-          <label class="field">
-            <span class="visually-hidden" data-i18n="projectsSearch">Keresés a projektek között</span>
-            <svg class="icon"><use href="#i-search"/></svg>
-            <input id="projectSearch" type="search" placeholder="Keresés…" data-i18n-ph="projectsSearchPh" autocomplete="off">
-          </label>
-          <label class="select">
-            <span class="visually-hidden" data-i18n="projectsSort">Rendezés</span>
-            <select id="projectSort">
-              <option value="pushed" data-i18n="sortPushed">Legutóbb frissített</option>
-              <option value="name" data-i18n="sortName">Név szerint</option>
-              <option value="stars" data-i18n="sortStars">Csillagok szerint</option>
-            </select>
-          </label>
-        </div>
-        <div class="chips" id="langFilters" role="group" aria-label="Szűrés nyelv szerint"></div>
-        <div class="project-grid" id="projectGrid" aria-live="polite" aria-busy="true"></div>
-        <p class="grid-foot"><a class="text-link" href="https://github.com/Botirocky?tab=repositories" target="_blank" rel="noopener"><span data-i18n="projectsAll">Összes repó a GitHubon</span><svg class="icon"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </section>
-
-    <section class="section" id="devlog" aria-labelledby="devlog-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">03</p>
-          <h2 id="devlog-title" data-i18n="logTitle">Napló</h2>
-          <p class="section-sub" data-i18n="logSub">Rövid bejegyzések arról, min dolgozom – hardver, szerver, szoftver.</p>
-        </header>
-        <div class="chips" id="logFilters" role="group" aria-label="Szűrés kategória szerint"></div>
-        <ol class="log-list" id="logList"></ol>
-      </div>
-    </section>
-
-    <section class="section" id="uses" aria-labelledby="uses-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">04</p>
-          <h2 id="uses-title" data-i18n="usesTitle">Eszközök</h2>
-          <p class="section-sub" data-i18n="usesSub">Amivel nap mint nap dolgozom.</p>
-        </header>
-        <div class="uses-grid">
-          <div class="uses-group">
-            <h3 data-i18n="uses1">Munkaállomás</h3>
-            <ul>
-              <li><span>CachyOS</span><span class="muted" data-i18n="uses1a">Arch-alapú Linux</span></li>
-              <li><span>Hyprland</span><span class="muted" data-i18n="uses1b">csempéző ablakkezelő</span></li>
-              <li><span>Neovim</span><span class="muted">LazyVim</span></li>
-            </ul>
-          </div>
-          <div class="uses-group">
-            <h3 data-i18n="uses2">Szerver</h3>
-            <ul>
-              <li><span>Raspberry Pi</span><span class="muted">Debian</span></li>
-              <li><span>Pi-hole</span><span class="muted" data-i18n="uses2a">DNS-szűrés</span></li>
-              <li><span>Nextcloud · Docker</span><span class="muted" data-i18n="uses2b">saját felhő</span></li>
-              <li><span>Tailscale</span><span class="muted" data-i18n="uses2c">távoli elérés</span></li>
-            </ul>
-          </div>
-          <div class="uses-group">
-            <h3 data-i18n="uses3">Hardver</h3>
-            <ul>
-              <li><span>ESP32</span><span class="muted">Arduino CLI</span></li>
-              <li><span>Flipper Zero</span><span class="muted">Momentum firmware</span></li>
-              <li><span>BME280 · SSD1306</span><span class="muted" data-i18n="uses3a">szenzor · OLED</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="security" aria-labelledby="security-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">05</p>
-          <h2 id="security-title" data-i18n="secTitle">Felelős közzététel</h2>
-          <p class="section-sub" data-i18n="secSub">Ha hibát vagy sebezhetőséget találsz ezen az oldalon vagy valamelyik projektemben, kérlek először nekem jelezd, mielőtt nyilvánosságra hoznád.</p>
-        </header>
-        <div class="sec-grid">
-          <ol class="principles">
-            <li><span class="p-num">01</span><div><h3 data-i18n="sec1Title">Csak engedéllyel</h3><p data-i18n="sec1Body">Kizárólag saját, vagy írásos engedéllyel rendelkező rendszereket tesztelek.</p></div></li>
-            <li><span class="p-num">02</span><div><h3 data-i18n="sec2Title">Előbb a tulajdonos</h3><p data-i18n="sec2Body">A talált hibát a tulajdonosnak jelzem, és időt hagyok a javításra.</p></div></li>
-            <li><span class="p-num">03</span><div><h3 data-i18n="sec3Title">Nincs kész exploit</h3><p data-i18n="sec3Body">Működő támadókódot nem teszek közzé, a cél a tanulás és a védekezés.</p></div></li>
-          </ol>
-          <div class="sec-card">
-            <p class="muted" data-i18n="secReport">Bejelentés e-mailben, lehetőleg a hiba leírásával és a reprodukálás lépéseivel.</p>
-            <a class="btn btn-primary" href="mailto:buczibotond@gmail.com?subject=Biztons%C3%A1gi%20bejelent%C3%A9s"><svg class="icon"><use href="#i-mail"/></svg><span data-i18n="secMail">Hiba bejelentése</span></a>
-            <a class="text-link" href="./.well-known/security.txt" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>security.txt</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-index">06</p>
-          <h2 id="contact-title" data-i18n="contactTitle">Kapcsolat</h2>
-          <p class="section-sub" data-i18n="contactSub">Kérdés, ötlet, közös projekt – írj bátran.</p>
-        </header>
-        <div class="contact-grid">
-          <div class="contact-main">
-            <span class="label">E-mail</span>
-            <a class="contact-email" href="mailto:buczibotond@gmail.com">buczibotond@gmail.com</a>
-            <button class="btn btn-ghost" id="copyEmail" type="button"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="copy">Másolás</span></button>
-          </div>
-          <ul class="link-list">
-            <li><a href="https://discord.gg/jNqdrqf6E" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Discord</span><span class="muted" data-i18n="discordNote">közösségi szerver</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="https://github.com/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span><span class="muted">@Botirocky</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="https://www.youtube.com/@Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-youtube"/></svg><span>YouTube</span><span class="muted">@Botirocky</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="https://linktr.ee/Botirocky" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Linktree</span><span class="muted" data-i18n="linktreeNote">minden link egy helyen</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a></li>
-          </ul>
-        </div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
       </div>
     </section>
   </main>
+</div>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <p>&copy; 2026 Buczi Botond</p>
-      <p class="muted footer-hint"><span data-i18n="footerHint">Tipp:</span> <kbd>Ctrl K</kbd> <span data-i18n="footerHintK">keresés</span> · <kbd>`</kbd> <span data-i18n="footerHintT">terminál</span></p>
-    </div>
-  </footer>
+<section class="block" id="szerver" aria-labelledby="srv-h">
+  <div class="wrap">
+    <h2 id="srv-h">A szerver: egy Raspberry Pi 4</h2>
+    <p class="intro">Akkora, mint egy pakli kártya, egy USB-hubon lógnak rajta a lemezek, és ez szolgálja ki az egész lakást. Alulról felfelé így épül fel.</p>
 
-  <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="true"></div>
+    <figure class="explode" id="explode">
+      <svg id="xsvg" role="img" aria-labelledby="xcap"></svg>
+      <figcaption>
+        <p id="xcap">A picloud szétszedve: alsó ház, Raspberry Pi 4 alaplap, hűtőborda, ventilátor és felső ház, mellette az USB-hub és az SSD.</p>
+        <button class="btn" id="xbtn" type="button" aria-pressed="false">Szétszedés</button>
+      </figcaption>
+    </figure>
 
-  <div class="overlay" id="palette" hidden>
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Keresés és parancsok">
-      <div class="palette-input">
-        <svg class="icon"><use href="#i-search"/></svg>
-        <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ugrás, projekt, parancs…" data-i18n-ph="palettePh" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
-        <kbd>Esc</kbd>
+    <div class="srv">
+      <ol class="stack-diagram" aria-label="A szerver rétegei, alulról felfelé">
+        <li class="layer">
+          <span class="lname">Szolgáltatások</span>
+          <span class="chips"><span>Pi-hole</span><span>Nextcloud</span><span>Ollama AI</span><span>Csevegő</span><span>Samba</span><span>Homepage</span><span>Captive portál</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">Hálózat</span>
+          <span class="chips"><span>*.park.lan címek</span><span>Fordított proxy</span><span>Tailscale</span><span>Saját hotspot</span><span>Wifi-tartalék</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">Konténerek</span>
+          <span class="chips"><span>Docker</span><span>systemd szolgáltatások és időzítők</span></span>
+        </li>
+        <li class="layer">
+          <span class="lname">Rendszer</span>
+          <span class="chips"><span>Debian 13</span><span>Saját moduláris bash-telepítő</span></span>
+        </li>
+        <li class="layer base">
+          <span class="lname">Vas</span>
+          <span class="chips"><span>Raspberry Pi 4</span><span>240 GB SSD</span><span>2 pendrive</span><span>Kártyaolvasó</span><span>Tapo okosdugalj</span></span>
+        </li>
+      </ol>
+
+      <div class="srv-text">
+        <h3>Mit csinál egész nap</h3>
+        <ul class="facts">
+          <li><strong>Szűri a reklámot</strong> az összes eszközön, mert minden DNS-kérés a Pi-hole-on megy át.</li>
+          <li><strong>Tárolja a fájljaimat</strong> Nextcloudban, és a teleszkóp asztrofotóit is ide mentem.</li>
+          <li><strong>Futtat egy kis AI-t</strong> helyben. Az első válasz kb. 100 másodperc, de semmi nem megy ki a netre.</li>
+          <li><strong>Saját wifit ad</strong> a vendégeknek, belépés előtt jóváhagyom őket a telefonomon.</li>
+        </ul>
+
+        <h3>Hogyan marad életben</h3>
+        <ul class="facts">
+          <li>Ha lefagy, a <strong>laptopon futó őr</strong> az okosdugaljjal áramtalanítja és újraindítja.</li>
+          <li>Ha eltűnik egy lemez, az <strong>USB-őr</strong> percenként ellenőrzi, és magától újraindítja a hubot.</li>
+          <li>Ha elmegy a net, <strong>átáll</strong> egy mentett wifire vagy a telefonom hotspotjára.</li>
+          <li>Ha valaki belép SSH-n, a <strong>Pico-őr</strong> sípol az asztalomon, a CYD-kijelzőn pedig látom az állapotát.</li>
+        </ul>
       </div>
-      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+
+    <div class="lessons">
+      <h3>Amit a Pi megtanított</h3>
+      <div class="lesson-grid">
+        <div>
+          <p class="when">2026. október 13.</p>
+          <p>Egyszerre eltűnt mind a négy lemez. Kiderült, hogy a tápellátás nélküli USB-hub nem bírja az SSD-t és a pendrive-okat. A hub újraengedélyezése visszahozta őket, azóta egy őr figyeli. A tanulság: aktív hub kell.</p>
+        </div>
+        <div>
+          <p class="when">AI-dugulás</p>
+          <p>A modell beragadt „leállítás” állapotba, 300% CPU-val. Az ok egy túl türelmes újrapróbálkozási beállítás volt, ami tízperces sorokat épített. Kikapcsoltam az újrapróbálást, és korlátoztam a válaszhosszt.</p>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="overlay" id="terminal" hidden>
-    <div class="terminal" role="dialog" aria-modal="true" aria-label="Terminál">
-      <div class="terminal-bar">
-        <span class="terminal-title">botond@neten: ~</span>
-        <button class="icon-btn" id="termClose" type="button" aria-label="Terminál bezárása"><svg class="icon"><use href="#i-x"/></svg></button>
+<section class="block" id="projektek" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h">Projektek</h2>
+    <p class="intro">Mindegyik egy saját problémából indult. Amelyik mellett zöld pötty van, az most is fut és használom.</p>
+
+    <div class="groups">
+      <div class="group">
+        <h3>Szerverpark</h3>
+        <p>Minden, ami a Pi-n és a nagy gépen él.</p>
+        <ul class="proj">
+          <li><span class="name">picloud<span class="live">fut</span></span><span class="what">Pi-hole, Nextcloud, saját AI, virtuális gépek és *.park.lan címek egyetlen Raspberry Pi 4-en.</span><span class="stack">Debian · Docker · Pi-hole · Caddy</span></li>
+          <li><span class="name">Captive portál<span class="live">fut</span></span><span class="what">Aki a Pi hotspotjára csatlakozik, regisztrál, én pedig telefonon egy gombnyomással engedem be 30 napra.</span><span class="stack">Python · nftables · ntfy</span></li>
+          <li><span class="name">Wifi-tartalék<span class="live">fut</span></span><span class="what">Ha elmegy a net, a Pi magától átáll egy mentett wifire vagy a telefonom hotspotjára.</span><span class="stack">NetworkManager · bash</span></li>
+          <li><span class="name">Élő szerverterem<span class="live">fut</span></span><span class="what">Demóoldal, ahol látszik, ahogy a DNS-kérések élőben átfutnak a szűrőn.</span><span class="stack">Python · SSE</span></li>
+          <li><span class="name">Botirocky OS</span><span class="what">Saját Debian-alapú szerverdisztró és mentő ISO a nagy géphez, moduláris telepítővel.</span><span class="stack">Debian live-build · bash</span></li>
+          <li><span class="name">picloud CLI</span><span class="what">Terminálos irányítópult: egy paranccsal látom a Pi és a nagy gép állapotát.</span><span class="stack">Ruby</span></li>
+        </ul>
       </div>
-      <div class="terminal-body" id="termBody" aria-live="polite"></div>
-      <label class="terminal-line">
-        <span class="t-prompt">botond@neten:~$</span>
-        <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Parancs">
-      </label>
+
+      <div class="group">
+        <h3>Hardver és firmware</h3>
+        <p>Forrasztópáka, arduino-cli, sok türelem.</p>
+        <ul class="proj">
+          <li><span class="name">Szerver-kijelző<span class="live">fut</span></span><span class="what">ESP32-es érintőkijelző az asztalon, amin ránézésre látom, hogy van-e baja a Pi-nek.</span><span class="stack">ESP32 CYD · Arduino</span></li>
+          <li><span class="name">Ébresztő<span class="live">fut</span></span><span class="what">Feather ESP32, ami Wake-on-LAN-nal felkelti a laptopot, és éjszakára altatja a Pi-t.</span><span class="stack">ESP32 · WoL · GPIO</span></li>
+          <li><span class="name">Biztonsági őr<span class="live">fut</span></span><span class="what">Pico W kijelzővel és zümmerrel: jelez, ha valaki SSH-zik, sudózik, vagy kitiltja a fail2ban.</span><span class="stack">MicroPython · Pico W</span></li>
+          <li><span class="name">Botirocky FW</span><span class="what">Saját Flipper Zero firmware a Momentumból, saját arculattal.</span><span class="stack">C · fbt</span></li>
+          <li><span class="name">Flipper WiFi Recon</span><span class="what">Flipper-app, ami UART-on egy ESP32-vel listázza a környező wifi-hálózatokat.</span><span class="stack">C · ESP32 · UART</span></li>
+          <li><span class="name">Időjárás-állomás</span><span class="what">OLED-es kis állomás BME280 szenzorral és Open-Meteo előrejelzéssel.</span><span class="stack">ESP32 · BME280</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Alkalmazások</h3>
+        <p>Asztali és webes dolgok, amiket mások is használnak.</p>
+        <ul class="proj">
+          <li><span class="name">Csevegő<span class="live">fut</span></span><span class="what">Böngészős, többfelhasználós chat, a Pi-ről kiszolgálva.</span><span class="stack">Python · websockets</span></li>
+          <li><span class="name">Kassza egy cipőboltnak</span><span class="what">Excel-alapú eladási és készletprogram vonalkódolvasóval, saját frissítővel.</span><span class="stack">Python · tkinter · openpyxl</span></li>
+          <li><span class="name">AI Crypto Tracker</span><span class="what">Asztali eszközelemző, mellé Discord-bot, ami jelzéseket küld.</span><span class="stack">PySide6 · discord.py</span></li>
+          <li><span class="name">Folio</span><span class="what">Kiadás-, kripto- és részvénykövető: egy közös mag, rá CLI és Rails-app.</span><span class="stack">Ruby · Rails 8 · RSpec</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Az asztalom</h3>
+        <p>A laptop maga is egy folyamatos projekt.</p>
+        <ul class="proj">
+          <li><span class="name">CachyOS + Hyprland</span><span class="what">Teljesen saját rice: Lua-config, eww widgetek munkaterületenként, a háttérhez igazodó színek mindenhol.</span><span class="stack">Hyprland · quickshell · matugen</span></li>
+          <li><span class="name">moodtop</span><span class="what">Kis asztali kedvenc, akinek a kedve a processzor terhelésétől függ.</span><span class="stack">C · raylib</span></li>
+          <li><span class="name">Minegrub</span><span class="what">Minecraft-stílusú boot-menü, ami a frissítéseket is túléli.</span><span class="stack">GRUB · systemd</span></li>
+        </ul>
+      </div>
     </div>
   </div>
+</section>
 
-  <script src="app.js" defer></script>
+<section class="block" id="hogyan" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">Hogyan dolgozom</h2>
+    <p class="intro">Az etikus hekkelés felől jövök: előbb megérteni, hogyan működik valami, aztán biztonságosabbá tenni.</p>
+    <div class="how">
+      <div><h3>Előbb a saját gondom</h3><p>Nem kitalált feladatokon gyakorlok. Ha valami zavar otthon, abból lesz a következő projekt.</p></div>
+      <div><h3>Fusson élesben</h3><p>Egy projekt akkor kész, ha a Pi-n vagy a falon lóg és napok óta nem kellett hozzányúlni.</p></div>
+      <div><h3>Ha elromlik, legyen terve</h3><p>Őrök, tartalék wifi, automatikus újraindítás. A hibákból tanulok a legtöbbet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="kapcsolat" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Írj nekem</h2>
+    <p class="intro">Kérdésed van valamelyik projektről, vagy találtál egy hibát? A kód a GitHubon van, beszélgetni a Discordon lehet.</p>
+    <div class="contact">
+      <a class="btn primary" href="https://github.com/Botirocky">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub megnyitása
+      </a>
+      <a class="btn" href="https://discord.gg/jNqdrqf6E">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+        Csatlakozás a Discordhoz
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Kézzel rajzolva, build lépés nélkül. Botond, 2026. Korábbi változatok: <a href="old/">letisztult</a>, <a href="old/retro/">retro</a>.</div>
+</footer>
+
+<script>
+const PARTS = [
+  { id: "U1", x: 300, y: 190, w: 120, h: 80, name: "picloud", hw: "Raspberry Pi 4, Debian", led: true,
+    items: ["Pi-hole: reklámszűrés az egész lakásnak", "Nextcloud: saját felhő a fotóknak", "Saját AI-asszisztens Ollamával", "Captive portál és wifi-tartalék", "Élő szerverterem demóoldal"] },
+  { id: "U2", x: 70, y: 200, w: 120, h: 60, name: "Laptop", hw: "Lenovo LOQ, CachyOS + Hyprland",
+    items: ["Saját Hyprland rice Lua-configgal", "LazyVim, ami a háttérkép színeit követi", "moodtop, a CPU-tól függő hangulatú kedvenc", "Innen fejlesztek mindent"] },
+  { id: "U3", x: 560, y: 200, w: 110, h: 60, name: "Nagy gép", hw: "x86 szerver, Botirocky OS",
+    items: ["Saját Debian-alapú szerverdisztró", "Mentés-cél, ha nincs külső lemez", "A Pi hotspotján lóg"] },
+  { id: "U4", x: 460, y: 60, w: 130, h: 60, name: "Kijelző", hw: "ESP32 CYD érintőkijelző", led: true,
+    items: ["A Pi állapota egy pillantással", "Fordított kép, infólap", "Launcherrel a Bruce firmware mellett"] },
+  { id: "U5", x: 160, y: 60, w: 100, h: 60, name: "Ébresztő", hw: "Adafruit Feather ESP32 V2", led: true,
+    items: ["Wake-on-LAN a laptopnak", "A Pi virtuális gépeinek indítása", "Éjszakai leállítás és reggeli ébresztés"] },
+  { id: "U6", x: 152, y: 345, w: 98, h: 50, name: "Őr", hw: "Raspberry Pi Pico W", led: true,
+    items: ["Riaszt SSH-belépésre és sudóra", "Jelzi, ha a fail2ban kitilt valakit", "OLED kijelző és zümmer", "Kikapcs-mód a BOOTSEL gombbal"] },
+  { id: "U7", x: 480, y: 345, w: 120, h: 50, name: "Okosdugalj", hw: "Tapo P100",
+    items: ["A Pi tápja ezen át megy", "Ha a Pi lefagy, egy őr újraindítja", "Terminálból is kapcsolható"] },
+  { id: "U8", x: 20, y: 350, w: 120, h: 50, name: "Flipper", hw: "Flipper Zero + ESP32 modul",
+    items: ["Botirocky FW, saját firmware a Momentumból", "WiFi Recon app UART-on", "Csak saját eszközökön tesztelek"] },
+];
+
+const svgNS = "http://www.w3.org/2000/svg";
+const partsG = document.getElementById("parts");
+const detail = document.getElementById("detail");
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function render(p, animate) {
+  detail.innerHTML = "";
+  const ref = document.createElement("p"); ref.className = "ref"; ref.textContent = p.id;
+  const h = document.createElement("h2"); h.textContent = p.name;
+  const hw = document.createElement("p"); hw.className = "hw"; hw.textContent = p.hw;
+  const ul = document.createElement("ul");
+  p.items.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  const hint = document.createElement("p"); hint.className = "hint";
+  hint.textContent = "Másik alkatrészt a rajzon választhatsz, vagy a nyilakkal léptethetsz.";
+  detail.append(ref, h, hw, ul, hint);
+  if (animate) { detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap"); }
+}
+
+const nodes = PARTS.map((p, i) => {
+  const g = el("g", { class: "part", tabindex: i === 0 ? "0" : "-1", role: "button", "aria-pressed": "false", "aria-label": `${p.id}: ${p.name}, ${p.hw}` }, partsG);
+  for (let k = 1; k <= 3; k++) {
+    const py = p.y + (p.h / 4) * k;
+    el("line", { class: "pin", x1: p.x - 8, y1: py, x2: p.x, y2: py }, g);
+    el("line", { class: "pin", x1: p.x + p.w, y1: py, x2: p.x + p.w + 8, y2: py }, g);
+  }
+  el("rect", { class: "body", x: p.x, y: p.y, width: p.w, height: p.h, rx: 3 }, g);
+  const r = el("text", { class: "ref", x: p.x + 10, y: p.y + 18 }, g); r.textContent = p.id;
+  const t = el("text", { x: p.x + 10, y: p.y + p.h - 14 }, g); t.textContent = p.name;
+  if (p.led) el("circle", { class: "led", cx: p.x + p.w - 12, cy: p.y + 13, r: 4 }, g);
+  g.addEventListener("click", () => select(i, true));
+  g.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i, true); }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select((i + 1) % PARTS.length, true, true); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select((i - 1 + PARTS.length) % PARTS.length, true, true); }
+  });
+  return g;
+});
+
+function select(i, animate, focus) {
+  nodes.forEach((n, j) => { n.setAttribute("aria-pressed", j === i ? "true" : "false"); n.setAttribute("tabindex", j === i ? "0" : "-1"); });
+  if (focus) nodes[i].focus();
+  render(PARTS[i], animate);
+}
+select(0, false);
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  document.querySelectorAll(".pulse").forEach((p, i) => {
+    const len = p.getTotalLength();
+    p.animate(
+      [{ strokeDashoffset: 18, opacity: 1 }, { strokeDashoffset: -len, opacity: 1 }, { strokeDashoffset: -len, opacity: 0 }],
+      { duration: 1400, delay: 400 + i * 120, easing: "ease-in-out", fill: "forwards" }
+    );
+  });
+}
+
+(() => {
+  const svg = document.getElementById("xsvg");
+  const btn = document.getElementById("xbtn");
+  const S = 2.4;
+  const C = Math.cos(Math.PI / 6) * S, H = 0.5 * S;
+  const P = (x, y, z) => [(x - y) * C, (x + y) * H - z * S];
+  const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(",")).join(" ");
+
+  function box(g, x, y, z, w, d, h, cls) {
+    const b = el("g", { class: cls || "" }, g);
+    el("polygon", { class: "x-face x-left", points: pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]) }, b);
+    el("polygon", { class: "x-face x-right", points: pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]) }, b);
+    el("polygon", { class: "x-face x-top", points: pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]) }, b);
+    return b;
+  }
+  function circle(g, cx, cy, z, r, cls) {
+    const a = [];
+    for (let i = 0; i < 36; i++) { const t = i / 36 * Math.PI * 2; a.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, z]); }
+    return el("polygon", { class: cls, points: pts(a) }, g);
+  }
+
+  const PARTS = [
+    { key: "base", z0: 0, z1: 0, label: "Alsó ház", sub: "ebbe ül bele az alaplap", anchor: [-3.5, 59.5, 10], side: "l" },
+    { key: "board", z0: 3, z1: 46, label: "Raspberry Pi 4 alaplap", sub: "85 × 56 mm, ez maga a szerver", anchor: [85, 56, 0] },
+    { key: "sink", z0: 6.1, z1: 92, label: "Hűtőborda", sub: "a processzorról viszi el a hőt", anchor: [36, 32, 0] },
+    { key: "fan", z0: 15, z1: 128, label: "Ventilátor", sub: "30 mm, a felső házba csavarozva", anchor: [48, 44, 0] },
+    { key: "lid", z0: 22, z1: 168, label: "Felső ház", sub: "nyílással a ventilátornak", anchor: [88.5, -3.5, 3] }
+  ];
+  const SUBS = [
+    { label: "GPIO", sub: "itt ébreszti az ESP32", at: [30, 3, 8.5], side: "l" },
+    { label: "Processzor", sub: "BCM2711, 4 mag", at: [28, 24, 1.5], side: "l" },
+    { label: "Gigabit Ethernet", sub: "", at: [74, 10, 13.5], side: "r" },
+    { label: "USB 3.0 (kék)", sub: "ide való az SSD", at: [76, 47, 16], side: "r" }
+  ];
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const zAt = (p, t) => p.z0 + (p.z1 - p.z0) * t;
+  let t = 0;
+
+  function draw() {
+    svg.innerHTML = "";
+    const g = el("g", {}, svg);
+    const labels = el("g", { opacity: Math.max(0, (t - .6) / .4).toFixed(2) }, svg);
+    const z = k => zAt(PARTS.find(p => p.key === k), t);
+
+    const bz = z("base");
+    box(g, -3.5, -3.5, bz, 92, 63, 3, "x-metal");
+    box(g, -3.5, -3.5, bz + 3, 92, 2, 18);
+    box(g, -3.5, -3.5, bz + 3, 2, 63, 18);
+
+    const pz = z("board");
+    box(g, 0, 0, pz, 85, 56, 1.6, "x-board");
+    box(g, 7, 1, pz + 1.6, 51, 5, 8.5, "x-dark");
+    box(g, 22, 18, pz + 1.6, 12, 12, 1.5, "x-metal");
+    box(g, 38, 18, pz + 1.6, 10, 13, 1, "x-dark");
+    box(g, 2, 50, pz + 1.6, 8, 6, 3, "x-metal");
+    box(g, 25, 50, pz + 1.6, 8, 6, 3, "x-metal");
+    box(g, 64, 2, pz + 1.6, 21, 16, 13.5, "x-metal");
+    box(g, 68, 21, pz + 1.6, 17, 13, 16, "x-metal");
+    box(g, 68, 38, pz + 1.6, 17, 13, 16, "x-usb3");
+
+    const sz = z("sink");
+    box(g, 20, 16, sz, 16, 16, 2, "x-metal");
+    for (let i = 0; i < 5; i++) box(g, 21 + i * 3.2, 16, sz + 2, 1.4, 16, 6, "x-metal");
+
+    const fz = z("fan");
+    box(g, 18, 14, fz, 30, 30, 7, "x-dark");
+    circle(g, 33, 29, fz + 7, 13, "x-hole");
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2, b = a + 0.9;
+      const p1 = P(33 + Math.cos(a) * 4, 29 + Math.sin(a) * 4, fz + 7), p2 = P(33 + Math.cos(b) * 12, 29 + Math.sin(b) * 12, fz + 7);
+      el("line", { class: "x-blade", x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, g);
+    }
+    circle(g, 33, 29, fz + 7, 4, "x-face x-top");
+
+    box(g, 86.5, -3.5, bz + 3, 2, 63, 18);
+    box(g, -3.5, 57.5, bz + 3, 92, 2, 18);
+
+    const lz = z("lid");
+    box(g, -3.5, -3.5, lz, 92, 63, 3);
+    circle(g, 33, 29, lz + 3, 13, "x-hole");
+
+    box(g, 125, 10, 0, 34, 14, 9, "x-metal");
+    box(g, 125, 40, 0, 40, 28, 7);
+    const port = P(85, 44, pz + 9), hub = P(125, 17, 4.5), ssdIn = P(145, 40, 3.5), hubOut = P(142, 24, 4.5);
+    el("path", { class: "x-cable", d: `M${port[0]} ${port[1]} C ${port[0] + 60} ${port[1]}, ${hub[0] - 50} ${hub[1]}, ${hub[0]} ${hub[1]}` }, g);
+    el("path", { class: "x-cable", d: `M${hubOut[0]} ${hubOut[1]} C ${hubOut[0]} ${hubOut[1] + 20}, ${ssdIn[0]} ${ssdIn[1] - 20}, ${ssdIn[0]} ${ssdIn[1]}` }, g);
+
+    const RX = 285, LX = -205;
+    function callout(at, x, label, sub, anchorEnd) {
+      el("line", { class: "x-lead", x1: at[0], y1: at[1], x2: x, y2: at[1] }, labels);
+      el("circle", { class: "x-dot", cx: at[0], cy: at[1], r: 2.5 }, labels);
+      const tx = anchorEnd ? x - 6 : x + 6;
+      const a = el("text", { class: "x-label", x: tx, y: at[1] - 2, "text-anchor": anchorEnd ? "end" : "start" }, labels); a.textContent = label;
+      if (sub) { const b = el("text", { class: "x-sub", x: tx, y: at[1] + 13, "text-anchor": anchorEnd ? "end" : "start" }, labels); b.textContent = sub; }
+    }
+    PARTS.forEach(p => { const a = p.anchor; callout(P(a[0], a[1], zAt(p, t) + a[2]), p.side === "l" ? LX : RX, p.label, p.sub, p.side === "l"); });
+    SUBS.forEach(s => { const a = P(s.at[0], s.at[1], pz + 1.6 + s.at[2]); callout(a, s.side === "l" ? LX : RX, s.label, s.sub, s.side === "l"); });
+    const hl = P(159, 10, 9), sl = P(165, 68, 7);
+    callout(hl, RX, "USB-hub", "aktív kell, a passzív egyszer már elejtette a lemezeket");
+    callout(sl, RX, "240 GB SSD", "Nextcloud, mentések, asztrofotók");
+  }
+
+  t = 1; draw();
+  const bb = svg.getBBox();
+  svg.setAttribute("viewBox", `${bb.x - 20} ${bb.y - 20} ${bb.width + 40} ${bb.height + 40}`);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let target = 0, raf = 0;
+  function go(to) {
+    target = to;
+    btn.textContent = to ? "Összerakás" : "Szétszedés";
+    btn.setAttribute("aria-pressed", to ? "true" : "false");
+    cancelAnimationFrame(raf);
+    if (reduce) { t = to; draw(); return; }
+    const from = t, start = performance.now(), dur = 1600;
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur);
+      t = from + (to - from) * ease(k);
+      draw();
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  t = 0; draw();
+  btn.addEventListener("click", () => go(target ? 0 : 1));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => go(1), 300); } }, { threshold: .5 });
+    io.observe(svg);
+  } else { go(1); }
+})();
+
+const root = document.documentElement;
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
 </body>
 </html>
